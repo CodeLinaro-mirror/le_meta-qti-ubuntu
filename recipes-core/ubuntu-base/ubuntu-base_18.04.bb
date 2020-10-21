@@ -3,9 +3,9 @@ LICENSE = "BSD-3-clause"
 
 include ubuntu-base.inc
 
-SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/18.04/release/ubuntu-base-18.04.2-base-arm64.tar.gz"
-SRC_URI[md5sum] = "fce1e4f9b98c85436f06aa27013279a5"
-SRC_URI[sha256sum] = "62bd3b6df4340aa8e90d08229ced4f40aa8cbe84ed43f9f71791a46df5159f81"
+SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/18.04/release/ubuntu-base-18.04.5-base-arm64.tar.gz"
+SRC_URI[md5sum] = "5daeef877b716438584db842e49ff1e9"
+SRC_URI[sha256sum] = "9327cf905e818c38ba04605e40fbe11ac6548537786dc12936ca5819f8a563ad"
 
 INSANE_SKIP_${PN} += "already-stripped"
 INSANE_SKIP_${PN} += "installed-vs-shipped"
