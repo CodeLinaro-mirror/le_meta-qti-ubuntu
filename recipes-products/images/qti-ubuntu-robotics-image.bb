@@ -90,6 +90,10 @@ CORE_IMAGE_BASE_INSTALL += " \
             librealsense2 \
             vslam \
             "
+#Install packages for libion-dev
+CORE_IMAGE_BASE_INSTALL += " \
+            libion-dev \
+            "
 
 #Install packages for imu-ros2node
 CORE_IMAGE_BASE_INSTALL += " \
