@@ -70,7 +70,11 @@ ubuntu_post_install() {
 }
 
 restore_sourcelist() {
-	mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
+	if \
+	[ -f "${TMP_WKDIR}/etc/apt/sources.list_backup" ]; \
+	then
+		mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
+	fi
 	fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
 }
 
