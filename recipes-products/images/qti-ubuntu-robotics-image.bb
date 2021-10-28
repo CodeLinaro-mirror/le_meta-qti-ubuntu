@@ -42,6 +42,7 @@ CORE_IMAGE_BASE_INSTALL = " \
             tdk-chx01-get-data-app \
             tdk-hvc4223f-scripts \
             tdk-thermistor-app \
+            protobuf-dev \
             "
 
 #Install packages for debug
