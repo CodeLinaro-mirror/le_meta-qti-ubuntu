@@ -43,6 +43,7 @@ CORE_IMAGE_BASE_INSTALL = " \
             tdk-hvc4223f-scripts \
             tdk-thermistor-app \
             protobuf-dev \
+            ${@bb.utils.contains('MACHINE_FEATURES', 'qti-npu', "packagegroup-qti-npu", "", d)} \
             "
 
 #Install packages for debug
