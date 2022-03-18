@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
 inherit cmake pkgconfig multilib_header
-SRC_URI = "git://github.com/libuvc/libuvc.git;tag=v${PV}"
+SRC_URI = "git://github.com/libuvc/libuvc.git;protocol=https;tag=v${PV}"
 
 S = "${WORKDIR}/git"
 
