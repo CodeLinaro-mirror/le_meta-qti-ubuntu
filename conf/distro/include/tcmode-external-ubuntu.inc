@@ -226,6 +226,8 @@ PREFERRED_PROVIDER_libssl1.0.0-dev = "ubuntu-toolchain"
 PREFERRED_PROVIDER_gdk-pixbuf = "ubuntu-toolchain"
 PREFERRED_PROVIDER_jsoncpp = "ubuntu-toolchain"
 PREFERRED_PROVIDER_libltdl = "ubuntu-toolchain"
+PREFERRED_PROVIDER_fontconfig = "ubuntu-toolchain"
+PREFERRED_PROVIDER_freetype = "ubuntu-toolchain"
 
 PREFERRED_VERSION_cairo = "1.15.10"
 PREFERRED_VERSION_gdk-pixbuf = "2.36.12"
