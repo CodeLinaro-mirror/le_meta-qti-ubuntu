@@ -1027,6 +1027,17 @@ do_install (){
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/libg*.a ${D}${libdir}/${UBUN_TARGET_SYS}
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/glib-2.0/include/*.h ${D}${includedir}
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/pkgconfig/g*.pc ${D}${libdir}/pkgconfig
+  
+    #fontconfig
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/libfontconfig* ${D}${libdir}/${UBUN_TARGET_SYS}/
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${includedir}/fontconfig/ ${D}${includedir}/
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/pkgconfig/fontconfig.pc  ${D}${libdir}/pkgconfig/
+
+    #freetype
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/libfreetype*   ${D}${libdir}/${UBUN_TARGET_SYS}/
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/freetype2/* ${D}${includedir}/
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/pkgconfig/freetype2.pc  ${D}${libdir}/pkgconfig/
+
     #copy libffi libraries
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/libffi.so* ${D}${libdir}/${UBUN_TARGET_SYS}
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/libffi*.a ${D}${libdir}/${UBUN_TARGET_SYS}
@@ -1428,6 +1439,52 @@ FILES_jsoncpp += " \
          ${libdir}/${UBUN_TARGET_SYS}/libjsoncpp.so.* \
          ${libdir}/${UBUN_TARGET_SYS}/libjsoncpp.a \
 "
+
+
+#  libfontconfig libfontconfig-dev
+PKG_fontconfig = "libfontconfig1"
+PACKAGES += "\
+            fontconfig \
+            libfontconfig1 \
+            libfontconfig1-dev \
+"
+PROVIDES += "\
+            fontconfig \
+            libfontconfig1 \
+            libfontconfig1-dev \
+"
+RPROVIDES_fontconfig += "\
+            fontconfig \
+            libfontconfig1 \
+            libfontconfig1-dev \
+"
+FILES_fontconfig += " \
+         ${libdir}/${UBUN_TARGET_SYS}/libfontconfig.so.* \
+         ${libdir}/${UBUN_TARGET_SYS}/libfontconfig.a \
+"
+
+#  libfreetype libfreetype-dev
+PKG_freetype = "libfreetype6"
+PACKAGES += "\
+            freetype \
+            libfreetype6 \
+            libfreetype6-dev \
+"
+PROVIDES += "\
+            freetype \
+            libfreetype6 \
+            libfreetype6-dev \
+"
+RPROVIDES_freetype += "\
+            freetype \
+            libfreetype6 \
+            libfreetype6-dev \
+"
+FILES_freetype += " \
+         ${libdir}/${UBUN_TARGET_SYS}/libfreetype.so.* \
+         ${libdir}/${UBUN_TARGET_SYS}/libfreetype.a \
+"
+
 #  libcap-ng
 PACKAGES += "\
             libcap-ng \

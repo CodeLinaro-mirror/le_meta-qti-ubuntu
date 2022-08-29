@@ -73,6 +73,7 @@ UBUN_DEBUG_PACKAGES = " gdb \
 UBUN_MULTIMEDIA_BASIC_PACKAFES = " alsa-utils \
                                    xkb-data \
                                    libcairo2 \
+				   cairo-perf-utils \
                                    libpng16-16 \
                                    libxkbcommon0 \
                                    libwayland-client0 \
