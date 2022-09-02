@@ -86,6 +86,7 @@ DISTRO_FEATURES_append = " \
 # qti-security:      Support QTI security solution
 # qti-gst-ros2:      Support QTI gst ros2
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
+# qti-ib2c:          Support QTI IB2C solution
 
 DISTRO_FEATURES_append = " \
     qti-audio \
@@ -104,6 +105,7 @@ DISTRO_FEATURES_append = " \
     qti-gst-ros2 \
     qti-sensors \
     qti-mmframeworks \
+    qti-ib2c \
     "
 
 ## bootfs parameter ##
