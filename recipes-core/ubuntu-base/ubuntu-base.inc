@@ -173,6 +173,10 @@ UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
                              liblsan0 \
                              libcc1-0 \
                              libcap2 \
+                             libdaemon-dev \
+                             libdaemon0 \
+                             libjson-glib-dev \
+                             libjson-glib-1.0-0 \
                              libcap-ng0 \
                              libcap-dev \
                              libcap-ng-dev \
