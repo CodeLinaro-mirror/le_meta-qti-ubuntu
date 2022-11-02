@@ -21,7 +21,7 @@ UBUN_BASIC_PACKAGES = " systemd \
                         openssl \
                         procps \
                         zlib1g \
-			zip \
+                        zip \
                        "
 
 
@@ -29,21 +29,21 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " libseccomp-dev \
                                  libseccomp2 \
                                  seccomp \
                                  openssh-server \
-				 cluster-glue \
+                                 cluster-glue \
                                  tftp-hpa \
                                  tftpd-hpa \
                                  vim \
-				 hostapd \
+                                 hostapd \
                                  apparmor \
                                  libatomic1 \
                                  libgomp1 \
                                  dnsmasq \
-				 iw \
+                                 iw \
                                  libevdev2 \
                                  libevdev-dev \
                                  libbsd0 \
                                  libbsd-dev \
-				 makepatch \
+                                 makepatch \
                                  libpciaccess0 \
                                  libpciaccess-dev \
                                  libion0 \
@@ -73,7 +73,7 @@ UBUN_DEBUG_PACKAGES = " gdb \
 UBUN_MULTIMEDIA_BASIC_PACKAFES = " alsa-utils \
                                    xkb-data \
                                    libcairo2 \
-				   cairo-perf-utils \
+                                   cairo-perf-utils \
                                    libpng16-16 \
                                    libxkbcommon0 \
                                    libwayland-client0 \
@@ -111,7 +111,7 @@ UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
                              libgstreamer-plugins-base1.0-0 \
                              libgstreamer-plugins-good1.0-0 \
                              libgstreamer1.0-0 gstreamer1.0-libav \
-			     libgstreamer-plugins-bad1.0-dev \
+                             libgstreamer-plugins-bad1.0-dev \
                              gstreamer1.0-plugins-good \
                              gstreamer1.0-plugins-base \
                              gstreamer1.0-plugins-bad \
@@ -121,11 +121,11 @@ UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
                              gstreamer1.0-tools \
                              libgstreamer-gl1.0-0 \
                              libgbm-dev \
-			     opencl-clhpp-headers \
-			     opencl-c-headers \
-			     mesa-common-dev \
-			     libgles2-mesa-dev \
-			     libegl1-mesa-dev \
+                             opencl-clhpp-headers \
+                             opencl-c-headers \
+                             mesa-common-dev \
+                             libgles2-mesa-dev \
+                             libegl1-mesa-dev \
                              locales \
                              curl \
                              libcurl4 \
@@ -161,7 +161,7 @@ UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
                              libheimbase1-heimdal \
                              libhx509-5-heimdal \
                              libsqlite3-0 \
-			     cplay \
+                             cplay \
                              lsb-release \
                              python3-argcomplete \
                              gnupg2 \
@@ -226,7 +226,7 @@ UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
                              libsoup2.4-dev \
                              liborc-0.4-0 \
                              liborc-0.4-dev \
-			     libtheora0 \
+                             libtheora0 \
                              libtheora-dev \
                              liburcu6 \
                              liburcu-dev \
