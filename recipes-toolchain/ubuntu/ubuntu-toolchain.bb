@@ -129,6 +129,8 @@ ALLOW_EMPTY_libvorbis = "1"
 ALLOW_EMPTY_libvorbis-dev = "1"
 ALLOW_EMPTY_speexdsp = "1"
 ALLOW_EMPTY_libogg = "1"
+ALLOW_EMPTY_libdaemon = "1"
+ALLOW_EMPTY_libjson-glib = "1"
 ALLOW_EMPTY_libsamplerate0 = "1"
 ALLOW_EMPTY_libsamplerate0-dev = "1"
 ALLOW_EMPTY_libsndfile1 = "1"
@@ -411,6 +413,18 @@ do_install (){
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/ogg ${D}/usr/include/
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/pkgconfig/ogg.pc ${D}/usr/share/pkgconfig/
     ln -sf ./libogg.so.0.8.2 ${D}${libdir}/${UBUN_TARGET_SYS}/libogg.so
+
+    #libdaemon & libdaemon-dev
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/libdaemon ${D}/usr/include/
+    cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/libdaemon.so* ${D}${libdir}/${UBUN_TARGET_SYS}
+    cp ${CP_ARGS} ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/pkgconfig/libdaemon.pc ${D}/usr/share/pkgconfig/
+    ln -sf ./libdaemon.so.0.5.0 ${D}${libdir}/aarch64-linux-gnu/libdaemon.so
+
+    #libjson-glib & libjson-glib-dev
+    cp ${CP_ARGS} ${EXTERNAL_TOOLCHAIN}/deb/usr/include/json-glib-1.0/json-glib ${D}/usr/include/json-glib-1.0/
+    cp ${CP_ARGS} ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/libjson-glib-1.0.* ${D}${libdir}/${UBUN_TARGET_SYS}/
+    cp ${CP_ARGS} ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/aarch64-linux-gnu/pkgconfig/json-glib-1.0.pc ${D}/usr/share/pkgconfig/
+    ln -sf ./libjson-glib-1.0.so.0.400.2 ${D}${libdir}/aarch64-linux-gnu/libjson-glib-1.0.so
 
     #libflac8 & libflac-dev & libflac++6v5 & libflac++-dev
     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/lib/${UBUN_TARGET_SYS}/libFLAC*.* ${D}${libdir}/${UBUN_TARGET_SYS}
@@ -1538,6 +1552,19 @@ PKG_libcap = "libcap2"
 PKGR_libcap = "0"
 PKGV_libcap = "0"
 
+#  libdaemon
+PACKAGES += "libdaemon libdaemon-dev"
+FILES_libdaemon += " \
+         ${libdir}/${UBUN_TARGET_SYS}/libdaemon.*  \
+"
+PROVIDES += " libdaemon "
+RPROVIDES_libdaemon += " \
+                libdaemon \
+                "
+PKG_libdaemon = "libdaemon0"
+PKGR_libdaemon = "0"
+PKGV_libdaemon = "0"
+
 #iso-codes
 PACKAGES += "\
             iso-codes \
@@ -1785,6 +1812,19 @@ FILES_libogg += " \
 PKG_libogg ="libogg0"
 PKGV_libogg = "0"
 PKGR_libogg = "0"
+
+#  libjson-glib
+PACKAGES += "libjson-glib libjson-glib-dev"
+PROVIDES += " json-glib libjson-glib "
+RPROVIDES_libjson-glib += " \
+                libjson-glib \
+                "
+FILES_libjson-glib += " \
+    ${libdir}/${UBUN_TARGET_SYS}/libjson-glib-1.0.so.* \
+"
+PKG_libjson-glib ="libjson-glib-1.0-0"
+PKGV_libjson-glib = "0"
+PKGR_libjson-glib = "0"
 
 #  flac
 PACKAGES += "flac"
