@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "\
     file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420 \
 "
 
-FULL_LINK = 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/expat/libexpat1-dev_2.2.5-3ubuntu0.8_arm64.deb'
-DEB_NAME = 'libexpat1-dev_2.2.5-3ubuntu0.8_arm64.deb'
+FULL_LINK = 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/expat/libexpat1-dev_2.2.5-3ubuntu0.9_arm64.deb'
+DEB_NAME = 'libexpat1-dev_2.2.5-3ubuntu0.9_arm64.deb'
 
-SRC_URI[md5sum] = "0c2619d2ea82db75ba1db875fea6e974"
+SRC_URI[md5sum] = "03bcc67031fa8e37580a7ad09fd1c4cc"
