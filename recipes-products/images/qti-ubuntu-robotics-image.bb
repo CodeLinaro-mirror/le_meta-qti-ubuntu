@@ -56,6 +56,7 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
             adreno \
             weston \
+            libweston-8 \
             weston-init \
             packagegroup-qti-display \
             "
