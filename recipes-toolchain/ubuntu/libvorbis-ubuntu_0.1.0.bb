@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvor
 SRC_URI[libvorbisfile3.md5sum] = "9c1382f25b33719247d47a090636d128"
 
 # other configs to feed compilation
-PKG_${UPN} = "libvorbisfile3"
+PKG:${UPN} = "libvorbisfile3"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libogg"
 PROVIDES += "libvorbis "

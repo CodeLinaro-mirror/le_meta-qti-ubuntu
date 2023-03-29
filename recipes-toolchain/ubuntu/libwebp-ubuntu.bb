@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebp6
 SRC_URI[libwebp6.md5sum] = "f62098e26756d5f21319da94ce0843f0"
 
 # other configs to feed compilation
-PKG_${UPN} = "libwebp6"
+PKG:${UPN} = "libwebp6"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libwebp "

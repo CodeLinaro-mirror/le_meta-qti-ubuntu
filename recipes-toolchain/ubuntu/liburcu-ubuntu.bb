@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libu/liburcu/liburcu6
 SRC_URI[liburcu6.md5sum] = "c882f21da16ecf644541cadcc1e50b56"
 
 # other configs to feed compilation
-PKG_${UPN} = "liburcu6"
+PKG:${UPN} = "liburcu6"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "liburcu "

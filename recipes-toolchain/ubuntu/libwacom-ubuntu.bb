@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwacom/libwaco
 SRC_URI[libwacom2.md5sum] = "ba07c624b98d648fbb74d400d819199b"
 
 # other configs to feed compilation
-PKG_${UPN} = "libwacom2"
+PKG:${UPN} = "libwacom2"
 DEPENDS += "glib-2.0 libgudev"
 PROVIDES += "libwacom"
