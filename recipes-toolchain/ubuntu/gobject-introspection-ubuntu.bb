@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspecti
 SRC_URI[gobject-introspection.md5sum] = "6acf1c7bd8d37f79bf5fe44e6f3eaee2"
 
 # other configs to feed compilation
-PKG_${UPN} = "gobject-introspection"
+PKG:${UPN} = "gobject-introspection"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc   libffi zlib glib-2.0 python3 autoconf-archive"
 PROVIDES += "gobject-introspection "

@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/graphite2/libgraphi
 SRC_URI[libgraphite2-dev.md5sum] = "d3fc4e78cb7ae10ebcae86f472e2c125"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgraphite2-3"
+PKG:${UPN} = "libgraphite2-3"
 
 DEPENDS += "virtual/libc"
