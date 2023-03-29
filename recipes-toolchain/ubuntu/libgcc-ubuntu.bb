@@ -12,8 +12,8 @@ SRC_URI[libgcc-10-dev-arm64-cross.md5sum] = "05c9381e886574eff8962322f911ab78"
 SRC_URI[libgcc-s1-arm64-cross.md5sum] = "037a05177b557447890002ce6eea7792"
 
 # other configs to feed compilation
-FILES_${UPN} += "${exec_prefix}/${UBUNTU_TARGET_ARCH} ${libdir}/gcc-cross/*"
-PKG_${UPN} = "libgcc1"
+FILES:${UPN} += "${exec_prefix}/${UBUNTU_TARGET_ARCH} ${libdir}/gcc-cross/*"
+PKG:${UPN} = "libgcc1"
 
 PROVIDES += "libgcc-initial"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-g++ virtual/libc"

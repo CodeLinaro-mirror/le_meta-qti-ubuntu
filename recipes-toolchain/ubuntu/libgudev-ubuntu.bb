@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgudev/libgude
 SRC_URI[libgudev-1.0-0.md5sum] = "696ef38cb44a3a0987243915ccd8f1fd"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgudev-1.0-0"
+PKG:${UPN} = "libgudev-1.0-0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0 udev  gobject-introspection"
 PROVIDES += "libgudev "
