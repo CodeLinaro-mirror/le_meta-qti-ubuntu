@@ -112,6 +112,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xorgproto/x11proto-
 SRC_URI[x11proto-xinerama-dev.md5sum] = "0df6b2e48eb1ed7cb79d640e61997064"
 
 # other configs to feed compilation
-PKG_${UPN} = "x11proto-xinerama-dev"
+PKG:${UPN} = "x11proto-xinerama-dev"
 
 DEPENDS += "xorg-sgml-doctools"
