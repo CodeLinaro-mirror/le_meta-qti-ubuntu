@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libthai/libthai0
 SRC_URI[libthai0.md5sum] = "86dc6c3d1601f1c42ad4f79d026300a8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libthai0"
+PKG:${UPN} = "libthai0"
 
 DEPENDS += "libdatrie"

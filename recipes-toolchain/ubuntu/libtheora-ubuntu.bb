@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtheora/libthe
 SRC_URI[libtheora0.md5sum] = "dc1243674d0610c1744b8ee2c908c3ce"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtheora0"
+PKG:${UPN} = "libtheora0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libogg"
 PROVIDES += "libtheora "
