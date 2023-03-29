@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libc/libcrypto++/
 SRC_URI[libcrypto++-utils.md5sum] = "c0ed45472be5e7a8bc282428f6375eae"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcrypto++-utils"
+PKG:${UPN} = "libcrypto++-utils"
 
 DEPENDS += "libgcc"
