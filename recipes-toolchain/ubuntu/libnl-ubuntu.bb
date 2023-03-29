@@ -64,6 +64,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libn/libnl3/libnl-3-2
 SRC_URI[libnl-3-200.md5sum] = "f714ea0df4d60d649c1ad90763b3279e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnl-3-200"
+PKG:${UPN} = "libnl-3-200"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"
 PROVIDES += "libnl "
