@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/i/ilmbase/libilmb
 SRC_URI[libilmbase24.md5sum] = "ac3000bf641b2d4d88462b09f4fce47e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libilmbase24"
+PKG:${UPN} = "libilmbase24"
