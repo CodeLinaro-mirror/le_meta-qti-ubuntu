@@ -1,1 +1,1 @@
-TOOLCHAIN_HOST_TASK_remove += "nativesdk-python3-git nativesdk-git-perltools"
+TOOLCHAIN_HOST_TASK:remove = "nativesdk-python3-git nativesdk-git-perltools"
