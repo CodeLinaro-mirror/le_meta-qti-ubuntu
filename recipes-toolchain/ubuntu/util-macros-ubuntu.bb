@@ -8,7 +8,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xutils-dev/xuti
 SRC_URI[xutils-dev.md5sum] = "bfa738f4cc66fbcf9973816b7699d926"
 
 # other configs to feed compilation
-PKG_${UPN} = "xutils-dev"
+PKG:${UPN} = "xutils-dev"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "util-macros "
-#RDEPENDS_${UPN} += "util-macros "
+#RDEPENDS:${UPN} += "util-macros "
