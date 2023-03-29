@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pcre2/libpcre2-8-0_
 SRC_URI[libpcre2-8-0.md5sum] = "3b654c6c3e623b1b67c557622efaee3c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpcre2-8-0"
+PKG:${UPN} = "libpcre2-8-0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  bzip2 zlib"
 PROVIDES += "libpcre2  pcre2"
