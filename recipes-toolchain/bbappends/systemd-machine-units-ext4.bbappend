@@ -1,4 +1,4 @@
-do_install_append(){
+do_install:append(){
 
     for entry in ${MACHINE_MNT_POINTS}; do
         mountname="${entry:1}"
