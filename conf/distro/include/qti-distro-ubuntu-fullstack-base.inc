@@ -6,7 +6,7 @@
 require ${COREBASE}/meta-qti-distro/conf/distro/include/qti-distro-base.inc
 DISTRO_NAME = "ubuntu"
 DISTROOVERRIDES =. "ubuntu:"
-DISTRO_FEATURES_remove = "dm-verity"
+DISTRO_FEATURES:remove = "dm-verity"
 
 PRODUCT ?= "ubuntu"
 
@@ -26,7 +26,7 @@ BUILD_IMAGES_FROM_FEEDS = "1"
 # Enable qpermissions.inc, adding required user in rootfs
 USERADDEXTENSION = "qpermissions"
 #USERADD_PACKAGES = "${PN}"
-GROUPADD_PARAM_${PN} += " \
+GROUPADD_PARAM:${PN} += " \
                         -g 53 diag; \
                         -g 3003 inet; \
                         -g 19 input; \
@@ -45,7 +45,7 @@ GROUPADD_PARAM_${PN} += " \
                         -g 3010 wakelock; \
                         -g 3013 qwes; \
                         "
-USERADD_PARAM_${PN}_append =  " -g diag -G root diag ;"
+USERADD_PARAM:${PN}:append =  " -g diag -G root diag ;"
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "107374182400"
 KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
@@ -64,8 +64,7 @@ KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 # vslam            Enable vslam
 # vulkan:          Include the Vulkan Library
 
-DISTRO_FEATURES_append = " \
-    auto-explore \
+DISTRO_FEATURES:append = " \
     opengl \
     opencl \
     pulseaudio \
@@ -77,7 +76,7 @@ DISTRO_FEATURES_append = " \
     vslam \
     "
 
-DISTRO_FEATURES_append_qcs6490 = " \
+DISTRO_FEATURES:append:cs6490 = " \
     vulkan \
     "
 
@@ -99,7 +98,7 @@ DISTRO_FEATURES_append_qcs6490 = " \
 # qti-gst-ros2:      Support QTI gst ros2
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
 
-DISTRO_FEATURES_append = " \
+DISTRO_FEATURES:append = " \
     qti-audio \
     qti-audio-encoder \
     qti-audio-cal \
@@ -125,8 +124,8 @@ BOOTFS_BLOCK_SIZE = "4096"
 BOOTFS_SIZE_EXT3 = "96M"
 
 ## kernel configuration
-PREFERRED_VERSION_linux-msm = "5.4"
-PREFERRED_VERSION_linux-msm-headers = "5.4"
+PREFERRED_VERSION_linux-msm = "5.15"
+PREFERRED_VERSION_linux-msm-headers = "5.15"
 DEFAULTTUNE = "aarch64"
 KERNEL_DYNAMIC_DEFCONFIG = "True"
 UFS_BSG_DEV_USAGE = "True"

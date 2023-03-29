@@ -6,7 +6,7 @@ require ${COREBASE}/meta-qti-bsp/conf/distro/include/qti-distro-base.inc
 
 DISTRO_NAME = "ubuntu"
 DISTROOVERRIDES =. "ubuntu:"
-DISTRO_FEATURES_remove = "dm-verity"
+DISTRO_FEATURES:remove = "dm-verity"
 
 PRODUCT ?= "ubuntu"
 
@@ -26,7 +26,7 @@ BUILD_IMAGES_FROM_FEEDS = "1"
 # Enable qpermissions.inc, adding required user in rootfs
 USERADDEXTENSION = "qpermissions"
 #USERADD_PACKAGES = "${PN}"
-GROUPADD_PARAM_${PN} += " \
+GROUPADD_PARAM:${PN} += " \
                         -g 53 diag; \
                         -g 3003 inet; \
                         -g 19 input; \
@@ -45,7 +45,7 @@ GROUPADD_PARAM_${PN} += " \
                         -g 3010 wakelock; \
                         -g 3013 qwes; \
                         "
-USERADD_PARAM_${PN}_append =  " -g diag -G root diag "
+USERADD_PARAM:${PN}:append =  " -g diag -G root diag "
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "33554432000"
 KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
@@ -55,7 +55,7 @@ KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 # qti-adsp:          Support QTI adsp solution
 # qti-cdsp:          Support QTI cdsp solution
 
-DISTRO_FEATURES_append = " \
+DISTRO_FEATURES:append = " \
     qti-adsp \
     qti-cdsp \
     "
