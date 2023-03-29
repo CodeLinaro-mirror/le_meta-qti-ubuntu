@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/socket++/libsoc
 SRC_URI[libsocket++1.md5sum] = "93bc72b153cc7845bffe69b741db077f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libsocket++1"
+PKG:${UPN} = "libsocket++1"
