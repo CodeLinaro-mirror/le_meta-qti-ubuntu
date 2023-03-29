@@ -260,6 +260,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/boost1.71/libboost1
 SRC_URI[libboost1.71-dev.md5sum] = "df68da3a735a45eae0017a2532d9eb91"
 
 # other configs to feed compilation
-PKG_${UPN} = "libboost1.71-dev"
+PKG:${UPN} = "libboost1.71-dev"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib bzip2 icu python3"
 PROVIDES += "boost "
