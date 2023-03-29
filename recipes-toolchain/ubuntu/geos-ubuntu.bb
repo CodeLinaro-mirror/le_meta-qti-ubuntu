@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/geos/libgeos-3.
 SRC_URI[libgeos-3.8.0.md5sum] = "e3d8c7c652f51aa393d94b365812c135"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgeos-3.8.0"
+PKG:${UPN} = "libgeos-3.8.0"
 
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libgcc libtool-cross"
