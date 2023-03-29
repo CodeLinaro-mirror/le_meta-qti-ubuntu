@@ -46,5 +46,5 @@ PROVIDES += " udev libudev libsystemd0 libudev-dev libsystemd-dev"
 #libudev to libudev-dev
 
 PACKAGES += "libudev"
-RPROVIDES_libudev = "libudev"
-PKG_libudev = "libudev1"
+RPROVIDES:libudev = "libudev"
+PKG:libudev = "libudev1"

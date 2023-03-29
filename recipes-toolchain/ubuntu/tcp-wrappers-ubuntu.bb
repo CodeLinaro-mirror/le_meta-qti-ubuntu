@@ -15,6 +15,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tcp-wrappers/libwra
 SRC_URI[libwrap0.md5sum] = "03743e521b067cbdc32febe24d93422c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libwrap0"
+PKG:${UPN} = "libwrap0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  libnsl2"
 PROVIDES += "tcp-wrappers "
