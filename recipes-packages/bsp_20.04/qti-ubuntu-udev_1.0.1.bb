@@ -27,7 +27,7 @@ do_install() {
     create_the_links
 }
 
-package_remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
+package:remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
 
-FILES_${PN} += "${libdir}/udev/rules.d/60-persistent-storage.rules \
+FILES:${PN} += "${libdir}/udev/rules.d/60-persistent-storage.rules \
                 ${base_optdir}/qti/update-alternatives/qti-ubuntu-udev.conf"
