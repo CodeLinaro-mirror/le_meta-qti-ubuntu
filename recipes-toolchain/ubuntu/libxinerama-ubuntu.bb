@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxinerama/libx
 SRC_URI[libxinerama1.md5sum] = "273067ca95988989635d3fbb1d4f0e96"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxinerama1"
+PKG:${UPN} = "libxinerama1"
 
 DEPENDS += "libx11 libxext  xorgproto"
