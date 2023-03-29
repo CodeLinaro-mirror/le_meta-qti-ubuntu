@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/freexl/libfreex
 SRC_URI[libfreexl1.md5sum] = "bfee0d3f6808b95b1b30d2cb45262f28"
 
 # other configs to feed compilation
-PKG_${UPN} = "libfreexl1"
+PKG:${UPN} = "libfreexl1"
 
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"
