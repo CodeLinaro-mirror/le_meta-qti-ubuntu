@@ -16,10 +16,10 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gst-plugins-bad
 SRC_URI[libgstreamer-plugins-bad1.0-dev.md5sum] = "9277d196584b52b453f216db366d8b1b"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstreamer-plugins-bad1.0-0"
+PKG:${UPN} = "libgstreamer-plugins-bad1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 gstreamer1.0-plugins-base orc gbm gobject-introspection  gobject-introspection wayland wayland-protocols libdrm"
 PROVIDES = "gstreamer1.0-plugins-bad-ubuntu"
 
-do_install_append(){
+do_install:append(){
 	rm -rf ${D}/${libdir}/${UBUN_TARGET_SYS}/libgstwayland-1.0.so*
 }

@@ -16,9 +16,9 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0
 SRC_URI[libgstreamer-plugins-good1.0-0.md5sum] = "52807278f59cf38f5501e43f8f465bad"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstreamer-plugins-good1.0-0"
+PKG:${UPN} = "libgstreamer-plugins-good1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 gstreamer1.0-plugins-base libcap zlib orc  pulseaudio"
 #PROVIDES += "gstreamer1.0-plugins-good"#
 #PACKEGS += "gstreamer1.0-plugins-good"
 #RPROVIDES += "gstreamer1.0-plugins-good"
-#RPROVIDES_gstreamer1.0-plugins-good += "gstreamer1.0-plugins-good"
+#RPROVIDES:gstreamer1.0-plugins-good += "gstreamer1.0-plugins-good"
