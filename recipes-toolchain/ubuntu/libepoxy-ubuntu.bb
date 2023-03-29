@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libepoxy/libepox
 SRC_URI[libepoxy0.md5sum] = "bc317203cfed915d1c204a9a731db5f8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libepoxy0"
+PKG:${UPN} = "libepoxy0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc    virtual/egl"
 PROVIDES += "libepoxy "
