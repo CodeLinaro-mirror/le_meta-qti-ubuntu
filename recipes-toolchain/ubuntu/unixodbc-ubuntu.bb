@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/unixodbc/libodbc1_2
 SRC_URI[libodbc1.md5sum] = "47f80c13d9a1a66267fa678a3211f869"
 
 # other configs to feed compilation
-PKG_${UPN} = "libodbc1"
+PKG:${UPN} = "libodbc1"
 
 DEPENDS += "libltdl"

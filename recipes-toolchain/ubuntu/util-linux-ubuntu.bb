@@ -35,8 +35,8 @@ SRC_URI[libsmartcols-dev.md5sum] = "d6042b1ec86402b16ead6d5204add15e"
 SRC_URI[libsmartcols1.md5sum] = "990da01180059c39aa388827a15cf1c1"
 
 # other configs to feed compilation
-FILES_${UPN} = "${base_libdir}/${UBUN_TARGET_SYS}/libuuid.so.* ${base_libdir}/${UBUN_TARGET_SYS}/libblkid.so.* ${base_libdir}/${UBUN_TARGET_SYS}/libmount.so.*"
+FILES:${UPN} = "${base_libdir}/${UBUN_TARGET_SYS}/libuuid.so.* ${base_libdir}/${UBUN_TARGET_SYS}/libblkid.so.* ${base_libdir}/${UBUN_TARGET_SYS}/libmount.so.*"
 PACKAGES += "${UPN}-bash-completion ${UPN}-swaponoff util-linux-sulogin util-linux-agetty util-linux-mount util-linux-umount util-linux-fsck"
-RPROVIDES_${UPN} += "util-linux-sulogin util-linux-agetty util-linux-mount util-linux-umount util-linux-fsck"
-PKG_${UPN} = "libblkid1"
+RPROVIDES:${UPN} += "util-linux-sulogin util-linux-agetty util-linux-mount util-linux-umount util-linux-fsck"
+PKG:${UPN} = "libblkid1"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libcap-ng ncurses virtual/crypt zlib bash-completion  libpam libselinux virtual/update-alternatives"

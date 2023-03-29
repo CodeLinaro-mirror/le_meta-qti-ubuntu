@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/u/uriparser/libur
 SRC_URI[liburiparser1.md5sum] = "dbe4024e827fa75f751105dcd73b5a90"
 
 # other configs to feed compilation
-PKG_${UPN} = "liburiparser1"
+PKG:${UPN} = "liburiparser1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "uriparser "
