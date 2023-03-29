@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/kmod/libkmod2_27-1u
 SRC_URI[libkmod2.md5sum] = "a3a33d335b3cd5fed647f806ab85fbbf"
 
 # other configs to feed compilation
-PKG_${UPN} = "libkmod2"
+PKG:${UPN} = "libkmod2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  zlib  bash-completion"
 PROVIDES += "kmod  module-init-tools-insmod-static module-init-tools-depmod module-init-tools"

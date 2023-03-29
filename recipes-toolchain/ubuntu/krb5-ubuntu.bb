@@ -27,7 +27,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libk5crypto3_1
 SRC_URI[libk5crypto3.md5sum] = "6318718f89cbcf1000d63bf3002d4a00"
 
 # other configs to feed compilation
-PKG_${UPN} = "libkrb5support0"
+PKG:${UPN} = "libkrb5support0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses util-linux e2fsprogs openssl"
 
 #Dependcy for ubuntu
