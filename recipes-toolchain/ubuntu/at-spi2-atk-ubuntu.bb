@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-
 SRC_URI[libatk-bridge2.0-0.md5sum] = "93962938bd66ff391a72dd3fda2e95da"
 
 # other configs to feed compilation
-PKG_${UPN} = "libatk-bridge2.0-0"
+PKG:${UPN} = "libatk-bridge2.0-0"
 
 DEPENDS += "dbus atk at-spi2-core glib-2.0 libxml2 libx11"

@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/atk1.0/libatk1.0-0_
 SRC_URI[libatk1.0-0.md5sum] = "e9e0a20d14b405876ac5244478fca123"
 
 # other configs to feed compilation
-PKG_${UPN} = "libatk1.0-0"
+PKG:${UPN} = "libatk1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0  gobject-introspection"
 PROVIDES += "atk "

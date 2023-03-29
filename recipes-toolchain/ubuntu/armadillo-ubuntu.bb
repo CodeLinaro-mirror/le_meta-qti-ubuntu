@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/armadillo/libar
 SRC_URI[libarmadillo9.md5sum] = "3cb7fb627bfe595ec8cb37a1225e4ab9"
 
 # other configs to feed compilation
-PKG_${UPN} = "libarmadillo9"
+PKG:${UPN} = "libarmadillo9"
 
 DEPENDS += "lapack arpack superlu"

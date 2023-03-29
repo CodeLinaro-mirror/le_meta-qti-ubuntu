@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/arpack/libarpac
 SRC_URI[libarpack2.md5sum] = "a2c6c2df59d1da56623034b7a82e28ec"
 
 # other configs to feed compilation
-PKG_${UPN} = "libarpack2"
+PKG:${UPN} = "libarpack2"
 
 DEPENDS += "lapack gcc-runtime"
