@@ -36,6 +36,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/postgresql-12/p
 SRC_URI[postgresql-plperl-12.md5sum] = "a40304dc5dad224359fbb6367ff353cd"
 
 # other configs to feed compilation
-PKG_${UPN} = "postgresql-plperl-12"
+PKG:${UPN} = "postgresql-plperl-12"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libnsl2 zlib readline perl  base-files shadow-sysroot shadow base-passwd libxml2 openssl libpam perl python3 tcl util-linux"
 PROVIDES += "postgresql "
