@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libssh/libssh-4_
 SRC_URI[libssh-4.md5sum] = "8623cd32c731056539859089ab1fb683"
 
 # other configs to feed compilation
-PKG_${UPN} = "libssh-4"
+PKG:${UPN} = "libssh-4"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib openssl libgcrypt"
 PROVIDES += "libssh "
