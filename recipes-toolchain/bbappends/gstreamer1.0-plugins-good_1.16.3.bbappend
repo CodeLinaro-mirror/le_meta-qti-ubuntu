@@ -4,26 +4,30 @@ DEPENDS += "gstreamer1.0-plugins-base-audio orc"
 PACKAGES = "gstreamer1.0-plugins-good-pulse gstreamer1.0-plugins-good-v4l2 gstreamer1.0-plugins-good"
 PROVIDES = "gstreamer1.0-plugins-good-pulse gstreamer1.0-plugins-good-v4l2 gstreamer1.0-plugins-good"
 DEPENDS += "gstreamer1.0-plugins-good-oss"
-RPROVIDES_gstreamer1.0-plugins-good-pulse = "gstreamer1.0-plugins-good-pulse"
-RPROVIDES_gstreamer1.0-plugins-good = "gstreamer1.0-plugins-good"
-FILES_gstreamer1.0-plugins-good-pulse = " ${libdir}/gstreamer-1.0/libgstpulseaudio.so "
-PKG_${PN} = "gstreamer1.0-plugins-good-pulse"
-PKGV_gstreamer1.0-plugins-good-pulse = "1.16.3"
-PKGR_gstreamer1.0-plugins-good-pulse = "0"
-RDEPENDS_gstreamer1.0-plugins-good-pulse = "gstreamer1.0-plugins-base-audio"
-RPROVIDES_gstreamer1.0-plugins-good-v4l2 = "gstreamer1.0-plugins-good-v4l2"
-FILES_gstreamer1.0-plugins-good-v4l2 = " ${libdir}/gstreamer-1.0/libgstvideo4linux2.so "
-PKG_gstreamer1.0-plugins-good-v4l2 = "gstreamer1.0-plugins-good-v4l2"
-PKGV_gstreamer1.0-plugins-good-v4l2 = "1.16.3"
-PKGR_gstreamer1.0-plugins-good-v4l2 = "0"
 
-#PROVIDES_remove = "gstreamer1.0-plugins-good"
-EXTRA_OECONF_append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
+
+RDEPENDS:gstreamer1.0-plugins-good-pulse = "gstreamer1.0-plugins-base-audio"
+RPROVIDES:gstreamer1.0-plugins-good-v4l2 = "gstreamer1.0-plugins-good-v4l2"
+FILES:gstreamer1.0-plugins-good-v4l2 = " ${libdir}/gstreamer-1.0/libgstvideo4linux2.so "
+PKG:gstreamer1.0-plugins-good-v4l2 = "gstreamer1.0-plugins-good-v4l2"
+PKGV:gstreamer1.0-plugins-good-v4l2 = "1.16.3"
+PKGR:gstreamer1.0-plugins-good-v4l2 = "0"
+
+RPROVIDES:gstreamer1.0-plugins-good-pulse = "gstreamer1.0-plugins-good-pulse"
+RPROVIDES:gstreamer1.0-plugins-good = "gstreamer1.0-plugins-good"
+FILES:gstreamer1.0-plugins-good-pulse = " ${libdir}/${UBUN_TARGET_SYS}/gstreamer-1.0/libgstpulseaudio.so "
+PKG:${PN} = "gstreamer1.0-plugins-good-pulse"
+PKGV:gstreamer1.0-plugins-good-pulse = "1.16.3"
+PKGR:gstreamer1.0-plugins-good-pulse = "0"
+RDEPENDS:gstreamer1.0-plugins-good-pulse = "gstreamer1.0-plugins-base-audio"
+
+#PROVIDES:remove = "gstreamer1.0-plugins-good"
+EXTRA_OECONF:append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
 
 PACKAGECONFIG[v4l2] = "--enable-v4l2"
 PACKAGECONFIG  = " pulseaudio "
 
-do_install_append () {
+do_install:append () {
     rm -rf ${D}${includedir}
     rm -rf ${D}${datadir}
     rm -rf ${D}${libdir}/pkgconfig
