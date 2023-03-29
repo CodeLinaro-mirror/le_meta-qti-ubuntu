@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcroco/libcroc
 SRC_URI[libcroco3.md5sum] = "7db73a023f7760ddfc7a35a8be15a43e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcroco3"
+PKG:${UPN} = "libcroco3"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0 libxml2 zlib "
 PROVIDES += "libcroco "
