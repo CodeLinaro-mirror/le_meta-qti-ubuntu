@@ -5,31 +5,29 @@ require include/ubuntu-ota-target-image-ext4.inc
 
 #MULTILIBRE_ALLOW_REP =. "/usr/include/python2.7/*|${base_bindir}|${base_sbindir}|${bindir}|${sbindir}|${libexecdir}|${sysconfdir}|${nonarch_base_libdir}/udev|/lib/modules/[^/]*/modules.*|"
 
-EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
+PASSWORD = "\$5\$14wnt7dBB\$WRKCgiaZTPbwuxf0y/vmD0uigpuHdrFcqLJYph4GUN1"
+EXTRA_USERS_PARAMS = "usermod -p '${PASSWORD}' root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
 EXTRA_USERS_PARAMS += "usermod --gid pulse --append --groups audio,input,plugdev,diag pulse"
 
 do_populate_lic_deploy[noexec] = "1"
 
-DEPENDS += "ubuntu-base"
+DEPENDS += "ubuntu-base shadow-native"
 
 CORE_IMAGE_BASE_INSTALL = " \
             kernel-modules \
             systemd-machine-units \
             update-alternatives-recovery \
-            yavta \
             depends-update \
-            ota-upgrade \
             packagegroup-startup-scripts \
             packagegroup-android-utils \
+	        packagegroup-support-utils \
             packagegroup-qti-core \
-            packagegroup-qti-dsp \
-            packagegroup-qti-ss-mgr \
             "
 #Install packages for wlan
-CORE_IMAGE_BASE_INSTALL += " \
-            packagegroup-qti-wifi \
-            "
+#CORE_IMAGE_BASE_INSTALL += " \
+#            packagegroup-qti-wifi \
+#            "
 #Install packages for OTA
 CORE_IMAGE_BASE_INSTALL += " \
             recovery-ab \
@@ -79,19 +77,20 @@ do_ubuntu_rootfs(){
 }
 
 def runtime_mapping_rename (varname, pkg, d):
-    bb.note("%s before: %s" % (varname, d.getVar(varname)))
-
+    bb.warn("%s before: %s" % (varname, d.getVar(varname)))
     new_depends = {}
     deps = bb.utils.explode_dep_versions2(d.getVar(varname) or "")
+    bb.warn("deps : %s" % deps)
     for depend, depversions in deps.items():
         new_depend = get_package_mapping(depend, pkg, d, depversions)
+        bb.warn("new depends : %s" % new_depend)
         if depend != new_depend:
-            bb.note("package name mapping done: %s -> %s" % (depend, new_depend))
+            bb.warn("package name mapping done: %s -> %s" % (depend, new_depend))
         new_depends[new_depend] = deps[depend]
 
     d.setVar(varname, bb.utils.join_deps(new_depends, commasep=False))
 
-    bb.note("%s after: %s" % (varname, d.getVar(varname)))
+    bb.warn("%s after: %s" % (varname, d.getVar(varname)))
 
 #
 # Used by do_packagedata (and possibly other routines post do_package)
@@ -99,15 +98,18 @@ def runtime_mapping_rename (varname, pkg, d):
 
 def get_package_mapping (pkg, basepkg, d, depversions=None):
     import oe.packagedata
-
+    bb.warn("***************************mapping package %s start ***********************************" % pkg)
     data = oe.packagedata.read_subpkgdata(pkg, d)
-    key = "PKG_%s" % pkg
+    key = "PKG:%s" % pkg
     if key in data:
+        bb.warn("detail info : %s" % data)
         # Have to avoid undoing the write_extra_pkgs(global_variants...)
         if bb.data.inherits_class('allarch', d) and not d.getVar('MULTILIB_VARIANTS') \
             and data[key] == basepkg:
+            bb.warn("****************************maping package %s done(nomodified)**************************************" % pkg)
             return pkg
         # Do map to rewritten package name
+        bb.warn("*****************************maping package %s to %s done *******************************" % (pkg, data[key]))
         return data[key]
 
     return pkg
@@ -245,7 +247,7 @@ do_enable_adb_root() {
 }
 
 #install debug symbol
-IMAGE_FEATURES_append = "\
+IMAGE_FEATURES:append = "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', ' dbg-pkgs', '', d)} \
 "
 #----------------------------------------------------------
@@ -370,8 +372,8 @@ def check_packages(d) :
                     deb_name = re.match("PKG_{}: (.*)".format(pkg_regex), line).group(1)
                     buildtime_pkg_list[pkg]["deb_name"] = deb_name
 
-                elif line.startswith("RDEPENDS_{}".format(pkg)) :
-                    rdep_string = re.match("RDEPENDS_{}: (.*)".format(pkg_regex), line).group(1)
+                elif line.startswith("RDEPENDS:{}".format(pkg)) :
+                    rdep_string = re.match("RDEPENDS:{}: (.*)".format(pkg_regex), line).group(1)
                     rdep_list = re.sub(r"\(.*?\)", "", rdep_string).split()
                     buildtime_pkg_list[pkg]["rdep_list"] = rdep_list
 
