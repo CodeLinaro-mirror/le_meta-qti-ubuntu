@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libe/libepsilon/l
 SRC_URI[libepsilon1.md5sum] = "1f8888a5242856564c660e3478402e6a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libepsilon1"
+PKG:${UPN} = "libepsilon1"
 
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"

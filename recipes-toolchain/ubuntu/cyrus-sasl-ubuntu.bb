@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl
 SRC_URI[libsasl2-2.md5sum] = "9b1c5813544e614d2c1fb01bcbd4e5e6"
 
 # other configs to feed compilation
-PKG_${UPN} = "libsasl2-2"
+PKG:${UPN} = "libsasl2-2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc openssl db base-files shadow-sysroot shadow base-passwd"
 PROVIDES += "cyrus-sasl "
