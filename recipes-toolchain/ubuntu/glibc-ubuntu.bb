@@ -17,7 +17,7 @@ PROVIDES += "virtual/libc virtual/libintl virtual/libiconv libnsl2 ldconfig"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc linux-libc-headers libgcc"
 # DEPENDS += "libgcc-initial"
 
-FILES_${UPN} = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libc.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libc-*.so \
+FILES:${UPN} = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libc.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libc-*.so \
                ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libcrypt*.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libcrypt-*.so \
                ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libm*.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libm-*.so \
                ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libmvec-*.so ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/ld*.so.* \
@@ -35,14 +35,14 @@ FILES_${UPN} = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libc.so.* ${exec_prefix
                ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libBrokenLocale*.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libBrokenLocale-*.so\
                "
 
-FILES_libsegfault = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libSegFault*"
-FILES_libmemusage = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libmemusage.so"
-FILES_${UPN}-dev += "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/*_nonshared.a ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/*.o"
-FILES_${UPN}-pcprofile = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libpcprofile.so"
-FILES_glibc-thread-db = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db-*.so"
+FILES:libsegfault = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libSegFault*"
+FILES:libmemusage = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libmemusage.so"
+FILES:${UPN}-dev += "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/*_nonshared.a ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/*.o"
+FILES:${UPN}-pcprofile = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libpcprofile.so"
+FILES:glibc-thread-db = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db-*.so"
 
 RPROVIDES_${UPN}-dev += "libc-dev libc-staticdev apt ldconfig"
-PKG_${UPN}-dev = "libc6-dev-arm64-cross"
+PKG:${UPN}-dev = "libc6-dev-arm64-cross"
 
 do_install() {
     cp -r ${DEBOUT}/* ${D}/
