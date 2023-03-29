@@ -1,4 +1,4 @@
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/sbin/update-passwd \
 /usr/share/base-passwd \
 /usr/share/base-passwd/group.master \
@@ -19,7 +19,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/libm.a \
 "
 #libltdl-dev and libltdl and libpulse0
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/libltdl/lt_dlloader.h \
 /usr/include/libltdl/lt_error.h \
 /usr/include/libltdl/lt_system.h \
@@ -33,7 +33,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/libpulse-simple.so.0 \
 "
 #libegl1-mesa-dev to fix adreno conflict with ubuntu-base
-SYSROOT_DIRS_BLACKLIST +=" \
+SYSROOT_DIRS_IGNORE +=" \
 /usr/include/EGL/egl.h \
 /usr/include/EGL/eglext.h \
 /usr/include/EGL/eglextchromium.h \
@@ -45,7 +45,7 @@ SYSROOT_DIRS_BLACKLIST +=" \
 /usr/lib/aarch64-linux-gnu/pkgconfig/wayland-egl.pc \
 "
 
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/CL/ \
 /usr/include/GLES2/ \
 /usr/include/EGL/ \
@@ -53,16 +53,16 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/include/KHR/ \
 "
 
-SYSROOT_DIRS_BLACKLIST +=" \
+SYSROOT_DIRS_IGNORE +=" \
 /usr/include/gstreamer-1.0/gst/audio \
 "
 
-SYSROOT_DIRS_BLACKLIST += "\
+SYSROOT_DIRS_IGNORE += "\
 /usr/lib/python2.7 \
 /usr/lib/python3.6 \
 "
 #weston and libweston
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 usr/bin/wcap-decode \
 /usr/bin/weston \
 /usr/bin/weston-info \
@@ -151,14 +151,14 @@ usr/bin/wcap-decode \
 /usr/share/doc/libweston-3-0/copyright \
 "
 #gobject-introspection
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/gobject-introspection/giscanner/introspectablepass.py \
 /usr/lib/aarch64-linux-gnu/gobject-introspection \
 /usr/share/aclocal/introspection.m4 \
 "
 
 #libwayland
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/libwayland-server.so.0 \
 /usr/lib/aarch64-linux-gnu/libwayland-server.so.0.1.0 \
 /usr/lib/aarch64-linux-gnu/libwayland-client.so.0 \
@@ -197,7 +197,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 "
 
 #harfbuzz
-#SYSROOT_DIRS_BLACKLIST += " \
+#SYSROOT_DIRS_IGNORE += " \
 #/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0 \
 #/usr/lib/aarch64-linux-gnu/libharfbuzz.so.0.20600.4 \
 #/usr/lib/aarch64-linux-gnu/libharfbuzz-icu.so.0 \
@@ -249,7 +249,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 #/usr/lib/aarch64-linux-gnu/pkgconfig/harfbuzz.pc \
 #"
 #pango
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/girepository-1.0/Pango-1.0.typelib \
 /usr/lib/aarch64-linux-gnu/girepository-1.0/PangoCairo-1.0.typelib \
 /usr/lib/aarch64-linux-gnu/girepository-1.0/PangoFT2-1.0.typelib \
@@ -314,7 +314,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 "
 
 #pulseaudio
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/systemd/user/pulseaudio.service \
 /usr/lib/systemd/user/pulseaudio.socket \
 /usr/share/alsa/alsa.conf.d/pulse.conf \
@@ -350,7 +350,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/share/zsh/vendor-completions/_pulseaudio \
 "
 #libX11
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/libX11.so.6 \
 /usr/lib/aarch64-linux-gnu/libX11.so.6.3.0 \
 /usr/lib/aarch64-linux-gnu/libxcb.so.1 \
@@ -374,7 +374,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/libX11* \
 "
 #libxcb
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/xcb/bigreq.h \
 /usr/include/xcb/xc_misc.h \
 /usr/include/xcb/xcb.h \
@@ -450,7 +450,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 "
 ######################################cairo##################################
 #libcairo2-dev
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/inlcude/cairo \
 /usr/include/cairo/cairo-deprecated.h \
 /usr/include/cairo/cairo-features.h \
@@ -489,19 +489,19 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/pkgconfig/cairo.pc \
 "
 #libcairo2
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/libcairo.so.2 \
 /usr/lib/aarch64-linux-gnu/libcairo.so.2.11600.0 \
 /usr/lib/aarch64-linux-gnu/libcairo-script-interpreter.so.2 \
 /usr/lib/aarch64-linux-gnu/libcairo-script-interpreter.so.2.11600.0 \
 "
 #libcairo-gobject
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2 \
 /usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2.11600.0 \
 "
 #libfreetype and -dev
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/freetype2/ \
 /usr/lib/aarch64-linux-gnu/libfreetype.a \
 /usr/lib/aarch64-linux-gnu/libfreetype.so \
@@ -510,7 +510,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/libfreetype.so.6.17.1 \
 "
 #libfontconfig and libfontconfig-dev
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/fontconfig/fcfreetype.h \
 /usr/include/fontconfig/fcprivate.h \
 /usr/include/fontconfig/fontconfig.h \
@@ -521,7 +521,7 @@ SYSROOT_DIRS_BLACKLIST += " \
 /usr/lib/aarch64-linux-gnu/libfontconfig.so.1.12.0 \
 "
 #libexpat and dev
-#SYSROOT_DIRS_BLACKLIST += " \
+#SYSROOT_DIRS_IGNORE += " \
 #/usr/include/aarch64-linux-gnu/expat_config.h \
 #/usr/include/expat.h \
 #/usr/include/expat_external.h \
@@ -537,13 +537,13 @@ SYSROOT_DIRS_BLACKLIST += " \
 #/usr/lib/aarch64-linux-gnu/libexpatw.so.1.6.11 \
 #"
 #wayland-protocols
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/share/pkgconfig/wayland-protocols.pc \
 /usr/share/wayland-protocols/ \
 "
 #libdrm libdrm-dev
 
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/freedreno/freedreno_drmif.h \
 /usr/include/freedreno/freedreno_ringbuffer.h \
 /usr/include/libdrm/amdgpu.h \
@@ -612,13 +612,13 @@ SYSROOT_DIRS_BLACKLIST += " \
 "
 #libelf libelf-dev
 
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/nlist.h \
 /usr/include/gelf.h \
 /usr/include/libelf.h \
 /usr/include/elfutils \
 "
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
  /usr/bin/eu-ar \
  /usr/bin/eu-elfcmp \
  /usr/bin/eu-elfcompress \
@@ -947,7 +947,7 @@ SYSROOT_DIRS_BLACKLIST += " \
  /usr/lib/weston/weston-simple-im \
  /etc/sysctl.conf \
 "
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
         /usr/share/aclocal/libtool.m4 \
         /usr/share/aclocal/ltargz.m4 \
         /usr/share/aclocal/ltoptions.m4 \

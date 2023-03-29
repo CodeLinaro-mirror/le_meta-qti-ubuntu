@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetyp
 SRC_URI[libfreetype6.md5sum] = "b5ef6ccb4008937e79a8d60dda803f74"
 
 # other configs to feed compilation
-PKG_${UPN} = "libfreetype6"
+PKG:${UPN} = "libfreetype6"
 
 DEPENDS = "libpng zlib" 

@@ -16,8 +16,8 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/e/expat/expat_2.2
 SRC_URI[expat.md5sum] = "1d9b859eba532294f2bb0b8a3f9efc4a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libexpat1"
+PKG:${UPN} = "libexpat1"
 
-#RPROVIDES_libexpat1 += "expat"
+#RPROVIDES:libexpat1 += "expat"
 
 DEPENDS += "libgcc"
