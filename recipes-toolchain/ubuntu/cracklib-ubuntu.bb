@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cracklib2/libcrack2
 SRC_URI[libcrack2.md5sum] = "d9927fd4a97b2165986861b97502775c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcrack2"
+PKG:${UPN} = "libcrack2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib"
 PROVIDES += "cracklib "
