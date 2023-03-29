@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/spatialite/libs
 SRC_URI[libspatialite7.md5sum] = "d7d7fee79d1f112161fcbf3c67280cd2"
 
 # other configs to feed compilation
-PKG_${UPN} = "libspatialite7"
+PKG:${UPN} = "libspatialite7"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc proj geos sqlite3 libxml2 zlib"
 PROVIDES += "libspatialite "
