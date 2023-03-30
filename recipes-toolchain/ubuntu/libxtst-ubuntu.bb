@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxtst/libxtst6
 SRC_URI[libxtst6.md5sum] = "a4ae34aa761976d1c275ff11b34bf607"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxtst6"
+PKG:${UPN} = "libxtst6"
 
 DEPENDS += "libx11 libxext libxi xorgproto"
