@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/p11-kit/libp11-kit0
 SRC_URI[libp11-kit0.md5sum] = "1ebb9e3c5e513a2c29f349e8dc2a9a0c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libp11-kit0"
+PKG:${UPN} = "libp11-kit0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libtasn1 libffi  bash-completion"
 PROVIDES += "p11-kit "

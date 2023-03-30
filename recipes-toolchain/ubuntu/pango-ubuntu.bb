@@ -28,6 +28,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/gir1.2-pan
 SRC_URI[gir1.2-pango-1.0.md5sum] = "40a0456736b5d94202adc975e33202e8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpango-1.0-0"
+PKG:${UPN} = "libpango-1.0-0"
 
 DEPENDS += "fontconfig cairo freetype glib-2.0 fribidi harfbuzz libx11 libthai xft libxrender"
