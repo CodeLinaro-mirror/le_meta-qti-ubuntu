@@ -7,8 +7,8 @@ SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/20.04/release/${UBUNT
 SRC_URI[md5sum] = "b39023c9ed58323c2bb3c324569cff20"
 SRC_URI[sha256sum] = "e54a49b3f5bc1a4242167a3270d0648cabfb9c02b9a59b7a28a860a9b721cde1"
 
-INSANE_SKIP_${PN} += "already-stripped"
-INSANE_SKIP_${PN} += "installed-vs-shipped"
+INSANE_SKIP:${PN} += "already-stripped"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
 DEPENDS += "fakechroot \
             fakeroot "
 
