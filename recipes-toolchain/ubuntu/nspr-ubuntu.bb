@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nspr/libnspr4_4.25-
 SRC_URI[libnspr4.md5sum] = "ab0c15985c00647a32f3e0b876ac2780"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnspr4"
+PKG:${UPN} = "libnspr4"

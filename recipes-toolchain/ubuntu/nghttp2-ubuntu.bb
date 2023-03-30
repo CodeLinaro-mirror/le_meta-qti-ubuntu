@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nghttp2/libnghttp2-
 SRC_URI[libnghttp2-14.md5sum] = "485b152334f0fc07b8288027427781f4"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnghttp2-14"
+PKG:${UPN} = "libnghttp2-14"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  cunit jansson libev libevent libxml2 openssl zlib "
 #DEPENDS += "c-ares"
 PROVIDES += "nghttp2 "
