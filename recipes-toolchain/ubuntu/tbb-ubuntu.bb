@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/t/tbb/libtbb2_202
 SRC_URI[libtbb2.md5sum] = "93d611bf9d86c9338277316a25ec02f3"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtbb2"
+PKG:${UPN} = "libtbb2"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "tbb "

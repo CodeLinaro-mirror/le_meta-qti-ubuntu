@@ -12,5 +12,5 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tcl8.6/libtcl8.6_8.
 SRC_URI[libtcl8.6.md5sum] = "5a51089b989e8e658ebb131ff1eee526"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtcl8.6"
+PKG:${UPN} = "libtcl8.6"
 DEPENDS += "zlib"
