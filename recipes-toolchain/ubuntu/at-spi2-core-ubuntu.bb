@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-core/libats
 SRC_URI[libatspi2.0-0.md5sum] = "5d8fc137479f1478cc8f9f38b921d58a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libatspi2.0-0"
+PKG:${UPN} = "libatspi2.0-0"
 
 DEPENDS += "dbus glib-2.0 libxtst"
