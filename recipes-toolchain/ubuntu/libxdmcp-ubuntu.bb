@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxdmcp/libxdmc
 SRC_URI[libxdmcp6.md5sum] = "1a87759bc2d4199db6514afbe46057ba"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxdmcp6"
+PKG:${UPN} = "libxdmcp6"
 
 DEPENDS += "xorgproto libbsd"

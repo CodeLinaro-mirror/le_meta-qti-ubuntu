@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxext/libxext6
 SRC_URI[libxext6.md5sum] = "300f94cc48e2bef0c26682031a354e97"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxext6"
+PKG:${UPN} = "libxext6"
 
 DEPENDS += "libx11"
