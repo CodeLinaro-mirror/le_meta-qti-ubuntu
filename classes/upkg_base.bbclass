@@ -17,20 +17,21 @@ python __anonymous (){
 
 # RECIPE CONFIG
 SYSROOT_DIRS += "${exec_prefix}/${UBUNTU_TARGET_ARCH}"
-DEPENDS_remove += "${BASEDEPENDS}"
+DEPENDS:remove = "${BASEDEPENDS}"
 PV = "0"
 PR = "0"
 
+INSANE_SKIP:${PN} += "already-stripped"
 # PACKAGE CONFIG
 UBUNTU_TARGET_ARCH = "aarch64-linux-gnu"
-PROVIDES_prepend = "${UPN} "
+PROVIDES:prepend = "${UPN} "
 PACKAGE_BEFORE_PN ?= ""
 PACKAGES = "${UPN}-src ${UPN}-staticdev ${UPN}-dev ${UPN}-doc ${UPN}-locale ${PACKAGE_BEFORE_PN} ${UPN}"
 PACKAGES_DYNAMIC = "^${UPN}-locale-.*"
 FILES = ""
 
 FILES_SOLIBSDEV ?= "${base_libdir}/lib*${SOLIBSDEV} ${libdir}/lib*${SOLIBSDEV}"
-FILES_${UPN} = "${bindir}/* ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS} \
+FILES:${UPN} = "${bindir}/* ${sbindir} ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS} \
             ${sysconfdir} ${sharedstatedir} ${localstatedir} \
             ${base_bindir}/* ${base_sbindir}/* \
             ${base_libdir}/*${SOLIBS} \
@@ -40,23 +41,24 @@ FILES_${UPN} = "${bindir}/* ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS}
             ${datadir}/pixmaps ${datadir}/applications \
             ${datadir}/idl ${datadir}/omf ${datadir}/sounds \
             ${libdir}/bonobo/servers ${libdir}/*.so* \
-            ${libdir}/${UBUNTU_TARGET_ARCH}/* \
+            ${libdir}/${UBUNTU_TARGET_ARCH} \
+			${libdir}/${UBUNTU_TARGET_ARCH}\* \
             ${exec_prefix}/${UBUNTU_TARGET_ARCH} \
             ${base_libdir}/${UBUNTU_TARGET_ARCH}/*.so* \
-            ${includedir} ${FILES_SOLIBSDEV} ${libdir}/*.la \
+            ${includedir}/* ${FILES_SOLIBSDEV} ${libdir}/*.la \
             ${libdir}/*.o ${libdir}/pkgconfig ${datadir}/pkgconfig \
             ${datadir}/aclocal ${base_libdir}/*.o \
             ${libdir}/${BPN}/*.la ${base_libdir}/*.la \
             ${libdir}/cmake ${datadir}/cmake ${libdir}/* \
             ${libdir}/*.a ${base_libdir}/*.a ${libdir}/${BPN}/*.a \
             ${libdir}/${UBUNTU_TARGET_ARCH}/*.a ${base_libdir}/${UBUNTU_TARGET_ARCH}/*.a \
-            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so*"
+            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so* /usr/${UBUNTU_TARGET_ARCH}/lib/* \"
 
-FILES_${UPN}-doc = "${docdir} ${mandir} ${infodir} ${datadir}/gtk-doc \
+FILES:${UPN}-doc = "${docdir} ${datadir}  ${mandir} ${infodir} ${datadir}/gtk-doc \
             ${datadir}/gnome/help"
-SECTION_${UPN}-doc = "doc"
+SECTION:${UPN}-doc = "doc"
 
-ALLOW_EMPTY_${UPN}-dev = "1"
+ALLOW_EMPTY:${UPN}-dev = "1"
 
 # TASK CONFIG
 do_unpack[dirs] = "${DEBOUT}"
