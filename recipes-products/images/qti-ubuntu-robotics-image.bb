@@ -1,4 +1,4 @@
-inherit uimage extrausers populate_qti_sdk_ubuntu
+inherit uimage extrausers
 
 #require include/mdm-ota-target-image-ubi.inc
 require include/ubuntu-ota-target-image-ext4.inc
@@ -13,37 +13,17 @@ do_populate_lic_deploy[noexec] = "1"
 
 DEPENDS += "ubuntu-base"
 
-CORE_IMAGE_BASE_INSTALL = " \
-            kernel-modules \
-            msm-header \
-            systemd-machine-units-ext4 \
-            update-alternatives-recovery \
-            yavta \
-            depends-update \
-            ota-upgrade \
-            e2fsprogs-tools \
-	    packagegroup-startup-scripts-base \
-            packagegroup-startup-scripts \
-	    packagegroup-android-utils-base \
-            packagegroup-android-utils \
-	    packagegroup-qti-dsp \
-            packagegroup-qti-fastcv \
-            packagegroup-qti-cvp \
-            packagegroup-qti-ss-mgr \
-            packagegroup-qti-qmmf \
-            packagegroup-qti-qmmf-sdk \
-            packagegroup-qti-mmframeworks \
-            packagegroup-qti-core \
-            procrank \
-            tdk-chx01-get-data-app \
-            tdk-hvc4223f-scripts \
-            tdk-thermistor-app \
-            packagegroup-qti-robotics \
-            "
-
-#Install packages for debug
-CORE_IMAGE_BASE_INSTALL += " \
-            ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'packagegroup-qti-ubuntu-debug-tools', '', d)} \
+CORE_IMAGE_EXTRA_INSTALL += "\
+        chronyc \
+        e2fsprogs \
+        glib-2.0 \
+        gki-kernel-modules-second-stage \
+        packagegroup-android-utils \
+        packagegroup-qti-core \
+        packagegroup-qti-core-prop \
+        packagegroup-startup-scripts \
+        packagegroup-support-utils \
+        systemd-machine-units \
 "
 
 #Install packages for wlan
@@ -51,7 +31,6 @@ CORE_IMAGE_BASE_INSTALL += " \
 	    ${@bb.utils.contains('MACHINE_FEATURES', 'qti-wifi', 'packagegroup-qti-wifi', '', d)} \
 	    ${@bb.utils.contains('MACHINE_FEATURES', 'qca-wifi', 'packagegroup-qti-qcawifi', '', d)} \
             "
-#install drm
 #Install packages for graphic and display
 CORE_IMAGE_BASE_INSTALL += " \
             adreno \
@@ -106,6 +85,30 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
 			${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2sink', '', d), "", d)} \
 "
+
+
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "chronyc"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-audio"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-bluetooth"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-camera"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-cvp"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-data"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-display"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-dsp"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-fastcv"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-gfx"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-gst"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-ml"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-mmframeworks"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-qmmf"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-robotics"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-securemsm"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-ss-mgr"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-test-sensors-see"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-video"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-wifi"
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-core-prop"
+CORE_IMAGE_BASE_INSTALL:remove:kalama = "packagegroup-core-boot packagegroup-base-extended"
 
 UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
@@ -308,7 +311,7 @@ do_enable_adb_root() {
 }
 
 #install debug symbol
-IMAGE_FEATURES_append = "\
+IMAGE_FEATURES:append = "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', ' dbg-pkgs', '', d)} \
 "
 #----------------------------------------------------------
@@ -322,30 +325,6 @@ ROOTFS_POSTPROCESS_COMMAND += "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'do_enable_coredump; ', '', d)} \
 "
 #----------------------------------------------------------
-
-#Install packages for audio
-CORE_IMAGE_BASE_INSTALL += " \
-	    media \
-	    encoders \
-            packagegroup-qti-audio \
-            omx \
-            soundtrigger \
-            pa-qti-soundtrigger \
-"
-
-CORE_IMAGE_BASE_INSTALL += " \
-	packagegroup-qti-ml \
-"
-
-#Install packages for pulseaudio
-CORE_IMAGE_BASE_INSTALL += " \
-            packagegroup-qti-pulseaudio \
-"
-
-#Install packages for securemsm
-CORE_IMAGE_BASE_INSTALL += " \
-	${@bb.utils.contains('COMBINED_FEATURES', 'qti-security', 'packagegroup-qti-securemsm', '', d)} \
-"
 
 #addtask do_pm before do_rootfs
 #addtask do_rec_pm after do_image_qa before do_image_complete
@@ -457,8 +436,8 @@ def check_packages(d) :
                     deb_name = re.match("PKG_{}: (.*)".format(pkg_regex), line).group(1)
                     buildtime_pkg_list[pkg]["deb_name"] = deb_name
 
-                elif line.startswith("RDEPENDS_{}".format(pkg)) :
-                    rdep_string = re.match("RDEPENDS_{}: (.*)".format(pkg_regex), line).group(1)
+                elif line.startswith("RDEPENDS:{}".format(pkg)) :
+                    rdep_string = re.match("RDEPENDS:{}: (.*)".format(pkg_regex), line).group(1)
                     rdep_list = re.sub(r"\(.*?\)", "", rdep_string).split()
                     buildtime_pkg_list[pkg]["rdep_list"] = rdep_list
 
