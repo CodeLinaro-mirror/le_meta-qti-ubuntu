@@ -21,7 +21,7 @@ SRC_URI[libtinfo-dev.md5sum] = "d33ac4c91d7b24d7441b2816232ffaad"
 SRC_URI[libtinfo6.md5sum] = "4948feed76533621b3b84275f1595f59"
 
 # other configs to feed compilation
-PKG_${UPN} = "libncurses6"
+PKG:${UPN} = "libncurses6"
 PACKAGES += "curses nativesdk-curses"
-RPROVIDES_${UPN} += "curses nativesdk-curses"
+RPROVIDES:${UPN} += "curses nativesdk-curses"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc virtual/update-alternatives"

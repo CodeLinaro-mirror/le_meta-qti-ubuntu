@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mtdev/libmtdev-dev_
 SRC_URI[libmtdev-dev.md5sum] = "c595b8d042359e3c3cd737c31f2e031a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libmtdev1"
+PKG:${UPN} = "libmtdev1"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "mtdev "

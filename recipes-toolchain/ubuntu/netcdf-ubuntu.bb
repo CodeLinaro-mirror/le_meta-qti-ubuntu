@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/n/netcdf/libnetcd
 SRC_URI[libnetcdf15.md5sum] = "58860d0034d95960c7e4121c484c9917"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnetcdf15"
+PKG:${UPN} = "libnetcdf15"
 
 DEPENDS += "hdf5"

@@ -15,6 +15,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/libhogweed5_
 SRC_URI[libhogweed5.md5sum] = "462c9c0f20619873239e03059a5e9d5d"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnettle7"
+PKG:${UPN} = "libnettle7"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  gmp"
 PROVIDES += "nettle "
