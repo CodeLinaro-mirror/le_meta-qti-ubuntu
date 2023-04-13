@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pth/libpth20_2.
 SRC_URI[libpth20.md5sum] = "ea6daa9647da7c0fe6b3ccb2ec084b4d"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpth20"
+PKG:${UPN} = "libpth20"

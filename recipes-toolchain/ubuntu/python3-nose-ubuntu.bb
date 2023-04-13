@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/n/nose/python3-no
 SRC_URI[python3-nose.md5sum] = "5088c03a3f046acafc23189077af64ba"
 
 # other configs to feed compilation
-PKG_${UPN} = "python3-nose"
+PKG:${UPN} = "python3-nose"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  python3  python3"
 PROVIDES += "python3-nose "
