@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pixman/libpixman-1-
 SRC_URI[libpixman-1-0.md5sum] = "e1809b7a8649aa876920a5a803ba48a4"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpixman-1-0"
+PKG:${UPN} = "libpixman-1-0"
 
 #PV = "0"
 #PR = "0"
