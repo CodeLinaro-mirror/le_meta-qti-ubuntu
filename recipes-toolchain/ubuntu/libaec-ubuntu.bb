@@ -16,4 +16,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/liba/libaec/libsz
 SRC_URI[libsz2.md5sum] = "e0150491dc7fe498a6d32f8cb6c19d39"
 
 # other configs to feed compilation
-PKG_${UPN} = "libaec0"
+PKG:${UPN} = "libaec0"

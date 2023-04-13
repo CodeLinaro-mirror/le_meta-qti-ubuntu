@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/a52dec/liba52-0
 SRC_URI[liba52-0.7.4.md5sum] = "81df7b3d55df5472d00ee80940725d5f"
 
 # other configs to feed compilation
-PKG_${UPN} = "liba52-0.7.4"
+PKG:${UPN} = "liba52-0.7.4"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "liba52 "
