@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/m/mpg123/mpg123_1
 SRC_URI[mpg123.md5sum] = "cb34cbbe0f6c5deaedde3d8486dc2874"
 
 # other configs to feed compilation
-PKG_${UPN} = "mpg123"
+PKG:${UPN} = "mpg123"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  pulseaudio"
 PROVIDES += "mpg123 "
