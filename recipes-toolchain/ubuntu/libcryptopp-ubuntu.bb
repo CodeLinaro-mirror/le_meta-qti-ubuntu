@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libc/libcrypto++/
 SRC_URI[libcrypto++6.md5sum] = "ed2ed53eaf74bc7edf0d146c9dd74440"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcrypto++6"
+PKG:${UPN} = "libcrypto++6"
 DEPENDS += ""
 PROVIDES += ""
