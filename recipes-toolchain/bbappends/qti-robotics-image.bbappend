@@ -1,1 +1,1 @@
-CORE_IMAGE_EXTRA_INSTALL_remove += "packagegroup-qti-core-prop \"
+CORE_IMAGE_EXTRA_INSTALL:remove = "packagegroup-qti-core-prop \"
