@@ -13,6 +13,6 @@ do_install() {
     sed -i 's/#HandlePowerKey=poweroff/HandlePowerKey=ignore/' ${D}/etc/systemd/logind.conf
 }
 
-package_remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
+package:remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
 
-FILES_${PN} += "${sysconfdir}/systemd/logind.conf"
+FILES:${PN} += "${sysconfdir}/systemd/logind.conf"

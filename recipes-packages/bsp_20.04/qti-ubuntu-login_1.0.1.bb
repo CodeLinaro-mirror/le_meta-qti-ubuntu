@@ -13,6 +13,6 @@ do_install() {
     sed -i '/pam_securetty.so/d' ${D}/etc/pam.d/login
 }
 
-package_remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
+package:remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
 
-FILES_${PN} += "${sysconfdir}/pam.d/login"
+FILES:${PN} += "${sysconfdir}/pam.d/login"

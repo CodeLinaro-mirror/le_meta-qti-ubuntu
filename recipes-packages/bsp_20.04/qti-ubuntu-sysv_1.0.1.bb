@@ -16,6 +16,6 @@ do_install() {
     echo "/bin/systemctl reboot" >> ${D}/sbin/reboot.sh
 }
 
-package_remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
+package:remove = "${PN}-dbg ${PN}-staticdev ${PN}-dev"
 
-FILES_${PN} += "${base_sbindir}/reboot ${base_sbindir}/reboot.sh"
+FILES:${PN} += "${base_sbindir}/reboot ${base_sbindir}/reboot.sh"
