@@ -20,12 +20,13 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pam/libpam0g_1.3.1-
 SRC_URI[libpam0g.md5sum] = "06a030983fe87f9e38ed250d05495a0c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpam0g"
+PKG:${UPN} = "libpam0g"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc audit "
 #DEPENDS += "flex cracklib virtual/crypt libselinux"
 PROVIDES += "libpam "
+FILES:${UPN} += " ${base_libdir}/${UBUNTU_TARGET_ARCH}/security/*" 
 
-do_install_append(){
+do_install:append(){
 
 cp ${D}/usr/include/security/* ${D}/usr/include/ -rf
 }
