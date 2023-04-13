@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxkbcommon/lib
 SRC_URI[libxkbcommon0.md5sum] = "ee3fb47cda03ac28702d90cdaf78d84d"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxkbcommon0"
+PKG:${UPN} = "libxkbcommon0"
 PROVIDES += "libxkbcommon "
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-macros  wayland wayland-protocols"

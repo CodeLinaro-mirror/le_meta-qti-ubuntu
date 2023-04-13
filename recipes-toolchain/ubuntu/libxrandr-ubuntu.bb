@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrandr/libxra
 SRC_URI[libxrandr2.md5sum] = "1854cb48de76e2f3d82c7e0a5c9c012b"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxrandr2"
+PKG:${UPN} = "libxrandr2"
 
 DEPENDS += "libx11 libxext libxrender xorgproto"
