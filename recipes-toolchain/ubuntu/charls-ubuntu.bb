@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/c/charls/libcharl
 SRC_URI[libcharls2.md5sum] = "057bf8991e14d220264c3d138ec068a5"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcharls2"
+PKG:${UPN} = "libcharls2"
 
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libgcc"

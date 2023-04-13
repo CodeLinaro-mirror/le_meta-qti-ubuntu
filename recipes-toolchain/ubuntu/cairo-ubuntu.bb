@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cairo/libcairo-scri
 SRC_URI[libcairo-script-interpreter2.md5sum] = "7042ae4a7899c60e93fbdf94fd931715"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcairo2"
+PKG:${UPN} = "libcairo2"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libx11 freetype expat fontconfig libxcb pixman libxext libxrender"
 PROVIDES += "cairo "

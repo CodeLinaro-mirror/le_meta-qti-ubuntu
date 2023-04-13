@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/c/console-bridge/
 SRC_URI[libconsole-bridge0.4.md5sum] = "1536fd5e0cbcbe916b48290a9b7506a0"
 
 # other configs to feed compilation
-PKG_${UPN} = "libconsole-bridge0.4"
+PKG:${UPN} = "libconsole-bridge0.4"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 
 #DEPENDS += "boost"
