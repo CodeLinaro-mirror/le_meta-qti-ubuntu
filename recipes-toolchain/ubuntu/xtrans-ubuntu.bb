@@ -8,6 +8,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xtrans/xtrans-dev_1
 SRC_URI[xtrans-dev.md5sum] = "5411362f7caeccc1185750f3a1a508ee"
 
 # other configs to feed compilation
-PKG_${UPN} = "xtrans-dev"
+PKG:${UPN} = "xtrans-dev"
 
 PACKAGE_ARCH = "all"

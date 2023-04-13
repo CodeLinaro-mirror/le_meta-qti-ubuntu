@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xz-utils/liblzma5_5
 SRC_URI[liblzma5.md5sum] = "e92de24a196bfa4657b40f5f72156c96"
 
 # other configs to feed compilation
-PKG_${UPN} = "liblzma5"
+PKG:${UPN} = "liblzma5"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "xz "

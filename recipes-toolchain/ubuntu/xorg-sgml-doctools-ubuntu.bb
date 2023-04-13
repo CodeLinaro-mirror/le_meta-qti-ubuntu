@@ -8,4 +8,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xorg-sgml-doctools/
 SRC_URI[xorg-sgml-doctools.md5sum] = "50af86828f27de21901ac305fcbcd97a"
 
 # other configs to feed compilation
-PKG_${UPN} = "xorg-sgml-doctools"
+PKG:${UPN} = "xorg-sgml-doctools"
