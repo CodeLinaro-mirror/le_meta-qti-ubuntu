@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gmp/libgmp10_6.2.0+
 SRC_URI[libgmp10.md5sum] = "58f7fae1af1a46074d0f429bbfec57ab"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgmp10"
+PKG:${UPN} = "libgmp10"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "gmp "
