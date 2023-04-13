@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libu/libunistring/lib
 SRC_URI[libunistring2.md5sum] = "418c1646f62589ef1e0755f1e1653d93"
 
 # other configs to feed compilation
-PKG_${UPN} = "libunistring2"
+PKG:${UPN} = "libunistring2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libunistring "

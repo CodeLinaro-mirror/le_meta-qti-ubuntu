@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtirpc/libtirp
 SRC_URI[libtirpc3.md5sum] = "36462bf3191f8adb3943f2d1b79f05bd"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtirpc3"
+PKG:${UPN} = "libtirpc3"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libtirpc virtual/librpc"
