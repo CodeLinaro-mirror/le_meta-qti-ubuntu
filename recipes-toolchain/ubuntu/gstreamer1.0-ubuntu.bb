@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gstreamer1.0/libgst
 SRC_URI[libgstreamer1.0-0.md5sum] = "35b6db3329422082c41f91981d9294b6"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstreamer1.0-0"
+PKG:${UPN} = "libgstreamer1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/libc glib-2.0 libxml2  gobject-introspection"
 PROVIDES += "gstreamer1.0 "

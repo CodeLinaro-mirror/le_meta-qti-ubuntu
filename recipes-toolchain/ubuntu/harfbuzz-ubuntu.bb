@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/h/harfbuzz/libharfbuz
 SRC_URI[libharfbuzz-dev.md5sum] = "63432e248c79540ad89f876089a0e709"
 
 # other configs to feed compilation
-PKG_${UPN} = "libharfbuzz0b"
+PKG:${UPN} = "libharfbuzz0b"
 
 DEPENDS += "icu graphite2 glib-2.0"

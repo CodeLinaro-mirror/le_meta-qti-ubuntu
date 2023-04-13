@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libj/libjsoncpp/libjs
 SRC_URI[libjsoncpp1.md5sum] = "3c3dd0461f04d1fd57927c5949a6992e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libjsoncpp1"
+PKG:${UPN} = "libjsoncpp1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "jsoncpp "

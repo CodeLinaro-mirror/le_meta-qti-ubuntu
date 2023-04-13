@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/j/jbigkit/libjbig0_2.
 SRC_URI[libjbig0.md5sum] = "12e7f85273927967f7b5a2ce0147ee92"
 
 # other configs to feed compilation
-PKG_${UPN} = "libjbig0"
+PKG:${UPN} = "libjbig0"
