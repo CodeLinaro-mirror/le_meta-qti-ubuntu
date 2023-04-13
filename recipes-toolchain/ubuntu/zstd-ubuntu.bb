@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libz/libzstd/libzstd1
 SRC_URI[libzstd1.md5sum] = "f26cfd87e0c23d6083da25c825d6cd7f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libzstd1"
+PKG:${UPN} = "libzstd1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "zstd "

@@ -164,7 +164,7 @@ python apply_update_alternative_renames () {
     # expand files from FILES
     def expand_files(d, pkg):
         pkgdest = d.getVar('PKGD') or ""
-        old_files = d.getVar('FILES_%s' % pkg) or ""
+        old_files = d.getVar('FILES:%s' % pkg) or ""
         new_files = []
         file_list = []
         if not old_files:
@@ -179,20 +179,20 @@ python apply_update_alternative_renames () {
         new_files.sort()
         for f in new_files:
             file_list.append(f[len(pkgdest):])
-        d.setVar('FILES_%s' % pkg, ' '.join(file_list))
+        d.setVar('FILES:%s' % pkg, ' '.join(file_list))
 
 
     def update_files(alt_target, alt_target_rename, pkg, d):
-        f = d.getVar('FILES_' + pkg)
+        f = d.getVar('FILES:' + pkg)
         if f:
             f = re.sub(r'(^|\s)%s(\s|$)' % re.escape (alt_target), r'\1%s\2' % alt_target_rename, f)
-            d.setVar('FILES_' + pkg, f)
+            d.setVar('FILES:' + pkg, f)
 
     def add_files( alt_target, pkg, d):
-        f = d.getVar('FILES_' + pkg)
+        f = d.getVar('FILES:' + pkg)
         if f:
             f = f + " " +alt_target
-            d.setVar('FILES_' + pkg, f)    
+            d.setVar('FILES:' + pkg, f)
 
     # Check for deprecated usage...
     pn = d.getVar('BPN')
@@ -205,12 +205,12 @@ python apply_update_alternative_renames () {
         if (d.getVar('ALTERNATIVE_%s' % pkg) or "").split():
             expand_files(d, pkg)
             # append package name to qti-xxxxx
-            pkg_rename = d.getVar('PKG_%s' % pkg) or ""
+            pkg_rename = d.getVar('PKG:%s' % pkg) or ""
             if pkg_rename:
                pkg_rename = 'qti-' + pkg_rename
             else:
                pkg_rename = 'qti-' + pkg
-            d.setVar('PKG_%s' % pkg, pkg_rename)
+            d.setVar('PKG:%s' % pkg, pkg_rename)
         else:
             continue 
 
@@ -349,7 +349,7 @@ def update_alternatives_alt_targets(d, pkg):
 
     return updates
 
-PACKAGESPLITFUNCS_prepend = "${@bb.utils.contains("DEPENDS", "virtual/update-alternatives", " ", "populate_packages_updatealternatives ",d)}"
+PACKAGESPLITFUNCS:prepend = "${@bb.utils.contains("DEPENDS", "virtual/update-alternatives", " ", "populate_packages_updatealternatives ",d)}"
 
 python populate_packages_updatealternatives () {
     if not update_alternatives_enabled(d):
@@ -381,7 +381,7 @@ python populate_packages_updatealternatives () {
             d.setVar('pkg_prerm_%s' % pkg, prerm)
 }
 
-python package_do_filedeps_append () {
+python package_do_filedeps:append () {
     if update_alternatives_enabled(d):
         apply_update_alternative_provides(d)
 }
@@ -405,7 +405,7 @@ def apply_update_alternative_provides(d):
 
             # Add file provide
             trans_target = oe.package.file_translate(alt_target)
-            d.appendVar('FILERPROVIDES_%s_%s' % (trans_target, pkg), " " + alt_link)
+            d.appendVar('FILERPROVIDES:%s_%s' % (trans_target, pkg), " " + alt_link)
             if not trans_target in (d.getVar('FILERPROVIDESFLIST_%s' % pkg) or ""):
                 d.appendVar('FILERPROVIDESFLIST_%s' % pkg, " " + trans_target)
 

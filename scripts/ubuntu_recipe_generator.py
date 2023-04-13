@@ -139,7 +139,7 @@ def generate_bb(pkgs,info_list):
         os.system("echo '' >> %s" %recipe_path)
         os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.bb" %(deb[0],RN))
     os.system("echo '# other configs to feed compilation' >> %s" %recipe_path)
-    os.system("echo 'PKG_${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
+    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
     os.system("echo 'DEPENDS += \"%s\"' >> %s" %(info_list[0],recipe_path))
     os.system("echo 'PROVIDES += \"%s\"' >> %s" %(info_list[1],recipe_path))
     # os.system("echo 'RDEPENDS += \"%s\"' >> %s" %(info_list[1],recipe_path))
@@ -180,20 +180,20 @@ def generate_packages_bb(pkgs):
         os.system("echo '' >> %s" %recipe_path)
         os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.bb" %(deb[0],RN))
     os.system("echo '# other configs to feed compilation' >> %s" %recipe_path)
-    os.system("echo 'PKG_${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
+    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
     print("The recipe has generated:\n")
     print("    %s\n" %recipe_path)
 
 
 def add_conf(pkgs):
     # add into tcmode-external-ubuntu.inc
-    os.system("sed -i '/PROVIDER_%s /d' %s" %(RN,tcmode_path))
-    os.system("sed -i '/PROVIDER_%s-/d' %s" %(RN,tcmode_path))
-    os.system("echo 'PREFERRED_PROVIDER_%s = \"%s-ubuntu\"' >> %s" %(RN,RN,tcmode_path))
+    os.system("sed -i '/PROVIDER:%s /d' %s" %(RN,tcmode_path))
+    os.system("sed -i '/PROVIDER:%s-/d' %s" %(RN,tcmode_path))
+    os.system("echo 'PREFERRED_PROVIDER:%s = \"%s-ubuntu\"' >> %s" %(RN,RN,tcmode_path))
 
     # add into recipe-pn-blacklist
     os.system("sed -i '/\[%s\]/d' %s" %(RN,blacklist_path))
-    os.system("echo 'PNBLACKLIST[%s] = \"Using %s-ubuntu\"' >> %s" %(RN,RN,blacklist_path))
+    os.system("echo 'SKIP_RECIPE[%s] = \"Using %s-ubuntu\"' >> %s" %(RN,RN,blacklist_path))
 
     # add into ubuntu-base.inc 
     os.system("sed -i '$a \\\\n#Package Required by %s-ubuntu' %s" %(RN,ubuntubase_path))

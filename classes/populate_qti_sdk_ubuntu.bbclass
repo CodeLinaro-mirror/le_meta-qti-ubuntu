@@ -36,7 +36,7 @@
 
 inherit populate_sdk_ext
 
-python copy_buildsystem_append() {
+python copy_buildsystem:append() {
     # Create src directory in extensible SDK to copy the project sources
     bb.utils.mkdirhier(baseoutpath + '/src')
     # Enable the use of WORKSPACE variable on an extensible SDK
@@ -48,13 +48,13 @@ python copy_buildsystem_append() {
 }
 
 # To include protoc compiler in SDK
-TOOLCHAIN_HOST_TASK_append = " nativesdk-protobuf-compiler "
+TOOLCHAIN_HOST_TASK:append = " nativesdk-protobuf-compiler "
 
 # Add nativesdk-llvm-arm-toolchain in SDK to run on SDKMACHINE
-TOOLCHAIN_HOST_TASK_append = " nativesdk-llvm-arm-toolchain"
+TOOLCHAIN_HOST_TASK:append = " nativesdk-llvm-arm-toolchain"
 
 # To include kernel headers in SDK
-TOOLCHAIN_TARGET_TASK_append = " linux-msm-headers-dev"
+TOOLCHAIN_TARGET_TASK:append = " linux-msm-headers-dev"
 
 # To include kernel sources in SDK to build kernel modules
-TOOLCHAIN_TARGET_TASK_append = "  ath6kl-utils-staticdev"
+TOOLCHAIN_TARGET_TASK:append = "  ath6kl-utils-staticdev"
