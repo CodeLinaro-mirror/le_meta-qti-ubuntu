@@ -1,3 +1,3 @@
-RDEPENDS_packagegroup-qti-ml_remove = "libgomp"
-RDEPENDS_packagegroup-qti-ml-tflite_append = "libfmq"
-RDEPENDS_packagegroup-qti-ml_remove = "libgomp-dev"
+RDEPENDS:packagegroup-qti-ml:remove = "libgomp"
+RDEPENDS:packagegroup-qti-ml-tflite:append = "libfmq"
+RDEPENDS:packagegroup-qti-ml:remove = "libgomp-dev"
