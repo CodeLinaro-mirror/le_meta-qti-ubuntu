@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libevdev/libevde
 SRC_URI[libevdev2.md5sum] = "3405d5ab302ef8ea58ca7b1ed50a4098"
 
 # other configs to feed compilation
-PKG_${UPN} = "libevdev2"
+PKG:${UPN} = "libevdev2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libevdev libevdev-dev"
 #RDEPENDS += "libevdev "

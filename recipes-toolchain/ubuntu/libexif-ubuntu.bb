@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libexif/libexif1
 SRC_URI[libexif12.md5sum] = "45b640cc8f09677a6d44a860f0448e3d"
 
 # other configs to feed compilation
-PKG_${UPN} = "libexif12"
+PKG:${UPN} = "libexif12"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libexif "
