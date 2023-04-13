@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xerces-c/libxer
 SRC_URI[libxerces-c3.2.md5sum] = "fae6b41e30f0062ba3cf912f804d6602"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxerces-c3.2"
+PKG:${UPN} = "libxerces-c3.2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  curl icu"
 PROVIDES += "xerces-c "

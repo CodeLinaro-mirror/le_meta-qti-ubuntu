@@ -44,6 +44,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/v/v4l-utils/v4l-u
 SRC_URI[v4l-utils.md5sum] = "9d30c29f93c7a531640b06ada9f8b4e6"
 
 # other configs to feed compilation
-PKG_${UPN} = "v4l-utils"
+PKG:${UPN} = "v4l-utils"
 
 PROVIDES += "media-ctl ir-keytable rc-keymaps libv4l libv4l-dev"

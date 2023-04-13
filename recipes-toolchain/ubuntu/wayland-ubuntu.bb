@@ -28,14 +28,14 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/w/wayland/libwayland-
 SRC_URI[libwayland-egl1.md5sum] = "ddea0e5db76e33fa2ba61b77e7c69097"
 
 # other configs to feed compilation
-PKG_${UPN} = "libwayland-egl1"
+PKG:${UPN} = "libwayland-egl1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libffi expat libxml2 "
 PROVIDES += "wayland "
 
-SYSROOT_DIRS_BLACKLIST_qrb5165 += " \
+SYSROOT_DIRS_IGNORE += " \
 ${libdir}/${UBUN_TARGET_SYS}/pkgconfig/wayland-egl.pc \
 "
 
-do_install_append_qrb5165(){
+do_install:append(){
 	rm -rf ${D}/${libdir}/${UBUN_TARGET_SYS}/libwayland-egl.so*
 }
