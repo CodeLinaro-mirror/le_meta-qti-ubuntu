@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgpg-error/lib
 SRC_URI[libgpg-error0.md5sum] = "5bcfb76578115c3ca120ae4286533900"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgpg-error0"
+PKG:${UPN} = "libgpg-error0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libgpg-error "

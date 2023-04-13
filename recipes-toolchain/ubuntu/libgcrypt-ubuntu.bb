@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libg
 SRC_URI[libgcrypt20.md5sum] = "61217026493caca5224939cc99e8b17a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgcrypt20"
+PKG:${UPN} = "libgcrypt20"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libgpg-error libcap"
 PROVIDES += "libgcrypt libgcrypt20"
-RPROVIDES_${UPN} += "libgcrypt20"
+RPROVIDES:${UPN} += "libgcrypt20"
