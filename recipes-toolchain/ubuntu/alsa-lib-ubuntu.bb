@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/alsa-lib/libasound2
 SRC_URI[libasound2.md5sum] = "fbefc5f478d87b3b153287c88bdb6d84"
 
 # other configs to feed compilation
-PKG_${UPN} = "libasound2"
+PKG:${UPN} = "libasound2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "alsa-lib "
