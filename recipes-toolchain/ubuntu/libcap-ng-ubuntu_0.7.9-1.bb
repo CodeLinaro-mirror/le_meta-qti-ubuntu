@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcap-ng/libcap
 SRC_URI[libcap-ng0.md5sum] = "faeb3e0ffdd91f467951824e743096ae"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcap-ng0"
+PKG:${UPN} = "libcap-ng0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libcap-ng "
