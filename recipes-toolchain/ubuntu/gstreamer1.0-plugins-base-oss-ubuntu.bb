@@ -25,14 +25,14 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0
 SRC_URI[gstreamer1.0-plugins-base.md5sum] = "33bd21920eb5aeb484afc0f5b29f26b8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstreamer-plugins-base1.0-0"
+PKG:${UPN} = "libgstreamer-plugins-base1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 iso-codes util-linux zlib libxcb glib-2.0  gobject-introspection orc"
 PROVIDES = " gstreamer1.0-plugins-base-oss"
 
 #PACKAGES += "gstreamer1.0-plugins-base"
-#RPROVIDES_gstreamer1.0-plugins-base += "gstreamer1.0-plugins-base"
+#RPROVIDES:gstreamer1.0-plugins-base += "gstreamer1.0-plugins-base"
 
-do_install_append(){
+do_install:append(){
 	rm -rf ${D}/usr/include/gstreamer-1.0/gst/audio
 	rm -rf ${D}/usr/lib/aarch64-linux-gnu/libgstaudio-1.0.so*
 }
