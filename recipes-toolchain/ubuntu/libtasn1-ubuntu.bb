@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtasn1-6/libta
 SRC_URI[libtasn1-6.md5sum] = "51c13005f6e7d32cc6b935fc1b8a327b"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtasn1-6"
+PKG:${UPN} = "libtasn1-6"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libtasn1 "
