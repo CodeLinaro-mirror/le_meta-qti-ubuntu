@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpng1.6/libpng
 SRC_URI[libpng-dev.md5sum] = "05d3dc4ceeee1a4893a5afb268cff79e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpng16-16"
+PKG:${UPN} = "libpng16-16"
 
 DEPENDS += "zlib"

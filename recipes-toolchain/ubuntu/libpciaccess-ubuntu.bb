@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpciaccess/lib
 SRC_URI[libpciaccess0.md5sum] = "04829f610086417a8f80c664d36254db"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpciaccess0"
+PKG:${UPN} = "libpciaccess0"
 PROVIDES += "libpciaccess "
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-macros"
