@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/q/qhull/libqhull7
 SRC_URI[libqhull7.md5sum] = "16c6edd259c3785c1765c763a99e9b68"
 
 # other configs to feed compilation
-PKG_${UPN} = "libqhull7"
+PKG:${UPN} = "libqhull7"
 DEPENDS += ""
 PROVIDES += ""
