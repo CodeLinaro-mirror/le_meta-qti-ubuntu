@@ -1,1 +1,1 @@
-PACKAGES_remove = "libltdl ${PN}-dbg"
+PACKAGES:remove = "libltdl ${PN}-dbg"
