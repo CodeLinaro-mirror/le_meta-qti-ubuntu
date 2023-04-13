@@ -44,13 +44,13 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-10-cross/libtsa
 SRC_URI[libtsan0.md5sum] = "7abe15b6536782c6cb6e8dc171db5480"
 
 # other configs to feed compilation
-PKG_${UPN} = "libstdc++-10-dev"
+PKG:${UPN} = "libstdc++-10-dev"
 DEPENDS += "   virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-g++ libgcc virtual/libc"
 PROVIDES += "libgfortran gcc-runtime virtual/aarch64-linux-gnu-compilerlibs libstdc++ libstdc++-dev"
-RPROVIDES_{UPN} = "libstdc++ libstdc++-dev"
-PKG_libstdc++ = "libstdc++6"
+RPROVIDES:{UPN} = "libstdc++ libstdc++-dev"
+PKG:libstdc++ = "libstdc++6"
 
-do_install_append(){
+do_install:append(){
 #	cp -rf ${D}/usr/lib/gcc/aarch64-linux-gnu/10/* ${D}/usr/lib/
 #	cp -rf ${D}${includedir}/c++/10/* ${D}${includedir}/c++/
 #	cp -rf -H ${D}/usr/${UBUN_TARGET_SYS}/lib/* ${D}${libdir}/${UBUN_TARGET_SYS}

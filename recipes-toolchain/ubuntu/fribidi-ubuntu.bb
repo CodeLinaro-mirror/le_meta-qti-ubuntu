@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/fribidi/libfrib
 SRC_URI[libfribidi-bin.md5sum] = "5b604668c94016ccb47d2ea49763c71c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libfribidi0"
+PKG:${UPN} = "libfribidi0"
 
 DEPENDS += "virtual/libc"
