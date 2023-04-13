@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpsl/libpsl5_0
 SRC_URI[libpsl5.md5sum] = "4071d38db6a0cfe3465522cb95473e1c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpsl5"
+PKG:${UPN} = "libpsl5"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc   libidn2 libunistring"
 PROVIDES += "libpsl "

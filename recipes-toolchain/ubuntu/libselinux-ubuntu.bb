@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libselinux/libse
 SRC_URI[libselinux1.md5sum] = "27f6b805e67028b00a012663edfa198f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libselinux1"
+PKG:${UPN} = "libselinux1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  libsepol libpcre libpcre2"
 PROVIDES += "libselinux "

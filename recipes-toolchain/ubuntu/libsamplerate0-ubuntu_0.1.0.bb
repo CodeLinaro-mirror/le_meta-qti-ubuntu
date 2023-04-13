@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsamplerate/li
 SRC_URI[libsamplerate0-dev.md5sum] = "d4cfb1756cdc365271ddea21be2448b8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libsamplerate0"
+PKG:${UPN} = "libsamplerate0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libsndfile1"
 PROVIDES += "libsamplerate0 "

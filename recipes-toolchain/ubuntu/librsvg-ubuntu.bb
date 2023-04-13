@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libr/librsvg/librsvg2
 SRC_URI[librsvg2-2.md5sum] = "31006729e4f9e5a7b104a91110c65583"
 
 # other configs to feed compilation
-PKG_${UPN} = "librsvg2-2"
+PKG:${UPN} = "librsvg2-2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc cairo gdk-pixbuf glib-2.0 libcroco libxml2 pango  gobject-introspection"
 PROVIDES += "librsvg "
