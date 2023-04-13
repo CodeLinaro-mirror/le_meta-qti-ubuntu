@@ -5,7 +5,7 @@ LICENSE = "BSD-3-clause-clear"
 
 DEPENDS += "console-bridge"
 
-SYSROOT_DIRS_append = "/opt/ros/dashing"
+SYSROOT_DIRS:append = "/opt/ros/dashing"
 
 do_install() {
     CP_ARGS="-Prfd --preserve=mode,timestamps --no-preserve=ownership"
