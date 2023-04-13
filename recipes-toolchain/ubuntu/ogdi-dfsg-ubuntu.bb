@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/o/ogdi-dfsg/libog
 SRC_URI[libogdi4.1.md5sum] = "55605e719ae6ebd4af6d04b3fc66a491"
 
 # other configs to feed compilation
-PKG_${UPN} = "libogdi4.1"
+PKG:${UPN} = "libogdi4.1"

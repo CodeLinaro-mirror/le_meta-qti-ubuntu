@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nss/libnss3_3.49.1-
 SRC_URI[libnss3.md5sum] = "d8249e4f338137303519b1d68d5c121f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libnss3"
+PKG:${UPN} = "libnss3"
 
 DEPENDS += "nspr sqlite3"
