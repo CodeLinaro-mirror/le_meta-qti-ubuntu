@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/superlu/libsupe
 SRC_URI[libsuperlu5.md5sum] = "5ca7ab740ef4bdea2e81675fb2ef6b8c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libsuperlu5"
+PKG:${UPN} = "libsuperlu5"
 
 DEPENDS += "lapack"
