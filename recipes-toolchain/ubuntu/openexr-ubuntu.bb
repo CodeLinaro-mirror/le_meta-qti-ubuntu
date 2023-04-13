@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/o/openexr/libopen
 SRC_URI[libopenexr24.md5sum] = "7b7e6c73d6b57ea124b603fa4ed24975"
 
 # other configs to feed compilation
-PKG_${UPN} = "libopenexr24"
+PKG:${UPN} = "libopenexr24"
 
 DEPENDS += "ilmbase zlib libgcc libstdc++ "

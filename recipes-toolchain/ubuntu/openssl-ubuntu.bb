@@ -16,7 +16,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/o/openssl/libssl1.1_1
 SRC_URI[libssl1.1.md5sum] = "a038507108a3e8ee50853fedc2706c89"
 
 # other configs to feed compilation
-PKG_${UPN} = "openssl"
+PKG:${UPN} = "openssl"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"
 PROVIDES += "openssl "
-RPROVIDES_openssl += "openssl-bin"
+RPROVIDES:openssl += "openssl-bin"
