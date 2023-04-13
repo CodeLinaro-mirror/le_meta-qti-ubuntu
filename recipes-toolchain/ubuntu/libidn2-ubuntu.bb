@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libidn2/libidn2-
 SRC_URI[libidn2-0.md5sum] = "e90f3f389370955d9d380b140b271092"
 
 # other configs to feed compilation
-PKG_${UPN} = "libidn2-0"
+PKG:${UPN} = "libidn2-0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc virtual/libiconv libunistring "
 PROVIDES += "libidn2 "
