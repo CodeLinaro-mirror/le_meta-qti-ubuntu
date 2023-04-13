@@ -44,6 +44,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/e2fsprogs
 SRC_URI[e2fsprogs.md5sum] = "2caacd0a81cec14e622d3a0866418e31"
 
 # other configs to feed compilation
-PKG_${UPN} = "e2fsprogs"
+PKG:${UPN} = "e2fsprogs"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-linux attr"
 PROVIDES += "e2fsprogs "
+FILES:${UPN} += "${base_libdir}/systemd/ ${base_libdir}/systemd/system/"
