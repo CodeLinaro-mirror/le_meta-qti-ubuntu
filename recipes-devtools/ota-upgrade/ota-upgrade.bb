@@ -10,7 +10,7 @@ SRC_URI   += "file://ufs-bsg.rules"
 do_config[noexec]="1"
 do_compile[noexec]="1"
 
-do_install_append() {
+do_install:append() {
 	install -m 0744 ${WORKDIR}/ota-upgrade.sh \
 		   -D ${D}${bindir}/ota-upgrade.sh
 	install -m 0755 ${WORKDIR}/ufs-bsg.rules \
@@ -19,4 +19,4 @@ do_install_append() {
 
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-FILES_${PN} += "ota-upgrade.sh"
+FILES:${PN} += "ota-upgrade.sh"
