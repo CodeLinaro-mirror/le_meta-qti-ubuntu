@@ -16,10 +16,249 @@ zip \
 ssh-import-id \
 "
 
-UBUN_PLATFORM_EXTRA_PACKAGES = " libseccomp-dev \
+
+UBUN_PLATFORM_EXTRA_PACKAGES = " \
+libgdal26 \
+libcrypto++-utils \
+libcrypto++6 \
+xtrans-dev \
+libboost1.71-dev \
+libboost-wave1.71.0 \
+libboost-type-erasure1.71.0 \
+libboost-timer1.71.0 \
+libboost-thread1.71.0 \
+libboost-test1.71.0 \
+libboost-system1.71.0 \
+libboost-stacktrace1.71.0 \
+libboost-serialization1.71.0 \
+libboost-regex1.71.0 \
+libboost-random1.71.0 \
+libboost-python1.71.0 \
+libboost-program-options1.71.0 \
+libboost-numpy1.71.0 \
+libboost-mpi-python1.71.0 \
+libboost-mpi1.71.0 \
+libboost-math1.71.0 \
+libboost-log1.71.0 \
+libboost-locale1.71.0 \
+libboost-iostreams1.71.0 \
+libboost-graph-parallel1.71.0 \
+libboost-graph1.71.0 \
+libboost-filesystem1.71.0 \
+libboost-fiber1.71.0 \
+libboost-date-time1.71.0 \
+libboost-coroutine1.71.0 \
+libboost-contract1.71.0 \
+libboost-context1.71.0 \
+libboost-container1.71.0 \
+libboost-chrono1.71.0 \
+libboost-atomic1.71.0 \
+x11proto-xinerama-dev \
+libpthread-stubs0-dev \
+libatomic-ops-dev \
+libxtst6 \
+libxinerama1 \
+libxi6 \
+libxfixes3 \
+libxdamage1 \
+libxcursor1 \
+libxcomposite1 \
+libnss3 \
+libnpth0 \
+libatspi2.0-0 \
+gir1.2-atspi-2.0 \
+libatk-bridge2.0-0 \
+libatk-adaptor \
+libxext6 \
+libxrender1 \
+libxrandr2 \
+libcurl3-nss \
+libcurl3-gnutls \
+libsocket++1 \
+libilmbase24 \
+libodbc1 \
+odbcinst1debian2 \
+libjbig0 \
+libvtkgdcm-java \
+libgdcm-java \
+python3-vtkgdcm \
+libvtkgdcm-cil \
+libvtkgdcm3.0 \
+python3-gdcm \
+libgdcm-cil \
+libgdcm3.0 \
+libopenexr24 \
+libcurl3-nss \
+libcurl3-gnutls \
+libnspr4 \
+libtcl8.6 \
+libminizip1 \
+libpth20 \
+libblas64-3 \
+libblas3 \
+libarpack2 \
+libparpack2 \
+libsuperlu5 \
+libsz2 \
+libaec0 \
+libpgtypes3 \
+libecpg-compat3 \
+libecpg6 \
+libpq5 \
+libpoppler97 \
+libpoppler-cpp0v5 \
+libpoppler-qt5-1 \
+gir1.2-poppler-0.18 \
+libpoppler-glib8 \
+libopenjp3d7 \
+libopenjpip7 \
+libopenjp2-7 \
+libodbc1 \
+libzstd1 \
+zstd \
+libxerces-c3.2 \
+liburiparser1 \
+libspatialite7 \
+libproj15 \
+libpq5 \
+libpgtypes3 \
+libecpg-compat3 \
+libecpg6 \
+libpq5 \
+libpoppler97 \
+libpoppler-cpp0v5 \
+libpoppler-qt5-1 \
+gir1.2-poppler-0.18 \
+libpoppler-glib8 \
 libpcrecpp0v5 \
+libpcre3 \
+libpcre32-3 \
+libpcre16-3 \
+libopenjp3d7 \
+libopenjpip7 \
+libopenjp2-7 \
+libogdi4.1 \
+libnetcdf15 \
+libepoxy0 \
+libatk1.0-0 \
+gir1.2-atk-1.0 \
+libatk1.0-data \
+libgail-3-0 \
+gir1.2-gtk-3.0 \
+libgtk-3-doc \
+libgtk-3-bin \
+libgtk-3-common \
+libgtk-3-0 \
+v4l-utils \
+ir-keytable \
+qv4l2 \
+dvb-tools \
+libdvbv5-0 \
+libv4l2rds0 \
+libv4lconvert0 \
+libv4l-0 \
+python3-nose \
+python-nose \
+libexif12 \
+python3-numpy \
+python-numpy \
+libtiff-opengl \
+libtiff-tools \
+libtiffxx5 \
+libtiff5 \
+libtool \
+libtool-bin \
+libltdl7 \
+bash-completion \
+udev \
+libpcap0.8 \
+libjson-glib-1.0-0 \
+libdaemon0 \
 libuvc0 \
-libuvc-dev \
+libspdlog1 \
+gstreamer1.0-libav \
+gstreamer1.0-plugins-base \
+libgstreamer-plugins-base1.0-0 \
+libgstreamer-gl1.0-0 \
+gstreamer1.0-gl \
+gstreamer1.0-plugins-ugly \
+libgstreamer-plugins-good1.0-0 \
+gstreamer1.0-plugins-good \
+libgstreamer-plugins-base1.0-0 \
+gstreamer1.0-plugins-base \
+libgstreamer-plugins-bad1.0-0 \
+gstreamer1.0-plugins-base \
+gstreamer1.0-plugins-bad \
+libdrm2 \
+libdrm-freedreno1 \
+gobject-introspection \
+gir1.2-glib-2.0 \
+libgirepository-1.0-1 \
+libgfortran5 \
+libtsan0 \
+libstdc++6 \
+liblsan0 \
+libitm1 \
+libgomp1 \
+libatomic1 \
+libtbb2 \
+libaudit1 \
+libauparse0 \
+python3-audit \
+libtirpc3 \
+liblz4-1 \
+libconsole-bridge0.4 \
+libssh-4 \
+libbrotli1 \
+python3-brotli \
+libkmod2 \
+liborc-0.4-0 \
+libcap-ng0 \
+python3-cap-ng \
+alsa-utils \
+libsbc1 \
+libasound2-plugins \
+libasound2 \
+libasound2-plugin-smixer \
+libatopology2 \
+libsepol1 \
+libselinux1 \
+python3-selinux \
+libpcre3 \
+libpcre32-3 \
+libpcre16-3 \
+libpcre2-8-0 \
+libpcre2-16-0 \
+libpcre2-32-0 \
+liblzma5 \
+libffi7 \
+libpciaccess0 \
+libinput10 \
+libsystemd0 \
+systemd \
+libp11-kit0 \
+libtasn1-6 \
+curl \
+libcurl4 \
+libkrb5support0 \
+libkrb5-3 \
+libkrb5-26-heimdal \
+libgssapi-krb5-2 \
+libkeyutils1 \
+libkrb5-3 \
+libkrb5-3 \
+libgpg-error0 \
+libgcrypt20 \
+libldap-2.4-2 \
+librtmp1 \
+libsasl2-2 \
+libsasl2-modules \
+libsasl2-2 \
+libnettle7 \
+libnettle7 \
+libgmp10 \
+libcap2 \
+iso-codes \
 libseccomp2 \
 seccomp \
 openssh-server \
@@ -39,29 +278,47 @@ strace \
 valgrind \
 "
 
-#Packages to enasure display and audio function
-UBUN_MULTIMEDIA_BASIC_PACKAFES = " xkb-data \
-libdrm-tests \
-kbd \
-"
+
+#Packages to ensure display and audio function
+UBUN_MULTIMEDIA_BASIC_PACKAFES = " alsa-utils \
+                                   xkb-data \
+                                   libdrm-tests \
+                                   kbd \
+                                 "
 
 #video, camera packages
 UBUN_MULTIMEDIA_PACKAFES = " gstreamer1.0-alsa \
-gstreamer1.0-gtk3 \
-gstreamer1.0-rtsp \
-libgstrtspserver-1.0-0 \
-lsb-release \
-python3-argcomplete \
-gnupg2 \
-weston \
-libweston-8-0 \
-libcc1-0 \
-libspeexdsp1 \
-libspeexdsp-dev \
-libspeex1 \
-libspeex-dev \
-linux-libc-dev \
-"
+                             gstreamer1.0-gtk3 \
+                             gstreamer1.0-plugins-base-apps \
+                             gstreamer1.0-rtsp \
+                             libgstrtspserver-1.0-0 \
+                             libidn2-0 \
+                             libunistring2 \
+                             libk5crypto3 \
+                             libcom-err2 \
+                             libgssapi3-heimdal \
+                             libgnutls30 \
+                             libhogweed5 \
+                             libheimntlm0-heimdal \
+                             libasn1-8-heimdal \
+                             libhcrypto4-heimdal \
+                             libroken18-heimdal \
+                             libwind0-heimdal \
+                             libheimbase1-heimdal \
+                             libhx509-5-heimdal \
+                             lsb-release \
+                             python3-argcomplete \
+                             gnupg2 \
+                             weston \
+                             libweston-8-0 \
+                             libcc1-0 \
+                             libspeexdsp1 \
+                             libspeex1 \
+                             libwrap0 \
+                             liba52-0.7.4 \
+                             libqhull7 \
+                             libcrypto++6 \
+                             "
 
 
 UBUN_BASIC_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES}"

@@ -6,9 +6,9 @@ LIC_FILES_CHKSUM = "file://COPYING;md5=8a43f747016f82968a6e7aabae1ebdda"
 # inherit autotools
 inherit autotools-brokensep pkgconfig
 
-RDEPENDS_fakechroot = "perl"
+RDEPENDS:fakechroot = "perl"
 #INSANE_SKIP_fakechroot += "dev-deps"
-FILES_${PN} += "${libdir}/*"
+FILES:${PN} += "${libdir}/*"
 
 S = "${WORKDIR}/git"
 
