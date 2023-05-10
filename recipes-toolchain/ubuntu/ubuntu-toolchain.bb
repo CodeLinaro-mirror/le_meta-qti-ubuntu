@@ -22,9 +22,8 @@
 # License applies to this recipe code, not the toolchain itself
 LICENSE = "BSD-3-Clause & MIT"
 
-DEPENDS += "download-manager-native"
-require files-blacklist.inc
-#require ubuntu-base-file-blacklist-alternative.inc
+#DEPENDS += "download-manager-native"
+
 INHIBIT_SYSROOT_STRIP = "1"
 INHIBIT_DEFAULT_DEPS = "1"
 INHIBIT_PACKAGE_STRIP = "1"
@@ -33,25 +32,6 @@ do_install_armmultilib[noexec] = "1"
 do_package_qa[noexec] = "1"
 PACKAGES:remove = "${PN}-dbg"
 
-#ALLOW_EMPTY:${PN} = "1"
-#ALLOW_EMPTY:${PN}-dev = "1"
-#ALLOW_EMPTY:${PN}-staticdev = "1"
-ALLOW_EMPTY_gcc-sanitizers-dev = "1"
-ALLOW_EMPTY_glibc-extra-nss = "1"
-ALLOW_EMPTY_libsotruss  = "1"
-ALLOW_EMPTY_libasan = "1"
-ALLOW_EMPTY_gcc-sanitizers = "1"
-ALLOW_EMPTY_libnss-db  = "1"
-ALLOW_EMPTY_tzcode  = "1"
-ALLOW_EMPTY_ldd  = "1"
-ALLOW_EMPTY_libcidn = "1"
-ALLOW_EMPTY_nscd = "1"
-ALLOW_EMPTY_catchsegv = "1"
-ALLOW_EMPTY_sln = "1"
-ALLOW_EMPTY_attr = "1"
-
-
-
 PV = "0"
 BINV = "0"
 TARGET_SYS = "${UBUN_TARGET_SYS}"
@@ -59,20 +39,6 @@ TARGET_SYS = "${UBUN_TARGET_SYS}"
 CP_ARGS="-Prfd --preserve=mode,timestamps --no-preserve=ownership"
 HOST_ARCH="x86_64-linux-gnu"
 #TARGET_ARCH="aarch64-linux-gnu"
-
-PROVIDES += "\
-            virtual/${TARGET_PREFIX}gcc \
-            virtual/${TARGET_PREFIX}g++ \
-            virtual/${TARGET_PREFIX}gcc-initial \
-            virtual/${TARGET_PREFIX}binutils \
-            binutils-cross-${TARGET_ARCH} \
-            libarchive-native \
-            nativesdk-libarchive \
-            mtd-utils-native \
-            attr \
-"
-
-
 
 python do_fix_symlink(){
     ## Trick: change absolute path to relative path for all symlinks ##
@@ -116,49 +82,7 @@ python do_fix_symlink(){
 addtask fix_symlink after do_compile before do_install 
 
 do_install(){
-     install -d ${D}
-     install -d ${D}${base_libdir}
-     install -d ${D}${base_libdir}/${UBUN_TARGET_SYS}
-     install -d ${D}${bindir}
-     install -d ${D}${sbindir}
-     install -d ${D}${libexecdir}
-     install -d ${D}${datadir}
-     install -d ${D}${includedir}
-     install -d ${D}${includedir}/${UBUN_TARGET_SYS}
-     install -d ${D}/DEBIAN
-     install -d ${D}${libdir}
-     install -d ${D}${libdir}/pkgconfig
-     install -d ${D}${libdir}/gcc/${HOST_ARCH}/7
-     install -d ${D}${libdir}/${UBUN_TARGET_SYS}
-     install -d ${D}/usr/share/pkgconfig/
-     install -d ${D}/usr/share/aclocal/
-     install -d ${D}/usr/lib/aarch64-linux-gnu/gdk-pixbuf-2.0/
-     install -d ${D}/usr/include/gdk-pixbuf-2.0/
-     install -d ${D}${libdir}/${UBUN_TARGET_SYS}/pkgconfig/
-     install -d ${D}/usr/share/thumbnailers/
-     install -d ${D}/usr/include/aarch64-linux-gnu/
-     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/* ${D}
-
-#     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/${UBUN_TARGET_SYS}/lib/* ${D}${libdir}/${UBUN_TARGET_SYS}
-
-#     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/${UBUN_TARGET_SYS}/lib/*.o ${D}${base_libdir}
-#     cp ${CP_ARGS} -H ${D}${libdir}/${UBUN_TARGET_SYS}/*.o ${D}${base_libdir}
-
-     #cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/selinux ${D}${includedir}
-#     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/gstreamer-1.0 ${D}${includedir}
-     #cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/include/security ${D}${includedir}
-#     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/${libdir}/${UBUN_TARGET_SYS}/gstreamer-1.0/include/gst ${D}${includedir}
-#     rm -rf ${D}${includedir}/gstreamer-1.0/gst/audio/
-#     cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/usr/aarch64-linux-gnu/include/* ${D}${includedir}
-#     cp ${CP_ARGS} -H ${D}${includedir}/c++/10/* ${D}${includedir}/c++/
-#     cp ${CP_ARGS} -H ${D}${includedir}/c++/aarch64-linux-gnu/bits/* ${D}${includedir}/c++/bits
-#     ln -sf ./libstdc++.so.6.0.28 ${D}/${libdir}/aarch64-linux-gnu/libstdc++.so
-#     ln -sf ./libatomic.so.1.2.0 ${D}${libdir}/${UBUN_TARGET_SYS}/libatomic.so
-     #cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/lib/${UBUN_TARGET_SYS}/libselinux.so.1 ${D}${libdir}/${UBUN_TARGET_SYS}
-     #ln -sf ./libselinux.so.1 ${D}${libdir}/${UBUN_TARGET_SYS}/libselinux.so
-
-
-    cp ${WORKSPACE}/OTA/device/qcom/common/releasetools.py ${D}${datadir}/
+    #cp ${WORKSPACE}/OTA/device/qcom/common/releasetools.py ${D}${datadir}/
 
     if [ -f ${D}${libdir}/libanl.so ];then
         rm -rf ${D}${libdir}/libanl.so
@@ -181,39 +105,6 @@ do_install(){
     fi  
 }
 
-PACKAGES += " \ 
-			binutils-native \
-			binutils \
-			"
-PROVIDES += " \ 
-			binutils-native \
-			binutils \
-			"
-RPROVIDES:cross-localedef-native = " cross-localedef-native "
-RPROVIDES:binutils-native = " binutils-native "
-RPROVIDES:prelink-native = " prelink-native "
-RPROVIDES:prelink = " prelink "
-#  gcc-sanitizers
-#PACKAGES += " \
-#            gcc-sanitizers gcc-sanitizers-dev \
-#"
-#            libasan libubsan liblsan libtsan \
-#            libasan-dev libubsan-dev liblsan-dev libtsan-dev \
-#            libasan-staticdev libubsan-staticdev liblsan-staticdev libtsan-staticdev \
-#            "
-
-#libltdl7 and libltdl-dev
-
-PKG:cppunit = "libcppunit-1.15-0"
-
-PACKAGES += "cppunit libcppunit-dev"
-PROVIDES += "cppunit libcppunit-dev"
-RPROVIDES:cppunit += "cppunit libcppunit-dev"
-FILES:cppunit += "dummy"
-
-PKGR:cppunit = "0"
-PKGR:cppunit = "0"
-
 PROVIDES += "\
             nativesdk-qemu \
             nativesdk-qemu-helper \
@@ -229,17 +120,6 @@ PROVIDES += "\
             qemuwrapper-cross-locale \
             qemuwrapper-cross-doc \
             "
-#update-rc.d
-PACKAGES += "update-rc.d"
-PROVIDES += "update-rc.d"
-RPROVIDES:update-rc.d += "iupdate-rc.d"
-FILES:update-rc.d += " \
-/usr/sbin/update-rc.d \
-"
-PKG:update-rc.d = "init-system-helpers"
-PKGR:update-rc.d = "0"
-PKGR:update-rc.d = "0"
-
 
 UBUN_VER_MAIN ??= ""
 
@@ -252,19 +132,3 @@ python () {
         raise bb.parse.SkipPackage("incompatible with target %s" %
                                    d.getVar('TARGET_OS', True))
 }
-
-#FIX .so should not include in non -dev issue
-#INSANE_SKIP:${PN}-dev += "dev-elf"
-INSANE_SKIP:${PN} += "installed-vs-shipped"
-INSANE_SKIP:${PN}-utils += "ldflags"
-INSANE_SKIP:libstdc++ += "ldflags"
-INSANE_SKIP:libgfortran += "ldflags"
-INSANE_SKIP:libgfortran += "ldflags dev-deps"
-INSANE_SKIP:libstdc++ += "ldflags dev-deps"
-INSANE_SKIP:libatomic += "ldflags"
-INSANE_SKIP:libasan += "ldflags"
-INSANE_SKIP:libubsan += "ldflags"
-INSANE_SKIP:libssp += "ldflags"
-INSANE_SKIP:libgomp += "ldflags"
-INSANE_SKIP:libitm += "ldflags"
-INSANE_SKIP:gdbserver += "ldflags"
