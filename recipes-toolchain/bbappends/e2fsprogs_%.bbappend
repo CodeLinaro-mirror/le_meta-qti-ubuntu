@@ -4,7 +4,7 @@ require update-alternatives/e2fsprogs.inc
 ALLOW_EMPTY_e2fsprogs = "1"
 PACKAGES = "e2fsprogs-tools e2fsprogs"
 PROVIDES = "e2fsprogs-tools e2fsprogs"
-RPROVIDES_e2fsprogs-tools = "e2fsprogs-tools"
+RPROVIDES:e2fsprogs-tools = "e2fsprogs-tools"
 PKG:${PN}-tools = "e2fsprogs-tools"
 PKGV_e2fsprogs-tools = "1.45.7"
 PKGR_e2fsprogs-tools = "0"
