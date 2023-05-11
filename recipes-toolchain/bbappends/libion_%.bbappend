@@ -1,1 +1,1 @@
-PKG_libion = "qti-libion"
+PKG:libion = "qti-libion"
