@@ -6,8 +6,8 @@ inherit package
 
 IMAGE_PKGTYPE ?= "deb"
 
-DPKG:ARCH ?= "${@debian_arch_map(d.getVar('TARGET_ARCH'), d.getVar('TUNE_FEATURES'))}"
-DPKG:ARCH[vardepvalue] = "${DPKG_ARCH}"
+DPKG_ARCH ?= "${@debian_arch_map(d.getVar('TARGET_ARCH'), d.getVar('TUNE_FEATURES'))}"
+DPKG_ARCH[vardepvalue] = "${DPKG_ARCH}"
 
 PKGWRITEDIRDEB = "${WORKDIR}/deploy-debs"
 
@@ -143,7 +143,7 @@ def deb_write_pkg(pkg, d):
         fields.append(["Section: %s\n", ['SECTION']])
         fields.append(["Priority: %s\n", ['PRIORITY']])
         fields.append(["Maintainer: %s\n", ['MAINTAINER']])
-        fields.append(["Architecture: %s\n", ['DPKG:ARCH']])
+        fields.append(["Architecture: %s\n", ['DPKG_ARCH']])
         fields.append(["OE: %s\n", ['PN']])
         fields.append(["PackageArch: %s\n", ['PACKAGE_ARCH']])
         if d.getVar('HOMEPAGE'):
@@ -159,9 +159,9 @@ def deb_write_pkg(pkg, d):
                 data = d.getVar(i)
                 if data is None:
                     raise KeyError(i)
-                if i == 'DPKG:ARCH' and d.getVar('PACKAGE_ARCH') == 'all':
+                if i == 'DPKG_ARCH' and d.getVar('PACKAGE_ARCH') == 'all':
                     data = 'all'
-                elif i == 'PACKAGE_ARCH' or i == 'DPKG:ARCH':
+                elif i == 'PACKAGE_ARCH' or i == 'DPKG_ARCH':
                    # The params in deb package control don't allow character
                    # `_', so change the arch's `_' to `-'. Such as `x86_64'
                    # -->`x86-64'
@@ -314,7 +314,7 @@ def deb_write_pkg(pkg, d):
 deb_write_pkg[vardepsexclude] = "OVERRIDES"
 
 # Indirect references to these vars
-do_package_write_deb[vardeps] += "PKGV PKGR PKGV DESCRIPTION SECTION PRIORITY MAINTAINER DPKG:ARCH PN HOMEPAGE"
+do_package_write_deb[vardeps] += "PKGV PKGR PKGV DESCRIPTION SECTION PRIORITY MAINTAINER DPKG_ARCH PN HOMEPAGE"
 
 SSTATETASKS += "do_package_write_deb"
 do_package_write_deb[sstate-inputdirs] = "${PKGWRITEDIRDEB}"
