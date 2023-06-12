@@ -1,95 +1,23 @@
-SYSROOT_DIRS_IGNORE += " \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiofilter.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiometa.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudioaggregator.h \
-/usr/include/gstreamer-1.0/gst/audio/audio.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-channels.h \
-/usr/include/gstreamer-1.0/gst/audio/streamvolume.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiostreamalign.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiodecoder.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-info.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-quantize.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiosrc.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudioclock.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiobasesink.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiocdsrc.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudioiec61937.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiobasesrc.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-channel-mixer.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudioencoder.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-prelude.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-format.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-converter.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-buffer.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-enumtypes.h \
-/usr/include/gstreamer-1.0/gst/audio/audio-resampler.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudioringbuffer.h \
-/usr/include/gstreamer-1.0/gst/audio/gstaudiosink.h \
-/usr/lib/pkgconfig/gstreamer-plugins-base-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-fft-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-app-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-riff-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-sdp-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-rtsp-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-pbutils-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-tag-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-allocators-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-video-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-rtp-1.0.pc \
-/usr/lib/pkgconfig/gstreamer-audio-1.0.pc \
-/usr/lib/libgstpbutils-1.0.so \
-/usr/lib/libgstvideo-1.0.so \
-/usr/lib/libgstaudio-1.0.so.0.1603.0 \
-/usr/lib/libgstsdp-1.0.so.0.1603.0 \
-/usr/lib/libgstpbutils-1.0.so.0 \
-/usr/lib/libgsttag-1.0.so.0 \
-/usr/lib/libgstvideo-1.0.so.0 \
-/usr/lib/libgstfft-1.0.so \
-/usr/lib/libgstfft-1.0.so.0 \
-/usr/lib/libgstrtsp-1.0.so \
-/usr/lib/libgsttag-1.0.so.0.1603.0 \
-/usr/lib/libgstriff-1.0.so \
-/usr/lib/libgstrtp-1.0.so \
-/usr/lib/libgstvideo-1.0.so.0.1603.0 \
-/usr/lib/libgstaudio-1.0.so \
-/usr/lib/libgstriff-1.0.so.0 \
-/usr/lib/libgstriff-1.0.so.0.1603.0 \
-/usr/lib/gstreamer-1.0/libgstsubparse.so \
-/usr/lib/gstreamer-1.0/libgstaudiotestsrc.so \
-/usr/lib/gstreamer-1.0/libgstapp.so \
-/usr/lib/gstreamer-1.0/libgstaudioconvert.so \
-/usr/lib/gstreamer-1.0/libgsttcp.so \
-/usr/lib/gstreamer-1.0/libgstrawparse.so \
-/usr/lib/gstreamer-1.0/libgstgio.so \
-/usr/lib/gstreamer-1.0/libgsttypefindfunctions.so \
-/usr/lib/gstreamer-1.0/libgstaudiorate.so \
-/usr/lib/gstreamer-1.0/libgstoverlaycomposition.so \
-/usr/lib/gstreamer-1.0/libgstvideoconvert.so \
-/usr/lib/gstreamer-1.0/libgstcompositor.so \
-/usr/lib/gstreamer-1.0/libgstencoding.so \
-/usr/lib/gstreamer-1.0/libgstvideorate.so \
-/usr/lib/gstreamer-1.0/libgstaudiomixer.so \
-/usr/lib/gstreamer-1.0/libgstvideotestsrc.so \
-/usr/lib/gstreamer-1.0/libgstvideoscale.so \
-/usr/lib/gstreamer-1.0/libgstplayback.so \
-/usr/lib/gstreamer-1.0/libgstadder.so \
-/usr/lib/gstreamer-1.0/libgstpbtypes.so \
-/usr/lib/gstreamer-1.0/libgstaudioresample.so \
-/usr/lib/gstreamer-1.0/libgstvolume.so \
-/usr/lib/libgstapp-1.0.so \
-/usr/lib/libgstsdp-1.0.so \
-/usr/lib/libgstallocators-1.0.so \
-/usr/lib/libgstapp-1.0.so.0.1603.0 \
-/usr/lib/libgstrtp-1.0.so.0 \
-/usr/lib/libgstsdp-1.0.so.0 \
-/usr/lib/libgstallocators-1.0.so.0.1603.0 \
-/usr/lib/libgstaudio-1.0.so.0 \
-/usr/lib/libgstapp-1.0.so.0 \
-/usr/lib/libgsttag-1.0.so \
-/usr/lib/libgstrtp-1.0.so.0.1603.0 \
-/usr/lib/libgstrtsp-1.0.so.0 \
-/usr/lib/libgstfft-1.0.so.0.1603.0 \
-/usr/lib/libgstpbutils-1.0.so.0.1603.0 \
-/usr/lib/libgstallocators-1.0.so.0 \
-/usr/lib/libgstrtsp-1.0.so.0.1603.0 \
-"
+
+UBUNTU_PACKAGE_LIST = "gstreamer1.0-gl libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-base"
+LICENSE_gstreamer1.0-gl = "LGPL-2.0+ & BSD & MIT"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/gstreamer1.0-gl_1.20.1-1_arm64.deb;name=gstreamer1.0-gl'
+SRC_URI[gstreamer1.0-gl.md5sum] = "f85476b8097e14fd75e9bf87c29b4ae4"
+
+LICENSE_libgstreamer-gl1.0-0 = "LGPL-2.0+ & BSD & MIT"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.20.1-1_arm64.deb;name=libgstreamer-gl1.0-0'
+SRC_URI[libgstreamer-gl1.0-0.md5sum] = "a42dfe0c832bf78f0329a5802b498487"
+
+LICENSE_libgstreamer-plugins-base1.0-dev = "LGPL-2.0+ & BSD & MIT"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-dev_1.20.1-1_arm64.deb;name=libgstreamer-plugins-base1.0-dev'
+SRC_URI[libgstreamer-plugins-base1.0-dev.md5sum] = "8aff9a2d5bd5c8980bbb17c9cccc9b12"
+
+LICENSE_libgstreamer-plugins-base1.0-0 = "LGPL-2.0+ & BSD & MIT"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.20.1-1_arm64.deb;name=libgstreamer-plugins-base1.0-0'
+SRC_URI[libgstreamer-plugins-base1.0-0.md5sum] = "065f092718e1c528755d054e65ab9e2d"
+
+LICENSE_gstreamer1.0-plugins-base = "LGPL-2.0+ & BSD & MIT"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/gstreamer1.0-plugins-base_1.20.1-1_arm64.deb;name=gstreamer1.0-plugins-base'
+SRC_URI[gstreamer1.0-plugins-base.md5sum] = "7c1ca6737858d960c6b3d5475b605cf4"
+
+PKG:${UPN} = "gstreamer1.0-gl"
