@@ -1,5 +1,5 @@
 inherit upkg_base
-LICENSE_libslang2 = "GPL-2+"
+LICENSE = "GPL-2+"
 
 # other configs to feed compilation
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses virtual/libiconv pcre"
