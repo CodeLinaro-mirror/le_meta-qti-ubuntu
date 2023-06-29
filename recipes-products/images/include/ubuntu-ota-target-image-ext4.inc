@@ -28,16 +28,11 @@ python __anonymous () {
         d.appendVar('DEPENDS', emmc_set_vars_and_get_dependencies(d));
         if d.getVar('GENERATE_AB_OTA_PACKAGE', True) == '1':
                 bb.build.addtask('do_recovery_ext4', 'do_build', 'do_image_complete', d)
-                bb.build.addtask('do_deb', 'do_build', 'do_gen_ota_incremental_zip_ext4', d)
                 bb.build.addtask('do_gen_ota_incremental_zip_ext4', 'do_build', 'do_recovery_ext4', d)
                 bb.build.addtask('do_gen_ota_full_zip_ext4', 'do_build', 'do_gen_ota_incremental_zip_ext4', d) 
 }
 
 OTA_TARGET_IMAGE_ROOTFS_EXT4 = "${IMAGE_ROOTFS}/../${MACHINE}-ota-target-image-ext4"
-MODULE_DEB = "${DEPLOY_DIR_IMAGE}/${MACHINE}-module-deb"
-QTI_DEB = "${DEPLOY_DIR_IMAGE}/${MACHINE}-qti-deb"
-OSS_DEB = "${DEPLOY_DIR_IMAGE}/OSS"
-ALL_DEB = "${DEPLOY_DIR_IMAGE}/../../deb"
 
 #Create directory structure for targetfiles.zip
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}"
@@ -49,66 +44,6 @@ do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/RECOVERY"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/SYSTEM"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/IMAGES"
 
-#Create directory for module deb packages.
-do_deb[cleandirs] += "${MODULE_DEB}"
-do_deb[cleandirs] += "${MODULE_DEB}/DEBIAN"
-do_deb[cleandirs] += "${QTI_DEB}"
-do_deb[cleandirs] += "${OSS_DEB}"
-do_deb[cleandirs] += "${QTI_DEB}/QTI"
-do_deb[cleandirs] += "${QTI_DEB}/MODULE"
-
-do_deb() {
-
-   #Copy the ko module
-   cd ${IMAGE_ROOTFS}/
-   if [ -d "${IMAGE_ROOTFS}/lib/modules/5.4.161/extra" ];then
-      cp --parents -vr lib/modules/5.4*/extra ${MODULE_DEB}/
-   fi
-
-   #Generate the control file which is used for DEBIAN
-   touch ${MODULE_DEB}/DEBIAN/control
-   chmod 0755 ${MODULE_DEB}/DEBIAN/control  
-   echo Package: ${MACHINE}-module-deb.deb >> ${MODULE_DEB}/DEBIAN/control
-   echo Version: 4.20-r0 >> ${MODULE_DEB}/DEBIAN/control
-   echo Section: Software >> ${MODULE_DEB}/DEBIAN/control
-   echo Priority: optional >> ${MODULE_DEB}/DEBIAN/control
-   echo Architecture: arm64 >> ${MODULE_DEB}/DEBIAN/control
-   echo Maintainer: OE-Core >> ${MODULE_DEB}/DEBIAN/control
-   echo Description: ubuntu_module_debs >> ${MODULE_DEB}/DEBIAN/control
-   echo  >> ${MODULE_DEB}/DEBIAN/control
-
-   dpkg -b ${MODULE_DEB} ${QTI_DEB}/MODULE/${MACHINE}-module-deb.deb
-
-   #Filter the QTI packages and copy to qti-deb
-
-   cd ${QTI_DEB}/
-   cp ${IMAGE_ROOTFS}/var/lib/dpkg/status status
-
-   #Gain the QTI debs list
-   cat status | grep -E "Package:|Maintainer:"  >  qti_deb
-   sed -i '/Original-Maintainer:/d' qti_deb
-   cat qti_deb | grep -B1 "Maintainer: OE-Core" | grep "Package:" > qti_deb_list
-   sed -i 's/Package: //g' qti_deb_list
-
-   cp qti_deb_list ${QTI_DEB}/QTI
-   cp qti_deb_list ${IMAGE_ROOTFS}/var/lib/dpkg/qti_deb_list_device
-
-   #Gain the OSS debs list
-   cat qti_deb | grep "Package:" > all_deb_list
-   sed -i 's/Package: //g' all_deb_list
-   grep -wvf qti_deb_list all_deb_list > oss_deb_list
-
-   cp oss_deb_list ${OSS_DEB}/
-   cp oss_deb_list ${IMAGE_ROOTFS}/var/lib/dpkg/oss_deb_list_device
-
-   #copy the QTI debs list according to the qti_deb_list
-   for name in `cat qti_deb_list`
-   do
-    find ${ALL_DEB} -type f -name ${name}_* | xargs cp -t ${QTI_DEB}/QTI
-   done
-
-   rm -rf ${QTI_DEB}/QTI/*-dbg_*.deb
-}
 
 # Create this folder just for saving file_contexts(SElinux security context file),
 # It will be used to generate OTA packages when selinux_fc is set.
@@ -241,3 +176,4 @@ do_gen_ota_full_zip_ext4() {
     cp ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/../target-files-ext4.zip ${DEPLOY_DIR_IMAGE}
     cp ${STAGING_DIR_NATIVE}/usr/bin/releasetools/update_ext4.zip ${DEPLOY_DIR_IMAGE}/full_update_ext4.zip
 }
+
