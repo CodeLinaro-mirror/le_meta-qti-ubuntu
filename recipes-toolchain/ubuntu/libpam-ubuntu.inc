@@ -1,5 +1,9 @@
 
-UBUNTU_PACKAGE_LIST = "libpam-cracklib libpam0g-dev libpam-modules libpam0g"
+UBUNTU_PACKAGE_LIST = "libpam0g libpam-cracklib libpam0g-dev libpam-modules"
+LICENSE_libpam0g = "BSD-3-Clause"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pam/libpam0g_1.4.0-11ubuntu2_arm64.deb;name=libpam0g'
+SRC_URI[libpam0g.md5sum] = "8cb4bb69ca8e91b3e4a4eca360f64415"
+
 LICENSE_libpam-cracklib = "BSD-3-Clause"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pam/libpam-cracklib_1.4.0-11ubuntu2_arm64.deb;name=libpam-cracklib'
 SRC_URI[libpam-cracklib.md5sum] = "f26ba21046a71f655c25f12e9ca29d12"
@@ -12,8 +16,4 @@ LICENSE_libpam-modules = "BSD-3-Clause"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pam/libpam-modules_1.4.0-11ubuntu2_arm64.deb;name=libpam-modules'
 SRC_URI[libpam-modules.md5sum] = "a556df09f25ffb3f4bbb80c676756c77"
 
-LICENSE_libpam0g = "BSD-3-Clause"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pam/libpam0g_1.4.0-11ubuntu2_arm64.deb;name=libpam0g'
-SRC_URI[libpam0g.md5sum] = "8cb4bb69ca8e91b3e4a4eca360f64415"
-
-PKG:${UPN} = "libpam-cracklib"
+PKG:${UPN} = "libpam0g"
