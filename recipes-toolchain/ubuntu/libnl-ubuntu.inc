@@ -1,5 +1,9 @@
 
-UBUNTU_PACKAGE_LIST = "libnl-xfrm-3-dev libnl-route-3-dev libnl-nf-3-dev libnl-idiag-3-dev libnl-genl-3-dev libnl-cli-3-dev libnl-3-dev libnl-xfrm-3-200 libnl-route-3-200 libnl-nf-3-200 libnl-idiag-3-200 libnl-genl-3-200 libnl-utils libnl-cli-3-200 libnl-3-200"
+UBUNTU_PACKAGE_LIST = "libnl-3-200 libnl-xfrm-3-dev libnl-route-3-dev libnl-nf-3-dev libnl-idiag-3-dev libnl-genl-3-dev libnl-cli-3-dev libnl-3-dev libnl-xfrm-3-200 libnl-route-3-200 libnl-nf-3-200 libnl-idiag-3-200 libnl-genl-3-200 libnl-utils libnl-cli-3-200"
+LICENSE_libnl-3-200 = "GPL-2.0 & LGPL-2.1 & BSD-3-Clause"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/libn/libnl3/libnl-3-200_3.5.0-0.1_arm64.deb;name=libnl-3-200'
+SRC_URI[libnl-3-200.md5sum] = "0b9034d9ff7e8ea41b2985878896a7b8"
+
 LICENSE_libnl-xfrm-3-dev = "GPL-2.0 & LGPL-2.1 & BSD-3-Clause"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/libn/libnl3/libnl-xfrm-3-dev_3.5.0-0.1_arm64.deb;name=libnl-xfrm-3-dev'
 SRC_URI[libnl-xfrm-3-dev.md5sum] = "763a27bc2fc80515f09867a8b65b333e"
@@ -56,8 +60,4 @@ LICENSE_libnl-cli-3-200 = "GPL-2.0 & LGPL-2.1 & BSD-3-Clause"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/libn/libnl3/libnl-cli-3-200_3.5.0-0.1_arm64.deb;name=libnl-cli-3-200'
 SRC_URI[libnl-cli-3-200.md5sum] = "c31f28f05bb7d9b2393e66fab964c092"
 
-LICENSE_libnl-3-200 = "GPL-2.0 & LGPL-2.1 & BSD-3-Clause"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/libn/libnl3/libnl-3-200_3.5.0-0.1_arm64.deb;name=libnl-3-200'
-SRC_URI[libnl-3-200.md5sum] = "0b9034d9ff7e8ea41b2985878896a7b8"
-
-PKG:${UPN} = "libnl-xfrm-3-dev"
+PKG:${UPN} = "libnl-3-200"
