@@ -1,5 +1,9 @@
 
-UBUNTU_PACKAGE_LIST = "comerr-dev e2fsck-static libcom-err2 libss2 libext2fs-dev libext2fs2 ss-dev e2fsprogs"
+UBUNTU_PACKAGE_LIST = "e2fsprogs comerr-dev e2fsck-static libcom-err2 libss2 libext2fs-dev libext2fs2 ss-dev"
+LICENSE_e2fsprogs = " GPL-2.0"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/e2fsprogs_1.46.5-2ubuntu1_arm64.deb;name=e2fsprogs'
+SRC_URI[e2fsprogs.md5sum] = "c80111b29c82132be01982502658eeb6"
+
 LICENSE_comerr-dev = " GPL-2.0"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/comerr-dev_2.1-1.46.5-2ubuntu1_arm64.deb;name=comerr-dev'
 SRC_URI[comerr-dev.md5sum] = "1e6e01b09400f996bb8918c9a7bddbfe"
@@ -28,8 +32,4 @@ LICENSE_ss-dev = " MIT-Style"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/ss-dev_2.0-1.46.5-2ubuntu1_arm64.deb;name=ss-dev'
 SRC_URI[ss-dev.md5sum] = "090ac7ff84148560d642a81016234e1c"
 
-LICENSE_e2fsprogs = " GPL-2.0"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/e2fsprogs_1.46.5-2ubuntu1_arm64.deb;name=e2fsprogs'
-SRC_URI[e2fsprogs.md5sum] = "c80111b29c82132be01982502658eeb6"
-
-PKG:${UPN} = "comerr-dev"
+PKG:${UPN} = "e2fsprogs"
