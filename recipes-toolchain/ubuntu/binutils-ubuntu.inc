@@ -1,5 +1,9 @@
 
-UBUNTU_PACKAGE_LIST = "binutils-aarch64-linux-gnu binutils-common binutils-dev libbinutils libctf0 libctf-nobfd0 binutils"
+UBUNTU_PACKAGE_LIST = "binutils binutils-aarch64-linux-gnu binutils-common binutils-dev libbinutils libctf0 libctf-nobfd0"
+LICENSE_binutils = " GPL-3.0+"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/binutils/binutils_2.38-3ubuntu1_arm64.deb;name=binutils'
+SRC_URI[binutils.md5sum] = "34b77cc765e145223d99fa735c4efd75"
+
 LICENSE_binutils-aarch64-linux-gnu = " GPL-3.0+"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/binutils/binutils-aarch64-linux-gnu_2.38-3ubuntu1_arm64.deb;name=binutils-aarch64-linux-gnu'
 SRC_URI[binutils-aarch64-linux-gnu.md5sum] = "a922189057baff1a59f276112bc5e9f3"
@@ -24,8 +28,4 @@ LICENSE_libctf-nobfd0 = " GPL-3.0+"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/binutils/libctf-nobfd0_2.38-3ubuntu1_arm64.deb;name=libctf-nobfd0'
 SRC_URI[libctf-nobfd0.md5sum] = "572d23563f49661e80b7995e8a1523d2"
 
-LICENSE_binutils = " GPL-3.0+"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/binutils/binutils_2.38-3ubuntu1_arm64.deb;name=binutils'
-SRC_URI[binutils.md5sum] = "34b77cc765e145223d99fa735c4efd75"
-
-PKG:${UPN} = "binutils-aarch64-linux-gnu"
+PKG:${UPN} = "binutils"
