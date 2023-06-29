@@ -210,7 +210,7 @@ python apply_update_alternative_renames () {
                pkg_rename = 'qti-' + pkg_rename
             else:
                pkg_rename = 'qti-' + pkg
-            d.setVar('PKG:%s' % pkg, pkg_rename)
+            d.setVar('PKG_%s' % pkg, pkg_rename)
         else:
             continue 
 
