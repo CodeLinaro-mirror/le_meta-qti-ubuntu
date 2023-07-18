@@ -84,7 +84,7 @@ import fnmatch
 pkg_list=[]
 lock = Lock()
 threads = []
-version = "focal"
+version = "jammy"
 script_path = os.path.realpath(sys.argv[0])
 project_path = script_path[:script_path.rfind("/")] + "/../"
 tcmode_path = project_path + "conf/distro/include/tcmode-external-ubuntu.inc"

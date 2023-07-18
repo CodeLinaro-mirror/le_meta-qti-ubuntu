@@ -1,6 +1,6 @@
-PKGV_libpulse = "1:13.100"
-PKGR_libpulse = "1"
-PKG_libpulse = "libpulse0"
+PKGV:libpulse = "1:13.100"
+PKGR:libpulse = "1"
+PKG:libpulse = "libpulse0"
 
 RDEPENDS:pulseaudio-server:remove = "alsa-plugins-pulseaudio-conf"
 #RDEPENDS:pulseaudio-server += "libasound2-plugins"

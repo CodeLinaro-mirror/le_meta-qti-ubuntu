@@ -6,6 +6,6 @@ RDEPENDS:packagegroup-qti-gst:append = " \
       gstreamer1.0-plugins-good-v4l2 \
     "
 
-RDEPENDS_packagegroup-qti-gst_remove = " \
+RDEPENDS:packagegroup-qti-gst:remove = " \
       ${@bb.utils.contains("BASEMACHINE", "qcs6490", "gstreamer1.0-plugins-qti-oss-examples", "", d)} \
     "
