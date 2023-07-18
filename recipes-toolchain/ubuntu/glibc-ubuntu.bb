@@ -36,7 +36,7 @@ FILES:${UPN}-pcprofile = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libpcprofile.
 FILES:glibc-thread-db = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db.so.* ${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libthread_db-*.so"
 
 RPROVIDES:${UPN}-dev += "libc-dev libc-staticdev apt ldconfig"
-PKG:${UPN}-dev = "libc6-dev-arm64-cross"
+PKG:${UPN}-dev = "libc6-dev"
 
 do_install() {
     cp -r ${DEBOUT}/* ${D}/
