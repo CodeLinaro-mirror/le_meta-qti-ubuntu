@@ -39,8 +39,9 @@ CORE_IMAGE_BASE_INSTALL = " \
             tdk-chx01-get-data-app \
             tdk-hvc4223f-scripts \
             tdk-thermistor-app \
-            packagegroup-qti-robotics \
             "
+
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qrb5165', 'packagegroup-qti-robotics', '', d)}"
 
 #Install packages for debug
 CORE_IMAGE_BASE_INSTALL += " \
@@ -89,25 +90,19 @@ CORE_IMAGE_BASE_INSTALL += " \
 "
 
 #Install packages for vslam
-CORE_IMAGE_BASE_INSTALL += " \
-            librealsense2 \
-            librealsense2-tests \
-            librealsense2-dev \
-            "
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qrb5165', 'librealsense2 librealsense2-tests librealsense2-dev', '', d)}"
 
 #Install packages for imu-ros2node
-CORE_IMAGE_BASE_INSTALL += " \
-            ${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-sensors', 'imu-ros2node', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+                             bb.utils.contains('DISTRO_FEATURES', 'qti-sensors', 'imu-ros2node', '', d), '', d), '', d)} "
 
 #Install packages for gst-ros2node
-CORE_IMAGE_BASE_INSTALL += " \
-            ${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2node', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+                             bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2node', '', d), '', d), '', d)} "
+
 #Install packages for gst-ros2sink
-CORE_IMAGE_BASE_INSTALL += " \
-			${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2sink', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+			     bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2sink', '', d), '', d), '', d)} "
 
 UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
@@ -137,10 +132,13 @@ do_ubuntu_rootfs(){
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
 #   replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
+    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/ondemand.service
 
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
     ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+    cp ${IMAGE_ROOTFS}//usr/share/systemd/tmp.mount ${IMAGE_ROOTFS}//etc/systemd/system/
+    ln -sf /etc/systemd/system/tmp.mount ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
 }
 
 def runtime_mapping_rename (varname, pkg, d):
@@ -560,3 +558,12 @@ sign_veritybootimg () {
     fi
 }
 
+do_flush_pseudodb[depends] += "${PN}:do_check_packages"
+do_makesystem[depends] += "${PN}:do_flush_pseudodb"
+do_image_qa[depends] += "${PN}:do_makesystem"
+do_image[depends] += "${PN}:do_image_qa"
+do_image_complete[depends] += "${PN}:do_image"
+do_check_packages[depends] += "${PN}:do_rootfs"
+do_rootfs[depends] += "${PN}:do_gen_partition_bin"
+do_gen_partition_bin[depends] += "${PN}:do_unpack_ubuntu_base"
+do_unpack_ubuntu_base[depends] += "${PN}:do_make_bootimg"
