@@ -5,27 +5,27 @@ inherit update-alternatives-ubuntu
 ALTERNATIVE_PRIORITY_cairo-script-interpreter = "100"
 
 # set update-alternatives register name for cairo-script-interpreter package
-ALTERNATIVE_cairo-script-interpreter = "libcairo-script-interpreter.so.2 libcairo-script-interpreter.so.2.11510.0"
+ALTERNATIVE_cairo-script-interpreter = "libcairo-script-interpreter.so.2 libcairo-script-interpreter.so.2.11600.0"
 
 # set update-alternatives symbolic link path and real target path for cairo-script-interpreter package
 ALTERNATIVE_LINK_NAME[libcairo-script-interpreter.so.2] = "/usr/lib/aarch64-linux-gnu/libcairo-script-interpreter.so.2"
 ALTERNATIVE_TARGET_cairo-script-interpreter[libcairo-script-interpreter.so.2] = "/usr/lib/libcairo-script-interpreter.so.2"
 
-ALTERNATIVE_LINK_NAME[libcairo-script-interpreter.so.2.11510.0] = "/usr/lib/aarch64-linux-gnu/libcairo-script-interpreter.so.2.11510.0"
-ALTERNATIVE_TARGET_cairo-script-interpreter[libcairo-script-interpreter.so.2.11510.0] = "/usr/lib/libcairo-script-interpreter.so.2.11510.0"
+ALTERNATIVE_LINK_NAME[libcairo-script-interpreter.so.2.11600.0] = "/usr/lib/aarch64-linux-gnu/libcairo-script-interpreter.so.2.11600.0"
+ALTERNATIVE_TARGET_cairo-script-interpreter[libcairo-script-interpreter.so.2.11600.0] = "/usr/lib/libcairo-script-interpreter.so.2.11600.0"
 
 # set update-alternatives priority for cairo package
 ALTERNATIVE_PRIORITY_cairo = "100"
 
 # set update-alternatives register name for cairo package
-ALTERNATIVE_cairo = "libcairo.so.2 libcairo.so.2.11510.0"
+ALTERNATIVE_cairo = "libcairo.so.2 libcairo.so.2.11600.0"
 
 # set update-alternatives symbolic link path and real target path for cairo package
 ALTERNATIVE_LINK_NAME[libcairo.so.2] = "/usr/lib/aarch64-linux-gnu/libcairo.so.2"
 ALTERNATIVE_TARGET_cairo[libcairo.so.2] = "/usr/lib/libcairo.so.2"
 
-ALTERNATIVE_LINK_NAME[libcairo.so.2.11510.0] = "/usr/lib/aarch64-linux-gnu/libcairo.so.2.11510.0"
-ALTERNATIVE_TARGET_cairo[libcairo.so.2.11510.0] = "/usr/lib/libcairo.so.2.11510.0"
+ALTERNATIVE_LINK_NAME[libcairo.so.2.11600.0] = "/usr/lib/aarch64-linux-gnu/libcairo.so.2.11600.0"
+ALTERNATIVE_TARGET_cairo[libcairo.so.2.11600.0] = "/usr/lib/libcairo.so.2.11600.0"
 
 # set update-alternatives priority for cairo-dev package
 ALTERNATIVE_PRIORITY_cairo-dev = "100"
@@ -101,14 +101,14 @@ ALTERNATIVE_TARGET_cairo-dev[cairo.pc] = "/usr/lib/pkgconfig/cairo.pc"
 ALTERNATIVE_PRIORITY_cairo-gobject = "100"
 
 # set update-alternatives register name for cairo-gobject package
-ALTERNATIVE_cairo-gobject = "libcairo-gobject.so.2 libcairo-gobject.so.2.11510.0"
+ALTERNATIVE_cairo-gobject = "libcairo-gobject.so.2 libcairo-gobject.so.2.11600.0"
 
 # set update-alternatives symbolic link path and real target path for cairo-gobject package
 ALTERNATIVE_LINK_NAME[libcairo-gobject.so.2] = "/usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2"
 ALTERNATIVE_TARGET_cairo-gobject[libcairo-gobject.so.2] = "/usr/lib/libcairo-gobject.so.2"
 
-ALTERNATIVE_LINK_NAME[libcairo-gobject.so.2.11510.0] = "/usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2.11510.0"
-ALTERNATIVE_TARGET_cairo-gobject[libcairo-gobject.so.2.11510.0] = "/usr/lib/libcairo-gobject.so.2.11510.0"
+ALTERNATIVE_LINK_NAME[libcairo-gobject.so.2.11600.0] = "/usr/lib/aarch64-linux-gnu/libcairo-gobject.so.2.11600.0"
+ALTERNATIVE_TARGET_cairo-gobject[libcairo-gobject.so.2.11600.0] = "/usr/lib/libcairo-gobject.so.2.11600.0"
 
 # set update-alternatives priority for cairo-perf-utils package
 ALTERNATIVE_PRIORITY_cairo-perf-utils = "100"

@@ -229,7 +229,7 @@ PREFERRED_PROVIDER_libltdl = "ubuntu-toolchain"
 PREFERRED_PROVIDER_fontconfig = "ubuntu-toolchain"
 PREFERRED_PROVIDER_freetype = "ubuntu-toolchain"
 
-PREFERRED_VERSION_cairo = "1.15.10"
+PREFERRED_VERSION_cairo = "1.16.0"
 PREFERRED_VERSION_gdk-pixbuf = "2.36.12"
 PREFERRED_VERSION_harfbuzz = "1.7.2"
 PREFERRED_VERSION_pango = "1.40.14"
