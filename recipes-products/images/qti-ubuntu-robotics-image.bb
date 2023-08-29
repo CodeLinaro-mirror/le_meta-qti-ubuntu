@@ -48,6 +48,9 @@ CORE_IMAGE_BASE_INSTALL += " \
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'packagegroup-qti-ubuntu-debug-tools', '', d)} \
 "
 
+#Install packages for location
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('MACHINE_FEATURES', 'qti-location', 'packagegroup-qti-location', '', d)}"
+
 #Install packages for wlan
 CORE_IMAGE_BASE_INSTALL += " \
 	    ${@bb.utils.contains('MACHINE_FEATURES', 'qti-wifi', 'packagegroup-qti-wifi', '', d)} \
@@ -87,6 +90,11 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
             ${@bb.utils.contains('COMBINED_FEATURES', 'qti-sensors', 'packagegroup-qti-sensors-see', '', d)} \
             ${@bb.utils.contains('COMBINED_FEATURES', 'qti-sensors', 'packagegroup-qti-test-sensors-see', '', d)} \
+"
+
+#Install packages for meta-ros
+CORE_IMAGE_BASE_INSTALL += " \
+            ${@bb.utils.contains('DISTRO_FEATURES', 'meta-ros2', "packagegroup-qti-ros2-foxy", "", d)} \
 "
 
 #Install packages for vslam
@@ -557,13 +565,12 @@ sign_veritybootimg () {
         sign_boot_image ${imgname}
     fi
 }
-
-do_flush_pseudodb[depends] += "${PN}:do_check_packages"
-do_makesystem[depends] += "${PN}:do_flush_pseudodb"
-do_image_qa[depends] += "${PN}:do_makesystem"
-do_image[depends] += "${PN}:do_image_qa"
-do_image_complete[depends] += "${PN}:do_image"
-do_check_packages[depends] += "${PN}:do_rootfs"
-do_rootfs[depends] += "${PN}:do_gen_partition_bin"
-do_gen_partition_bin[depends] += "${PN}:do_unpack_ubuntu_base"
 do_unpack_ubuntu_base[depends] += "${PN}:do_make_bootimg"
+do_gen_partition_bin[depends] += "${PN}:do_unpack_ubuntu_base"
+do_rootfs[depends] += "${PN}:do_gen_partition_bin"
+do_check_packages[depends] += "${PN}:do_rootfs"
+do_flush_pseudodb[depends] += "${PN}:do_check_packages"
+do_image_qa[depends] += "${PN}:do_flush_pseudodb"
+do_image[depends] += "${PN}:do_image_qa"
+do_makesystem[depends] += "${PN}:do_image"
+do_image_complete[depends] += "${PN}:do_makesystem"
