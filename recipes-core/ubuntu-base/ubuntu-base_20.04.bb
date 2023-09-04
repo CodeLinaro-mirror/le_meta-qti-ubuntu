@@ -206,18 +206,18 @@ humanity_theme_install() {
 }
 
 apt_update() {
-	echo "QTI_TARGET_SOURCELIST: ${QTI_TARGET_SOURCELIST}"
+	echo "PREFERRED_UBUNTU_SOURCELIST: ${PREFERRED_UBUNTU_SOURCELIST}"
 	cp ${TMP_WKDIR}/etc/apt/sources.list ${TMP_WKDIR}/etc/apt/sources.list_backup
-	# If QTI_TARGET_SOURCELIST is set, we prefer to use it as sourcelist
-	if [ -n "${QTI_TARGET_SOURCELIST}" ]; then
-		echo "use QTI_TARGET_SOURCELIST as sourcelist"
+	# If PREFERRED_UBUNTU_SOURCELIST is set, we prefer to use it as sourcelist
+	if [ -n "${PREFERRED_UBUNTU_SOURCELIST}" ]; then
+		echo "use PREFERRED_UBUNTU_SOURCELIST as sourcelist"
 	        sed -i "3,$ d" ${TMP_WKDIR}/etc/apt/sources.list
-		sed -i "2a${QTI_TARGET_SOURCELIST}" ${TMP_WKDIR}/etc/apt/sources.list
+		sed -i "2a${PREFERRED_UBUNTU_SOURCELIST}" ${TMP_WKDIR}/etc/apt/sources.list
 		set +e
 		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
 		exitcode=$?
 		if [ "$exitcode" != "0" ]; then
-			echo "QTI_TARGET_SOURCELIST is invalid"
+			echo "PREFERRED_UBUNTU_SOURCELIST is invalid"
 			rm -rf ${TMP_WKDIR}/etc/apt/sources.list
 			mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
 			fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
@@ -225,7 +225,7 @@ apt_update() {
 		set -e
 	# If QTI_TARGET_SOURCELIS not set. we use default sourcelist
 	else
-		echo "QTI_TARGET_SOURCELIST not set"
+		echo "PREFERRED_UBUNTU_SOURCELIST not set"
 		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
 	fi
 }
@@ -256,8 +256,6 @@ do_ubuntu_unpack() {
 addtask do_ubuntu_unpack before do_ubuntu_basic_configure after do_unpack
 
 do_ubuntu_basic_configure(){
-        declare -x http_proxy=${http_proxy}
-        declare -x https_proxy=${https_proxy}
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
         cp  ${RECIPE_SYSROOT}/usr/lib/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
         cp  ${RECIPE_SYSROOT}/usr/lib/libfakeroot-0.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
@@ -279,8 +277,6 @@ do_ubuntu_basic_configure(){
 addtask do_ubuntu_basic_configure after do_compile before do_ubuntu_install
 
 do_ubuntu_install() {
-    declare -x http_proxy=${http_proxy}
-    declare -x https_proxy=${https_proxy}
 	#get packages list should be installed
         get_rootfs_packages
 	# There has a low probability that downloaded broken humanity-icon-theme.
