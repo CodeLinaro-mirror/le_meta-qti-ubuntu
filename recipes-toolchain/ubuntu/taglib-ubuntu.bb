@@ -1,11 +1,11 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
-LICENSE_libtag1-dev = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
-LICENSE_libtag1v5 = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
-LICENSE_libtag1v5-vanilla = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
-LICENSE_libtagc0 = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
-LICENSE_libtagc0-dev = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
+LICENSE = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
+LICENSE:libtag1-dev = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
+LICENSE:libtag1v5 = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
+LICENSE:libtag1v5-vanilla = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
+LICENSE:libtagc0 = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
+LICENSE:libtagc0-dev = "LGPL-2.1-only | MPL-1.1 & BSD-2-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/taglib/libtagc0-dev_1.11.1+dfsg.1-0.3ubuntu2_arm64.deb;name=libtagc0-dev"
@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/taglib/libtag1-dev_
 SRC_URI[libtag1-dev.md5sum] = "c56993b15b001672498f4d89665e904e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtag1v5"
+PKG:${UPN} = "libtag1v5"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib"
 PROVIDES += "taglib "

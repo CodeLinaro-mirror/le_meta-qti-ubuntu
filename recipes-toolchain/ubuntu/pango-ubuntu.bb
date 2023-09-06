@@ -1,12 +1,12 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.0+"
-LICENSE_gir1.2-pango-1.0 = "LGPL-2.0+"
-LICENSE_libpango1.0-dev = "LGPL-2.0+"
-LICENSE_libpangoft2-1.0-0 = "LGPL-2.0+"
-LICENSE_libpangoxft-1.0-0 = "LGPL-2.0+"
-LICENSE_libpangocairo-1.0-0 = "LGPL-2.0+"
-LICENSE_libpango-1.0-0 = "LGPL-2.0+"
+LICENSE = "LGPL-2.0-or-later"
+LICENSE:gir1.2-pango-1.0 = "LGPL-2.0-or-later"
+LICENSE:libpango1.0-dev = "LGPL-2.0-or-later"
+LICENSE:libpangoft2-1.0-0 = "LGPL-2.0-or-later"
+LICENSE:libpangoxft-1.0-0 = "LGPL-2.0-or-later"
+LICENSE:libpangocairo-1.0-0 = "LGPL-2.0-or-later"
+LICENSE:libpango-1.0-0 = "LGPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/libpango-1.0-0_1.44.7-2ubuntu4_arm64.deb;name=libpango-1.0-0"
@@ -28,6 +28,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pango1.0/gir1.2-pan
 SRC_URI[gir1.2-pango-1.0.md5sum] = "40a0456736b5d94202adc975e33202e8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libpango-1.0-0"
+PKG:${UPN} = "libpango-1.0-0"
 
 DEPENDS += "fontconfig cairo freetype glib-2.0 fribidi harfbuzz libx11 libthai xft libxrender"

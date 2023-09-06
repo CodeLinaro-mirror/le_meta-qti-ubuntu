@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "ICU & Unicode-DFS"
-LICENSE_libicu-dev = "ICU & Unicode-DFS"
-LICENSE_libicu66 = "ICU & Unicode-DFS"
-LICENSE_icu-devtools = "ICU & Unicode-DFS"
+LICENSE:libicu-dev = "ICU & Unicode-DFS"
+LICENSE:libicu66 = "ICU & Unicode-DFS"
+LICENSE:icu-devtools = "ICU & Unicode-DFS"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/i/icu/icu-devtools_66.1-2ubuntu2_arm64.deb;name=icu-devtools"
@@ -16,4 +16,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/i/icu/libicu-dev_66.1
 SRC_URI[libicu-dev.md5sum] = "c59a1a1e0ebddb4bb18d4ad9513cb15a"
 
 # other configs to feed compilation
-PKG_${UPN} = "libicu66"
+PKG:${UPN} = "libicu66"

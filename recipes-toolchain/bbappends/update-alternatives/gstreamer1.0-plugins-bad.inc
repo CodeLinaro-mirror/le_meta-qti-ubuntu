@@ -5,7 +5,7 @@ inherit update-alternatives-ubuntu_v2
 ALTERNATIVE_PRIORITY_gstreamer1.0-plugins-bad-waylandsink = "100"
 
 # set update-alternatives register name for "gstreamer1.0-plugins-bad-waylandsink" package
-ALTERNATIVE_gstreamer1.0-plugins-bad-waylandsink = " libgstwaylandsink.so libgstwayland-1.0.so.0 libgstwayland-1.0.so libgstsctp-1.0.so libgstsctp-1.0.so.0"
+ALTERNATIVE:gstreamer1.0-plugins-bad-waylandsink = " libgstwaylandsink.so libgstwayland-1.0.so.0 libgstwayland-1.0.so libgstsctp-1.0.so libgstsctp-1.0.so.0"
 
 # set update-alternatives symbolic link path or real target path for "gstreamer1.0-plugins-bad-waylandsink" package
 QTI_SEPECIFIC_LINK[libgstwaylandsink.so] = "/usr/lib/gstreamer-1.0/libgstwaylandsink.so"

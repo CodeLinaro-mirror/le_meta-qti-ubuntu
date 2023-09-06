@@ -7,8 +7,8 @@ SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/18.04/release/${UBUNT
 SRC_URI[md5sum] = "5daeef877b716438584db842e49ff1e9"
 SRC_URI[sha256sum] = "9327cf905e818c38ba04605e40fbe11ac6548537786dc12936ca5819f8a563ad"
 
-INSANE_SKIP_${PN} += "already-stripped"
-INSANE_SKIP_${PN} += "installed-vs-shipped"
+INSANE_SKIP:${PN} += "already-stripped"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
 DEPENDS += "fakechroot \
             fakeroot "
 

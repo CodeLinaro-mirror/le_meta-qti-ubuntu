@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+"
-LICENSE_libcap-ng0 = "LGPL-2.1+"
-LICENSE_libcap-ng-dev = "LGPL-2.1+"
-LICENSE_python3-cap-ng = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
+LICENSE:libcap-ng0 = "LGPL-2.1-or-later"
+LICENSE:libcap-ng-dev = "LGPL-2.1-or-later"
+LICENSE:python3-cap-ng = "LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libc/libcap-ng/python3-cap-ng_0.7.9-2.1build1_arm64.deb;name=python3-cap-ng"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libc/libcap-ng/libcap
 SRC_URI[libcap-ng0.md5sum] = "faeb3e0ffdd91f467951824e743096ae"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcap-ng0"
+PKG:${UPN} = "libcap-ng0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libcap-ng "

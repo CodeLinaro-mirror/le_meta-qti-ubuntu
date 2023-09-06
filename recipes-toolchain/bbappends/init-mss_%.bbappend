@@ -1,2 +1,2 @@
-EXTRA_OECONFIG_remove_qrb5165 = "--enable-modem"
-EXTRA_OECONFIG_remove_qcs6490 = "--enable-modem"
+EXTRA_OECONFIG:remove:qrb5165 = "--enable-modem"
+EXTRA_OECONFIG:remove:qcs6490 = "--enable-modem"

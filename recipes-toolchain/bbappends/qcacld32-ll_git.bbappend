@@ -1,1 +1,1 @@
-DEPENDS_remove = "rtsp-alg"
+DEPENDS:remove = "rtsp-alg"

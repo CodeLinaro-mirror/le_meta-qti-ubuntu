@@ -1,11 +1,11 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style & ISC"
-LICENSE_python3-libxml2 = "MIT-Style & ISC"
-LICENSE_python-libxml2 = "MIT-Style & ISC"
-LICENSE_libxml2-dev = "MIT-Style & ISC"
-LICENSE_libxml2-utils = "MIT-Style & ISC"
-LICENSE_libxml2 = "MIT-Style & ISC"
+LICENSE:python3-libxml2 = "MIT-Style & ISC"
+LICENSE:python-libxml2 = "MIT-Style & ISC"
+LICENSE:libxml2-dev = "MIT-Style & ISC"
+LICENSE:libxml2-utils = "MIT-Style & ISC"
+LICENSE:libxml2 = "MIT-Style & ISC"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxml2/python3-libxml2_2.9.10+dfsg-5_arm64.deb;name=python3-libxml2"
@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxml2/libxml2_
 SRC_URI[libxml2.md5sum] = "ba30849b81596b430b9fc4b73d8b1820"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxml2"
+PKG:${UPN} = "libxml2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib virtual/libiconv  python3 python3 icu"
 PROVIDES += "libxml2 xml2"

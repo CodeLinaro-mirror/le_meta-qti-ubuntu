@@ -1,11 +1,11 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.0 & MIT"
-LICENSE_libsoup2.4-1 = "LGPL-2.0 & MIT"
-LICENSE_libsoup2.4-dev = "LGPL-2.0 & MIT"
-LICENSE_libsoup-gnome2.4-1 = "LGPL-2.0 & MIT"
-LICENSE_libsoup-gnome2.4-dev = "LGPL-2.0 & MIT"
-LICENSE_gir1.2-soup-2.4 = "LGPL-2.0 & MIT"
+LICENSE = "LGPL-2.0-only & MIT"
+LICENSE:libsoup2.4-1 = "LGPL-2.0-only & MIT"
+LICENSE:libsoup2.4-dev = "LGPL-2.0-only & MIT"
+LICENSE:libsoup-gnome2.4-1 = "LGPL-2.0-only & MIT"
+LICENSE:libsoup-gnome2.4-dev = "LGPL-2.0-only & MIT"
+LICENSE:gir1.2-soup-2.4 = "LGPL-2.0-only & MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsoup2.4/gir1.2-soup-2.4_2.70.0-1_arm64.deb;name=gir1.2-soup-2.4"
@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsoup2.4/libso
 SRC_URI[libsoup2.4-1.md5sum] = "01a40acc1f57f889953d9cf1fc992fa2"
 
 # other configs to feed compilation
-PKG_${UPN} = "libsoup2.4-1"
+PKG:${UPN} = "libsoup2.4-1"
 DEPENDS += "brotli krb5 virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0 libxml2 sqlite3 libpsl  gobject-introspection"
 PROVIDES += "libsoup-2.4 "

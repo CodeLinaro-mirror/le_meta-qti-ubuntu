@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "\
     file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384361b4de20420 \
 "
 
-DEB_BB_PATH = "${COREBASE}/meta-qti-ubuntu/recipes-packages/"
+DEB_BB_PATH = "${BSPDIR}/meta-qti-ubuntu/recipes-packages/"
 
 def gen_src_uri(d):
     import re

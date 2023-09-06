@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+"
-LICENSE_libgeos-3.8.0 = "LGPL-2.1+"
-LICENSE_libgeos-c1v5 = "LGPL-2.1+"
-LICENSE_libgeos++-dev = "LGPL-2.1+"
-LICENSE_libgeos-dev = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
+LICENSE:libgeos-3.8.0 = "LGPL-2.1-or-later"
+LICENSE:libgeos-c1v5 = "LGPL-2.1-or-later"
+LICENSE:libgeos++-dev = "LGPL-2.1-or-later"
+LICENSE:libgeos-dev = "LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/geos/libgeos-dev_3.8.0-1build1_arm64.deb;name=libgeos-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/geos/libgeos-3.
 SRC_URI[libgeos-3.8.0.md5sum] = "e3d8c7c652f51aa393d94b365812c135"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgeos-3.8.0"
+PKG:${UPN} = "libgeos-3.8.0"
 
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libgcc libtool-cross"

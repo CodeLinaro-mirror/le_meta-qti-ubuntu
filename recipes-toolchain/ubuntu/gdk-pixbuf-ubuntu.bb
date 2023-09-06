@@ -1,12 +1,12 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_libgdk-pixbuf2.0-0 = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_gir1.2-gdkpixbuf-2.0 = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_libgdk-pixbuf2.0-doc = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_libgdk-pixbuf2.0-dev = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_libgdk-pixbuf2.0-common = "LGPL-2.0+ & GPL-2.0+"
-LICENSE_libgdk-pixbuf2.0-bin = "LGPL-2.0+ & GPL-2.0+"
+LICENSE = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:libgdk-pixbuf2.0-0 = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:gir1.2-gdkpixbuf-2.0 = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:libgdk-pixbuf2.0-doc = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:libgdk-pixbuf2.0-dev = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:libgdk-pixbuf2.0-common = "LGPL-2.0-or-later & GPL-2.0-or-later"
+LICENSE:libgdk-pixbuf2.0-bin = "LGPL-2.0-or-later & GPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gdk-pixbuf/libgdk-pixbuf2.0-bin_2.40.0+dfsg-3_arm64.deb;name=libgdk-pixbuf2.0-bin"
@@ -28,6 +28,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gdk-pixbuf/libgdk-p
 SRC_URI[libgdk-pixbuf2.0-0.md5sum] = "7b76e401725983ce498514e4d83698ef"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgdk-pixbuf2.0-0"
+PKG:${UPN} = "libgdk-pixbuf2.0-0"
 
 DEPENDS += "glib-2.0 libpng  libxcursor libx11 libxinerama libxrandr libxcomposite libxdamage"

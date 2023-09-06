@@ -2,11 +2,11 @@
 # This configuration defines an linux for Ubuntu distribution required
 # for running the system on qti chipsets
 #######################################################################
-require ${COREBASE}/meta-qti-bsp/conf/distro/include/qti-distro-base.inc
+#require ${BSPDIR}/meta-qti-bsp/conf/distro/include/qti-distro-base.inc
 
 DISTRO_NAME = "ubuntu"
 DISTROOVERRIDES =. "ubuntu:"
-DISTRO_FEATURES_remove = "dm-verity"
+DISTRO_FEATURES:remove = "dm-verity"
 
 PRODUCT ?= "ubuntu"
 
@@ -19,14 +19,14 @@ PACKAGE_CLASSES = 'qpackage_deb'
 
 #SECURITY_PIE_CFLAGS = "-fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wa,--noexecstack ${SECURITY_STRINGFORMAT}"
 
-#SECURITY_CFLAGS_pn-edk2 = "-Wa,--noexecstack"
+#SECURITY_CFLAGS:pn-edk2 = "-Wa,--noexecstack"
 
 BUILD_IMAGES_FROM_FEEDS = "1"
 
 # Enable qpermissions.inc, adding required user in rootfs
-USERADDEXTENSION = "qpermissions"
+#USERADDEXTENSION = "qpermissions"
 #USERADD_PACKAGES = "${PN}"
-GROUPADD_PARAM_${PN} += " \
+GROUPADD_PARAM:${PN} += " \
                         -g 53 diag; \
                         -g 3003 inet; \
                         -g 19 input; \
@@ -45,7 +45,7 @@ GROUPADD_PARAM_${PN} += " \
                         -g 3010 wakelock; \
                         -g 3013 qwes; \
                         "
-USERADD_PARAM_${PN}_append =  " -g diag -G root diag "
+#USERADD_PARAM:${PN}:append =  " -g diag -G root diag "
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "33554432000"
 KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
@@ -55,7 +55,7 @@ KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 # qti-adsp:          Support QTI adsp solution
 # qti-cdsp:          Support QTI cdsp solution
 
-DISTRO_FEATURES_append = " \
+DISTRO_FEATURES:append = " \
     qti-adsp \
     qti-cdsp \
     "
@@ -64,3 +64,4 @@ DISTRO_FEATURES_append = " \
 BOOTFS_TYPE = "ext3"
 BOOTFS_BLOCK_SIZE = "4096"
 BOOTFS_SIZE_EXT3 = "96M"
+

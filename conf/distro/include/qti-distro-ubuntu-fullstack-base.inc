@@ -2,11 +2,11 @@
 # This configuration defines an linux for Ubuntu distribution required
 # for running the system on qti chipsets
 #######################################################################
-#require ${COREBASE}/meta-qti-bsp/conf/distro/include/qti-distro-base.inc
-require ${COREBASE}/meta-qti-distro/conf/distro/include/qti-distro-base.inc
+#require ${BSPDIR}/meta-qti-bsp/conf/distro/include/qti-distro-base.inc
+require ${BSPDIR}/meta-qti-distro/conf/distro/include/qti-distro-base.inc
 DISTRO_NAME = "ubuntu"
 DISTROOVERRIDES =. "ubuntu:"
-DISTRO_FEATURES_remove = "dm-verity"
+DISTRO_FEATURES:remove = "dm-verity"
 
 PRODUCT ?= "ubuntu"
 
@@ -19,14 +19,14 @@ PACKAGE_CLASSES = 'qpackage_deb'
 
 #SECURITY_PIE_CFLAGS = "-fstack-protector-strong -D_FORTIFY_SOURCE=2 -Wa,--noexecstack ${SECURITY_STRINGFORMAT}"
 
-#SECURITY_CFLAGS_pn-edk2 = "-Wa,--noexecstack"
+#SECURITY_CFLAGS:pn-edk2 = "-Wa,--noexecstack"
 
 BUILD_IMAGES_FROM_FEEDS = "1"
 
 # Enable qpermissions.inc, adding required user in rootfs
 USERADDEXTENSION = "qpermissions"
 #USERADD_PACKAGES = "${PN}"
-GROUPADD_PARAM_${PN} += " \
+GROUPADD_PARAM:${PN} += " \
                         -g 53 diag; \
                         -g 3003 inet; \
                         -g 19 input; \
@@ -45,7 +45,7 @@ GROUPADD_PARAM_${PN} += " \
                         -g 3010 wakelock; \
                         -g 3013 qwes; \
                         "
-USERADD_PARAM_${PN}_append =  " -g diag -G root diag ;"
+USERADD_PARAM:${PN}:append =  " -g diag -G root diag ;"
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "107374182400"
 KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
@@ -64,7 +64,7 @@ KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 # vslam            Enable vslam
 # vulkan:          Include the Vulkan Library
 
-DISTRO_FEATURES_append = " \
+DISTRO_FEATURES:append = " \
     auto-explore \
     opengl \
     opencl \
@@ -77,7 +77,7 @@ DISTRO_FEATURES_append = " \
     vslam \
     "
 
-DISTRO_FEATURES_append_qcs6490 = " \
+DISTRO_FEATURES:append:qcs6490 = " \
     vulkan \
     "
 
@@ -100,7 +100,7 @@ DISTRO_FEATURES_append_qcs6490 = " \
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
 # qti-dfs:           Support QTI DFS solution
 
-DISTRO_FEATURES_append = " \
+DISTRO_FEATURES:append = " \
     qti-audio \
     qti-audio-encoder \
     qti-audio-cal \

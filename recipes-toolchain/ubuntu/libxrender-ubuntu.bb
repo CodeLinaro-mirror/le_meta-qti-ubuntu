@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "MIT"
-LICENSE_libxrender1 = "MIT"
-LICENSE_libxrender-dev = "MIT"
+LICENSE:libxrender1 = "MIT"
+LICENSE:libxrender-dev = "MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrender/libxrender-dev_0.9.10-1_arm64.deb;name=libxrender-dev"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrender/libxr
 SRC_URI[libxrender1.md5sum] = "bc735af99800cf2014aa58b2ec4c1c44"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxrender1"
+PKG:${UPN} = "libxrender1"
 
 DEPENDS += "libx11 xorgproto"

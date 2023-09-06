@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2+"
-LICENSE_libatk-bridge2.0-0 = "LGPL-2+"
-LICENSE_libatk-adaptor = "LGPL-2+"
-LICENSE_libatk-bridge2.0-dev = "LGPL-2+"
+LICENSE = "LGPL-2.0-or-later"
+LICENSE:libatk-bridge2.0-0 = "LGPL-2.0-or-later"
+LICENSE:libatk-adaptor = "LGPL-2.0-or-later"
+LICENSE:libatk-bridge2.0-dev = "LGPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-bridge2.0-dev_2.34.1-3_arm64.deb;name=libatk-bridge2.0-dev"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-
 SRC_URI[libatk-bridge2.0-0.md5sum] = "93962938bd66ff391a72dd3fda2e95da"
 
 # other configs to feed compilation
-PKG_${UPN} = "libatk-bridge2.0-0"
+PKG:${UPN} = "libatk-bridge2.0-0"
 
 DEPENDS += "dbus atk at-spi2-core glib-2.0 libxml2 libx11"

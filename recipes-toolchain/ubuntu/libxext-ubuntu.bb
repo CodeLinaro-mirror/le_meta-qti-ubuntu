@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style"
-LICENSE_libxext6 = "MIT-Style"
-LICENSE_libxext6-dbg = "MIT-Style"
-LICENSE_libxext-dev = "MIT-Style"
+LICENSE:libxext6 = "MIT-Style"
+LICENSE:libxext6-dbg = "MIT-Style"
+LICENSE:libxext-dev = "MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxext/libxext-dev_1.3.4-0ubuntu1_arm64.deb;name=libxext-dev"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxext/libxext6
 SRC_URI[libxext6.md5sum] = "300f94cc48e2bef0c26682031a354e97"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxext6"
+PKG:${UPN} = "libxext6"
 
 DEPENDS += "libx11"

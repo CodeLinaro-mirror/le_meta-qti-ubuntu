@@ -1,22 +1,22 @@
-ALLOW_EMPTY_gstreamer1.0-plugins-bad-waylandsink = "1"
+ALLOW_EMPTY:gstreamer1.0-plugins-bad-waylandsink = "1"
 PACKAGES = "gstreamer1.0-plugins-bad-waylandsink gstreamer1.0-plugins-bad"
 PROVIDES = "gstreamer1.0-plugins-bad-waylandsink gstreamer1.0-plugins-bad"
-RPROVIDES_gstreamer1.0-plugins-bad-waylandsink = "gstreamer1.0-plugins-bad-waylandsink"
-FILES_gstreamer1.0-plugins-bad-waylandsink = " ${libdir}/* "
-PKG_gstreamer1.0-plugins-bad-waylandsink = "gstreamer1.0-plugins-bad-waylandsink"
-PKGV_gstreamer1.0-plugins-bad-waylandsink = "1.16.3"
-PKGR_gstreamer1.0-plugins-bad-waylandsink = "0"
+RPROVIDES:gstreamer1.0-plugins-bad-waylandsink = "gstreamer1.0-plugins-bad-waylandsink"
+FILES:gstreamer1.0-plugins-bad-waylandsink = " ${libdir}/* "
+PKG:gstreamer1.0-plugins-bad-waylandsink = "gstreamer1.0-plugins-bad-waylandsink"
+PKGV:gstreamer1.0-plugins-bad-waylandsink = "1.16.3"
+PKGR:gstreamer1.0-plugins-bad-waylandsink = "0"
 DEPENDS += "orc gstreamer1.0-plugins-bad-oss"
 
-#PROVIDES_remove = "gstreamer1.0-plugins-bad"
-EXTRA_OECONF_append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
+#PROVIDES:remove = "gstreamer1.0-plugins-bad"
+EXTRA_OECONF:append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
 
 PACKAGECONFIG  = " wayland "
 
-PKG_${PN} = "gstreamer1.0-plugins-bad-waylandsink"
+PKG:${PN} = "gstreamer1.0-plugins-bad-waylandsink"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'wayland', 'gbm', '', d)}"
 
-do_install_append () {
+do_install:append () {
     rm -rf ${D}${includedir}
     rm -rf ${D}${datadir}
     rm -rf ${D}${libdir}/libgsta*

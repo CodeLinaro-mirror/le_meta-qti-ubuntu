@@ -20,7 +20,7 @@ def get_package_mapping (pkg, basepkg, d, depversions=None):
     import oe.packagedata
 
     data = oe.packagedata.read_subpkgdata(pkg, d)
-    key = "PKG_%s" % pkg
+    key = "PKG:%s" % pkg
 
     if key in data:
         # Have to avoid undoing the write_extra_pkgs(global_variants...)
@@ -29,7 +29,7 @@ def get_package_mapping (pkg, basepkg, d, depversions=None):
             return pkg
         # if depversions == []:
         #     # Avoid returning a mapping if the renamed package rprovides its original name
-        #     rprovkey = "RPROVIDES_%s" % pkg
+        #     rprovkey = "RPROVIDES:%s" % pkg
         #     if rprovkey in data:
         #         if pkg in bb.utils.explode_dep_versions2(data[rprovkey]):
         #             bb.note("%s rprovides %s, not replacing the latter" % (data[key], pkg))
@@ -102,7 +102,7 @@ def deb_write_pkg(pkg, d):
 
         localdata.setVar('ROOT', '')
         localdata.setVar('ROOT_%s' % pkg, root)
-        pkgname = localdata.getVar('PKG_%s' % pkg)
+        pkgname = localdata.getVar('PKG:%s' % pkg)
         if not pkgname:
             pkgname = pkg
         localdata.setVar('PKG', pkgname)

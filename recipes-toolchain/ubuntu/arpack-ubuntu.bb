@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-clause"
-LICENSE_libarpack2 = "BSD-3-clause"
-LICENSE_libarpack2-dev = "BSD-3-clause"
-LICENSE_libparpack2 = "BSD-3-clause"
-LICENSE_libparpack2-dev = "BSD-3-clause"
+LICENSE:libarpack2 = "BSD-3-clause"
+LICENSE:libarpack2-dev = "BSD-3-clause"
+LICENSE:libparpack2 = "BSD-3-clause"
+LICENSE:libparpack2-dev = "BSD-3-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/arpack/libparpack2-dev_3.7.0-3_arm64.deb;name=libparpack2-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/arpack/libarpac
 SRC_URI[libarpack2.md5sum] = "a2c6c2df59d1da56623034b7a82e28ec"
 
 # other configs to feed compilation
-PKG_${UPN} = "libarpack2"
+PKG:${UPN} = "libarpack2"
 
 DEPENDS += "lapack gcc-runtime"

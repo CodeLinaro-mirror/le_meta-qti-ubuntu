@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "PD & GPL-2.0 & LGPL-2.1+"
-LICENSE_libselinux1 = "PD & GPL-2.0 & LGPL-2.1+"
-LICENSE_libselinux1-dev = "PD & GPL-2.0 & LGPL-2.1+"
-LICENSE_python3-selinux = "PD & GPL-2.0 & LGPL-2.1+"
+LICENSE = "PD & GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libselinux1 = "PD & GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libselinux1-dev = "PD & GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:python3-selinux = "PD & GPL-2.0-only & LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libs/libselinux/python3-selinux_3.0-1build2_arm64.deb;name=python3-selinux"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libselinux/libse
 SRC_URI[libselinux1.md5sum] = "27f6b805e67028b00a012663edfa198f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libselinux1"
+PKG:${UPN} = "libselinux1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  libsepol libpcre libpcre2"
 PROVIDES += "libselinux "

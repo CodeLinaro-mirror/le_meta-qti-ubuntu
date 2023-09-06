@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1 | MPL-1.1 & MIT-Style"
-LICENSE_libcairo-script-interpreter2 = "LGPL-2.1 | MPL-1.1 & MIT-Style"
-LICENSE_libcairo-gobject2 = "LGPL-2.1 | MPL-1.1 & MIT-Style"
-LICENSE_libcairo2 = "LGPL-2.1 | MPL-1.1 & MIT-Style"
-LICENSE_libcairo2-dev = "LGPL-2.1 | MPL-1.1 & MIT-Style"
+LICENSE = "LGPL-2.1-only | MPL-1.1 & MIT-Style"
+LICENSE:libcairo-script-interpreter2 = "LGPL-2.1-only | MPL-1.1 & MIT-Style"
+LICENSE:libcairo-gobject2 = "LGPL-2.1-only | MPL-1.1 & MIT-Style"
+LICENSE:libcairo2 = "LGPL-2.1-only | MPL-1.1 & MIT-Style"
+LICENSE:libcairo2-dev = "LGPL-2.1-only | MPL-1.1 & MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cairo/libcairo2-dev_1.16.0-4ubuntu1_arm64.deb;name=libcairo2-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cairo/libcairo-scri
 SRC_URI[libcairo-script-interpreter2.md5sum] = "7042ae4a7899c60e93fbdf94fd931715"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcairo2"
+PKG:${UPN} = "libcairo2"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libx11 freetype expat fontconfig libxcb pixman libxext libxrender"
 PROVIDES += "cairo "

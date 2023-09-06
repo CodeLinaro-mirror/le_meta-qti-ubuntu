@@ -1,7 +1,7 @@
-LICENSE = "LGPL-2.0+"
-LICENSE_gstreamer1.0-rtsp = "LGPL-2.0+"
-LICENSE_libgstrtspserver-1.0-dev = "LGPL-2.0+"
-LICENSE_libgstrtspserver-1.0-0 = "LGPL-2.0+"
+LICENSE = "LGPL-2.0-or-later"
+LICENSE:gstreamer1.0-rtsp = "LGPL-2.0-or-later"
+LICENSE:libgstrtspserver-1.0-dev = "LGPL-2.0-or-later"
+LICENSE:libgstrtspserver-1.0-0 = "LGPL-2.0-or-later"
 
 inherit upkg_base
 
@@ -15,5 +15,5 @@ SRC_URI[libgstrtspserver-dev.md5sum] = "9fa9f3243c329e123ec1e5b7a2b4ec63"
 SRC_URI[libgstrtspserver.md5sum] = "8affd1ea1a6e799c43e992138be183fa"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstrtspserver-1.0-0"
+PKG:${UPN} = "libgstrtspserver-1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 iso-codes util-linux zlib gobject-introspection virtual/egl virtual/libgles2 jpeg libogg orc pango libpng libtheora libvorbis wayland wayland-protocols libdrm"

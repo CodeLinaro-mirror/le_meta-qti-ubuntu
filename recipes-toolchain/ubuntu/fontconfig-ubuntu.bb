@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style"
-LICENSE_libfontconfig1-dev = "MIT-Style"
-LICENSE_libfontconfig1 = "MIT-Style"
-LICENSE_fontconfig = "MIT-Style"
+LICENSE:libfontconfig1-dev = "MIT-Style"
+LICENSE:libfontconfig1 = "MIT-Style"
+LICENSE:fontconfig = "MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/fontconfig/fontconfig_2.13.1-2ubuntu3_arm64.deb;name=fontconfig"
@@ -16,8 +16,8 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/fontconfig/libfontc
 SRC_URI[libfontconfig1-dev.md5sum] = "5a34f5c3763d8e04f9737d25794e8872"
 
 # other configs to feed compilation
-PKG_${UPN} = "libfontconfig1"
+PKG:${UPN} = "libfontconfig1"
 
 DEPENDS += "expat freetype"
 PROVIDES += "fontconfig-utils"
-RPROVIDES_fontconfig += "fontconfig-utils kbd"
+RPROVIDES:fontconfig += "fontconfig-utils kbd"

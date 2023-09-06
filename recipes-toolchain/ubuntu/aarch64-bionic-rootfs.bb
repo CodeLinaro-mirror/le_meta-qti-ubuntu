@@ -191,11 +191,11 @@ do_install (){
 PACKAGES += "shadow"
 PROVIDES += "shadow shadow-sysroot shadow-securetty"
 RPOVIDES_shadow = "shadow shadow-sysroot shadow-securetty"
-ALLOW_EMPTY_shadow = "1"
-PKGV_shadow = "0"
-PKGR_shadow = "0"
+ALLOW_EMPTY:shadow = "1"
+PKGV:shadow = "0"
+PKGR:shadow = "0"
 
-RPROVIDES_${PN} += " \
+RPROVIDES:${PN} += " \
                     libgcc \
                     libatomic \
                     libgcc-dev \
@@ -267,13 +267,13 @@ RPROVIDES_${PN} += " \
                     libpcre \
                   "
 
-FILES_${PN} = " \
+FILES:${PN} = " \
                             /usr/lib/aarch64-linux-gnu/*.so\
                             /usr/lib/aarch64-linux-gnu/*.so.* \
                             /lib/aarch64-linux-gnu/*.so\
                             /lib/aarch64-linux-gnu/*.so.* \
                             "
-FILES_${PN}-dev = " \
+FILES:${PN}-dev = " \
                      ${base_libdir}/${UBUN_TARGET_SYS}/*_nonshared.a \
                      ${base_libdir}/${UBUN_TARGET_SYS}/*.o \
                      ${libdir}/${UBUN_TARGET_SYS}/*_nonshared.a \
@@ -281,7 +281,7 @@ FILES_${PN}-dev = " \
                      DEBIAN/* \
                      "
  
-FILES_${PN}-staticdev = " \
+FILES:${PN}-staticdev = " \
                         ${libdir}/${UBUN_TARGET_SYS}/*.a \
                         ${libdir}/${UBUN_TARGET_SYS}/*.a \
                         DEBIAN/* \
@@ -289,9 +289,9 @@ FILES_${PN}-staticdev = " \
 
 
 #  version control
-PKG_${PN} = "libc6"
-PKGV_${PN} = "0"
-PKGR_${PN} = "0"
+PKG:${PN} = "libc6"
+PKGV:${PN} = "0"
+PKGR:${PN} = "0"
 
 UBUN_VER_MAIN ??= ""
 

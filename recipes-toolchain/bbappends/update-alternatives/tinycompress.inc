@@ -5,7 +5,7 @@ inherit update-alternatives-ubuntu_v2
 ALTERNATIVE_PRIORITY_tinycompress = "100"
 
 # set update-alternatives register name for tinycompress package
-ALTERNATIVE_tinycompress = " cplay "
+ALTERNATIVE:tinycompress = " cplay "
 
 # set update-alternatives symbolic link path and real target path for tinycompress package
 ALTERNATIVE_LINK_NAME[cplay] = "/usr/bin/cplay"

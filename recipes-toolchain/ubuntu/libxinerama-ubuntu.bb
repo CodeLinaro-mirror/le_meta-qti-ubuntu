@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style"
-LICENSE_libxinerama1 = "MIT-Style"
-LICENSE_libxinerama-dev = "MIT-Style"
+LICENSE:libxinerama1 = "MIT-Style"
+LICENSE:libxinerama-dev = "MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxinerama/libxinerama-dev_1.1.4-2_arm64.deb;name=libxinerama-dev"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxinerama/libx
 SRC_URI[libxinerama1.md5sum] = "273067ca95988989635d3fbb1d4f0e96"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxinerama1"
+PKG:${UPN} = "libxinerama1"
 
 DEPENDS += "libx11 libxext  xorgproto"

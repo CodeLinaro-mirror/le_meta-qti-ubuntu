@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "MIT"
-LICENSE_libbrotli1 = "MIT"
-LICENSE_python3-brotli = "MIT"
-LICENSE_libbrotli-dev = "MIT"
+LICENSE:libbrotli1 = "MIT"
+LICENSE:python3-brotli = "MIT"
+LICENSE:libbrotli-dev = "MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/brotli/libbrotli-dev_1.0.7-6build1_arm64.deb;name=libbrotli-dev"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/brotli/libbrotli1_1
 SRC_URI[libbrotli1.md5sum] = "e81c40f3ce55f8a97d1e3a92954eb2cb"
 
 # other configs to feed compilation
-PKG_${UPN} = "libbrotli1"
+PKG:${UPN} = "libbrotli1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "brotli "

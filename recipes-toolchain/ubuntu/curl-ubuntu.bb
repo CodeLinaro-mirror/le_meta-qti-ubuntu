@@ -1,7 +1,7 @@
 LICENSE = "curl & BSD-3-clause & ISC & BSD-4-Clause"
-LICENSE_libcurl4 = "curl & BSD-3-clause & ISC & BSD-4-Clause"
-LICENSE_libcurl4-openssl-dev = "curl & BSD-3-clause & ISC & BSD-4-Clause"
-LICENSE_curl4 = "curl & BSD-3-clause & ISC & BSD-4-Clause"
+LICENSE:libcurl4 = "curl & BSD-3-clause & ISC & BSD-4-Clause"
+LICENSE:libcurl4-openssl-dev = "curl & BSD-3-clause & ISC & BSD-4-Clause"
+LICENSE:curl4 = "curl & BSD-3-clause & ISC & BSD-4-Clause"
 
 inherit upkg_base
 
@@ -23,8 +23,8 @@ SRC_URI[libcurl3-nss.md5sum] = "6672909c95b3bdcfd80518499779869e"
 
 
 # other configs to feed compilation
-#RPROVIDES_curl += "libcurl"
-PKG_${UPN} = "curl"
+#RPROVIDES:curl += "libcurl"
+PKG:${UPN} = "curl"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  gnutls libidn2 zlib brotli"
 PROVIDES += "curl "
 

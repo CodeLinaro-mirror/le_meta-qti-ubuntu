@@ -1,11 +1,11 @@
 inherit upkg_base
 
 LICENSE = "MIT"
-LICENSE_libharfbuzz-dev = "MIT"
-LICENSE_libharfbuzz0b = "MIT"
-LICENSE_libharfbuzz-icu0 = "MIT"
-LICENSE_libharfbuzz-gobject0 = "MIT"
-LICENSE_gir1.2-harfbuzz-0.0 = "MIT"
+LICENSE:libharfbuzz-dev = "MIT"
+LICENSE:libharfbuzz0b = "MIT"
+LICENSE:libharfbuzz-icu0 = "MIT"
+LICENSE:libharfbuzz-gobject0 = "MIT"
+LICENSE:gir1.2-harfbuzz-0.0 = "MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/h/harfbuzz/gir1.2-harfbuzz-0.0_2.6.4-1ubuntu4_arm64.deb;name=gir1.2-harfbuzz-0.0"
@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/h/harfbuzz/libharfbuz
 SRC_URI[libharfbuzz-dev.md5sum] = "63432e248c79540ad89f876089a0e709"
 
 # other configs to feed compilation
-PKG_${UPN} = "libharfbuzz0b"
+PKG:${UPN} = "libharfbuzz0b"
 
 DEPENDS += "icu graphite2 glib-2.0"

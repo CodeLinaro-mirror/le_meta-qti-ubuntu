@@ -1,11 +1,11 @@
 inherit upkg_base
 
 LICENSE = "MIT & BSD-3-Clause & more"
-LICENSE_libkrb5support0 = "MIT & BSD-3-Clause & more"
-LICENSE_libkrb5-3 = "MIT & BSD-3-Clause & more"
-LICENSE_libgssapi-krb5-2 = "MIT & BSD-3-Clause & more"
-LICENSE_libkrb5-dev = "MIT & BSD-3-Clause & more"
-LICENSE_krb5-multidev = "MIT & BSD-3-Clause & more"
+LICENSE:libkrb5support0 = "MIT & BSD-3-Clause & more"
+LICENSE:libkrb5-3 = "MIT & BSD-3-Clause & more"
+LICENSE:libgssapi-krb5-2 = "MIT & BSD-3-Clause & more"
+LICENSE:libkrb5-dev = "MIT & BSD-3-Clause & more"
+LICENSE:krb5-multidev = "MIT & BSD-3-Clause & more"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/krb5-multidev_1.17-6ubuntu4_arm64.deb;name=krb5-multidev"
@@ -27,7 +27,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/k/krb5/libk5crypto3_1
 SRC_URI[libk5crypto3.md5sum] = "6318718f89cbcf1000d63bf3002d4a00"
 
 # other configs to feed compilation
-PKG_${UPN} = "libkrb5support0"
+PKG:${UPN} = "libkrb5support0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses util-linux e2fsprogs openssl"
 
 #Dependcy for ubuntu

@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-Clause"
-LICENSE_libvorbisfile3 = "BSD-3-Clause"
-LICENSE_libvorbisenc2 = "BSD-3-Clause"
-LICENSE_libvorbis0a = "BSD-3-Clause"
-LICENSE_libvorbis-dev = "BSD-3-Clause"
+LICENSE:libvorbisfile3 = "BSD-3-Clause"
+LICENSE:libvorbisenc2 = "BSD-3-Clause"
+LICENSE:libvorbis0a = "BSD-3-Clause"
+LICENSE:libvorbis-dev = "BSD-3-Clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvorbis-dev_1.3.6-2ubuntu1_arm64.deb;name=libvorbis-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libv/libvorbis/libvor
 SRC_URI[libvorbisfile3.md5sum] = "9c1382f25b33719247d47a090636d128"
 
 # other configs to feed compilation
-PKG_${UPN} = "libvorbisfile3"
+PKG:${UPN} = "libvorbisfile3"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libogg"
 PROVIDES += "libvorbis "

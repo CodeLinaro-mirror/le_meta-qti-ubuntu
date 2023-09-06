@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "PD & BSL-1.0"
-LICENSE_libcrypto++-utils = "PD & BSL-1.0"
-LICENSE_libcrypto++-dev = "PD & BSL-1.0"
-LICENSE_libcrypto++6 = "PD & BSL-1.0"
+LICENSE:libcrypto++-utils = "PD & BSL-1.0"
+LICENSE:libcrypto++-dev = "PD & BSL-1.0"
+LICENSE:libcrypto++6 = "PD & BSL-1.0"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libc/libcrypto++/libcrypto++6_5.6.4-9build1_arm64.deb;name=libcrypto++6"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libc/libcrypto++/
 SRC_URI[libcrypto++-utils.md5sum] = "c0ed45472be5e7a8bc282428f6375eae"
 
 # other configs to feed compilation
-PKG_${UPN} = "libcrypto++-utils"
+PKG:${UPN} = "libcrypto++-utils"
 
 DEPENDS += "libgcc"

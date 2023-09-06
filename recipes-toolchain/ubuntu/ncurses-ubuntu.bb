@@ -1,9 +1,9 @@
 LICENSE = "MIT-Style & BSD-3-Clause"
-LICENSE_libncurses6 = "MIT-Style & BSD-3-Clause"
-LICENSE_libncursesw6 = "MIT-Style & BSD-3-Clause"
-LICENSE_libncurses-dev = "MIT-Style & BSD-3-Clause"
-LICENSE_libtinfo-dev = "MIT-Style & BSD-3-Clause"
-LICENSE_libtinfo6 = "MIT-Style & BSD-3-Clause"
+LICENSE:libncurses6 = "MIT-Style & BSD-3-Clause"
+LICENSE:libncursesw6 = "MIT-Style & BSD-3-Clause"
+LICENSE:libncurses-dev = "MIT-Style & BSD-3-Clause"
+LICENSE:libtinfo-dev = "MIT-Style & BSD-3-Clause"
+LICENSE:libtinfo6 = "MIT-Style & BSD-3-Clause"
 
 inherit upkg_base
 
@@ -21,7 +21,7 @@ SRC_URI[libtinfo-dev.md5sum] = "d33ac4c91d7b24d7441b2816232ffaad"
 SRC_URI[libtinfo6.md5sum] = "4948feed76533621b3b84275f1595f59"
 
 # other configs to feed compilation
-PKG_${UPN} = "libncurses6"
+PKG:${UPN} = "libncurses6"
 PACKAGES += "curses nativesdk-curses"
-RPROVIDES_${UPN} += "curses nativesdk-curses"
+RPROVIDES:${UPN} += "curses nativesdk-curses"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc virtual/update-alternatives"

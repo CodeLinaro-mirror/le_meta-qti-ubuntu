@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "Apache-2.0"
-LICENSE_libarmadillo9 = "Apache-2.0"
-LICENSE_libarmadillo-dev = "Apache-2.0"
+LICENSE:libarmadillo9 = "Apache-2.0"
+LICENSE:libarmadillo-dev = "Apache-2.0"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/armadillo/libarmadillo-dev_9.800.4+dfsg-1build1_arm64.deb;name=libarmadillo-dev"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/a/armadillo/libar
 SRC_URI[libarmadillo9.md5sum] = "3cb7fb627bfe595ec8cb37a1225e4ab9"
 
 # other configs to feed compilation
-PKG_${UPN} = "libarmadillo9"
+PKG:${UPN} = "libarmadillo9"
 
 DEPENDS += "lapack arpack superlu"

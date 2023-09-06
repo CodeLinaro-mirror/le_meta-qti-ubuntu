@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "GPL-V2"
-LICENSE_libatk1.0-0 = "GPL-V2"
-LICENSE_gir1.2-atk-1.0 = "GPL-V2"
-LICENSE_libatk1.0-dev = "GPL-V2"
-LICENSE_libatk1.0-data = "GPL-V2"
+LICENSE:libatk1.0-0 = "GPL-V2"
+LICENSE:gir1.2-atk-1.0 = "GPL-V2"
+LICENSE:libatk1.0-dev = "GPL-V2"
+LICENSE:libatk1.0-data = "GPL-V2"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/atk1.0/libatk1.0-data_2.35.1-1ubuntu2_all.deb;name=libatk1.0-data"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/atk1.0/libatk1.0-0_
 SRC_URI[libatk1.0-0.md5sum] = "e9e0a20d14b405876ac5244478fca123"
 
 # other configs to feed compilation
-PKG_${UPN} = "libatk1.0-0"
+PKG:${UPN} = "libatk1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0  gobject-introspection"
 PROVIDES += "atk "

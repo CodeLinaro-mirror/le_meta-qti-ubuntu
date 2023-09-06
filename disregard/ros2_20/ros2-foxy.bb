@@ -6,7 +6,7 @@ ROS_VERSION = "foxy"
 ROS_BASE = "/opt/ros"
 ROS_DIR = "${ROS_BASE}/${ROS_VERSION}"
 
-SYSROOT_DIRS_append = "${ROS_DIR}"
+SYSROOT_DIRS:append = "${ROS_DIR}"
 
 do_install() {
     CP_ARGS="-Prfd --preserve=mode,timestamps --no-preserve=ownership"

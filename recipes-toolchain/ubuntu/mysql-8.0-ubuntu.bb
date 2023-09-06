@@ -1,8 +1,8 @@
 inherit upkg_base
 
-LICENSE = "Universal FOSS Exception, Version 1.0 & GPL-2.0"
-LICENSE_libmysqlclient-dev = "Universal FOSS Exception, Version 1.0 & GPL-2.0"
-LICENSE_libmysqlclient21 = "Universal FOSS Exception, Version 1.0 & GPL-2.0"
+LICENSE = "Universal FOSS Exception(Version 1.0 & GPL-2.0-only)"
+LICENSE:libmysqlclient-dev = "Universal FOSS Exception(Version 1.0 & GPL-2.0-only)"
+LICENSE:libmysqlclient21 = "Universal FOSS Exception(Version 1.0 & GPL-2.0-only)"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mysql-8.0/libmysqlclient21_8.0.19-0ubuntu5_arm64.deb;name=libmysqlclient21"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mysql-8.0/libmysqlc
 SRC_URI[libmysqlclient-dev.md5sum] = "9fa1e06c36876ea2e5e43bd25f716744"
 
 # other configs to feed compilation
-PKG_${UPN} = "libmysqlclient21"
+PKG:${UPN} = "libmysqlclient21"
 
 DEPENDS += "zlib libgcc openssl"

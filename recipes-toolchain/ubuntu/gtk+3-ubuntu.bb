@@ -1,14 +1,14 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2+"
-LICENSE_libgail-3-dev = "LGPL-2+"
-LICENSE_libgail-3-0 = "LGPL-2+"
-LICENSE_gir1.2-gtk-3.0 = "LGPL-2+"
-LICENSE_libgtk-3-doc = "LGPL-2+"
-LICENSE_libgtk-3-dev = "LGPL-2+"
-LICENSE_libgtk-3-bin = "LGPL-2+"
-LICENSE_libgtk-3-common = "LGPL-2+"
-LICENSE_libgtk-3-0 = "LGPL-2+"
+LICENSE = "LGPL-2.0-or-later"
+LICENSE:libgail-3-dev = "LGPL-2.0-or-later"
+LICENSE:libgail-3-0 = "LGPL-2.0-or-later"
+LICENSE:gir1.2-gtk-3.0 = "LGPL-2.0-or-later"
+LICENSE:libgtk-3-doc = "LGPL-2.0-or-later"
+LICENSE:libgtk-3-dev = "LGPL-2.0-or-later"
+LICENSE:libgtk-3-bin = "LGPL-2.0-or-later"
+LICENSE:libgtk-3-common = "LGPL-2.0-or-later"
+LICENSE:libgtk-3-0 = "LGPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gtk+3.0/libgtk-3-0_3.24.18-1ubuntu1_arm64.deb;name=libgtk-3-0"
@@ -36,6 +36,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gtk+3.0/libgail-3-d
 SRC_URI[libgail-3-dev.md5sum] = "de47bd6a22c052f2af24f6ad2c21b995"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgtk-3-0"
+PKG:${UPN} = "libgtk-3-0"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc glib-2.0 libxi libxfixes at-spi2-atk cairo pango atk jpeg libpng gdk-pixbuf             gobject-introspection libepoxy wayland wayland-protocols libxkbcommon virtual/egl virtual/libgles2"
 PROVIDES += "gtk+3  gtk-icon-utils"

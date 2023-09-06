@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "MIT-style"
-LICENSE_libxkbcommon0 = "MIT-style"
-LICENSE_libxkbcommon-x11-dev = "MIT-style"
-LICENSE_libxkbcommon-x11-0 = "MIT-style"
-LICENSE_libxkbcommon-dev = "MIT-style"
+LICENSE = "MIT"
+LICENSE:libxkbcommon0 = "MIT"
+LICENSE:libxkbcommon-x11-dev = "MIT"
+LICENSE:libxkbcommon-x11-0 = "MIT"
+LICENSE:libxkbcommon-dev = "MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxkbcommon/libxkbcommon-dev_0.10.0-1_arm64.deb;name=libxkbcommon-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxkbcommon/lib
 SRC_URI[libxkbcommon0.md5sum] = "ee3fb47cda03ac28702d90cdaf78d84d"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxkbcommon0"
+PKG:${UPN} = "libxkbcommon0"
 PROVIDES += "libxkbcommon "
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-macros  wayland wayland-protocols"

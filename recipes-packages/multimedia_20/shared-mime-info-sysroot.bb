@@ -1,6 +1,6 @@
 inherit deb-dl
 
-LICENSE = "GPL-2.0+"
+LICENSE = "GPL-2.0-or-later"
 
 FULL_LINK = 'http://ports.ubuntu.com/ubuntu-ports/pool/main/s/shared-mime-info/shared-mime-info_1.15-1_arm64.deb'
 

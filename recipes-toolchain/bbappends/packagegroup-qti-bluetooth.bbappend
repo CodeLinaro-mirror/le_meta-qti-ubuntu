@@ -1,1 +1,1 @@
-RDEPENDS_${PN}_remove = "bt-ext"
+RDEPENDS:${PN}:remove = "bt-ext"

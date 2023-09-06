@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "Expat"
-LICENSE_libproj15 = "Expat"
-LICENSE_libproj-dev = "Expat"
+LICENSE:libproj15 = "Expat"
+LICENSE:libproj-dev = "Expat"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/proj/libproj-dev_6.3.1-1_arm64.deb;name=libproj-dev"
@@ -12,4 +12,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/proj/libproj15_
 SRC_URI[libproj15.md5sum] = "d6cdaf625395fc4695ffd91e33aadb3f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libproj15"
+PKG:${UPN} = "libproj15"

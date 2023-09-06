@@ -1,14 +1,14 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_postgresql-plperl-12 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_postgresql-server-dev-12 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libpgtypes3 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libecpg-compat3 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libecpg-dev = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libecpg6 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libpq5 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
-LICENSE_libpq-dev = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:postgresql-plperl-12 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:postgresql-server-dev-12 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libpgtypes3 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libecpg-compat3 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libecpg-dev = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libecpg6 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libpq5 = "BSD-3-Clause & MIT Variant & BSD-2-clause "
+LICENSE:libpq-dev = "BSD-3-Clause & MIT Variant & BSD-2-clause "
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/postgresql-12/libpq-dev_12.2-4_arm64.deb;name=libpq-dev"
@@ -36,6 +36,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/postgresql-12/p
 SRC_URI[postgresql-plperl-12.md5sum] = "a40304dc5dad224359fbb6367ff353cd"
 
 # other configs to feed compilation
-PKG_${UPN} = "postgresql-plperl-12"
+PKG:${UPN} = "postgresql-plperl-12"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libnsl2 zlib readline perl  base-files shadow-sysroot shadow base-passwd libxml2 openssl libpam perl python3 tcl util-linux"
 PROVIDES += "postgresql "

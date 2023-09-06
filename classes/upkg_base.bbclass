@@ -17,20 +17,20 @@ python __anonymous (){
 
 # RECIPE CONFIG
 SYSROOT_DIRS += "${exec_prefix}/${UBUNTU_TARGET_ARCH}"
-DEPENDS_remove += "${BASEDEPENDS}"
+DEPENDS:remove = "${BASEDEPENDS}"
 PV = "0"
 PR = "0"
 
 # PACKAGE CONFIG
 UBUNTU_TARGET_ARCH = "aarch64-linux-gnu"
-PROVIDES_prepend = "${UPN} "
+PROVIDES:prepend = "${UPN} "
 PACKAGE_BEFORE_PN ?= ""
 PACKAGES = "${UPN}-src ${UPN}-staticdev ${UPN}-dev ${UPN}-doc ${UPN}-locale ${PACKAGE_BEFORE_PN} ${UPN}"
 PACKAGES_DYNAMIC = "^${UPN}-locale-.*"
 FILES = ""
 
 FILES_SOLIBSDEV ?= "${base_libdir}/lib*${SOLIBSDEV} ${libdir}/lib*${SOLIBSDEV}"
-FILES_${UPN} = "${bindir}/* ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS} \
+FILES:${UPN} = "${bindir}/* ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS} \
             ${sysconfdir} ${sharedstatedir} ${localstatedir} \
             ${base_bindir}/* ${base_sbindir}/* \
             ${base_libdir}/*${SOLIBS} \
@@ -50,13 +50,13 @@ FILES_${UPN} = "${bindir}/* ${sbindir}/* ${libexecdir}/* ${libdir}/lib*${SOLIBS}
             ${libdir}/cmake ${datadir}/cmake ${libdir}/* \
             ${libdir}/*.a ${base_libdir}/*.a ${libdir}/${BPN}/*.a \
             ${libdir}/${UBUNTU_TARGET_ARCH}/*.a ${base_libdir}/${UBUNTU_TARGET_ARCH}/*.a \
-            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so*"
+            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so* /usr/* /lib/*"
 
-FILES_${UPN}-doc = "${docdir} ${mandir} ${infodir} ${datadir}/gtk-doc \
+FILES:${UPN}-doc = "${docdir} ${mandir} ${infodir} ${datadir}/gtk-doc \
             ${datadir}/gnome/help"
-SECTION_${UPN}-doc = "doc"
+SECTION:${UPN}-doc = "doc"
 
-ALLOW_EMPTY_${UPN}-dev = "1"
+ALLOW_EMPTY:${UPN}-dev = "1"
 
 # TASK CONFIG
 do_unpack[dirs] = "${DEBOUT}"
@@ -131,3 +131,4 @@ python do_fix_symlink(){
 }
 addtask fix_symlink after do_compile before do_install
 
+INSANE_SKIP:${PN} += "already-stripped"

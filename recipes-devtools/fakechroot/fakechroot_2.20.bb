@@ -1,14 +1,14 @@
 SECTION = "base"
 DESCRIPTION = "Gives a fake root environment which can support chroot"
-LICENSE = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
 LIC_FILES_CHKSUM = "file://COPYING;md5=8a43f747016f82968a6e7aabae1ebdda"
 
 # inherit autotools
 inherit autotools-brokensep pkgconfig
 
-RDEPENDS_fakechroot = "perl"
-#INSANE_SKIP_fakechroot += "dev-deps"
-FILES_${PN} += "${libdir}/*"
+RDEPENDS:fakechroot = "perl"
+#INSANE_SKIP:fakechroot += "dev-deps"
+FILES:${PN} += "${libdir}/*"
 
 S = "${WORKDIR}/git"
 

@@ -1,16 +1,16 @@
-PKGV_libpulse = "1:13.100"
-PKGR_libpulse = "1"
-PKG_libpulse = "libpulse0"
+PKGV:libpulse = "1:13.100"
+PKGR:libpulse = "1"
+PKG:libpulse = "libpulse0"
 
-RDEPENDS_pulseaudio-server_remove = "alsa-plugins-pulseaudio-conf"
-#RDEPENDS_pulseaudio-server += "libasound2-plugins"
-RDEPENDS_pulseaudio-misc += "libpulse-simple"
+RDEPENDS:pulseaudio-server:remove = "alsa-plugins-pulseaudio-conf"
+#RDEPENDS:pulseaudio-server += "libasound2-plugins"
+RDEPENDS:pulseaudio-misc += "libpulse-simple"
 
-SYSTEMD_SERVICE_${PN}-server_remove += "volatile-var-lib-pulse.service"
+SYSTEMD_SERVICE:${PN}-server:remove = "volatile-var-lib-pulse.service"
 
 EXTRA_OECONF += "--disable-effect-trumpet"
 
-PACKAGES_prepend = " \
+PACKAGES:prepend = " \
             pulseaudio-lib-alsa-util pulseaudio-lib-cli pulseaudio-lib-protocol-cli pulseaudio-lib-protocol-native \
             pulseaudio-module-alsa-card pulseaudio-module-role-ducking pulseaudio-module-detect pulseaudio-module-augment-properties \
             pulseaudio-module-device-restore pulseaudio-module-cli-protocol-unix pulseaudio-module-position-event-sounds \

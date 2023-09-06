@@ -1,16 +1,16 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.0 & GPL-2.0 & MIT-Style"
-LICENSE_e2fsprogs = "GPL-2.0"
-LICENSE_ss-dev = "MIT-Style"
-LICENSE_libext2fs2 = "LGPL-2.0"
-LICENSE_libext2fs-dev = "LGPL-2.0"
-LICENSE_libss2 = "MIT-Style"
-LICENSE_libcom-err2 = "GPL-2.0"
-LICENSE_e2fslibs-dev = "GPL-2.0"
-LICENSE_e2fslibs = "GPL-2.0"
-LICENSE_e2fsck-static = "GPL-2.0"
-LICENSE_comerr-dev = "GPL-2.0"
+LICENSE = "LGPL-2.0-only & GPL-2.0-only & MIT-Style"
+LICENSE:e2fsprogs = "GPL-2.0-only"
+LICENSE:ss-dev = "MIT-Style"
+LICENSE:libext2fs2 = "LGPL-2.0-only"
+LICENSE:libext2fs-dev = "LGPL-2.0-only"
+LICENSE:libss2 = "MIT-Style"
+LICENSE:libcom-err2 = "GPL-2.0-only"
+LICENSE:e2fslibs-dev = "GPL-2.0-only"
+LICENSE:e2fslibs = "GPL-2.0-only"
+LICENSE:e2fsck-static = "GPL-2.0-only"
+LICENSE:comerr-dev = "GPL-2.0-only"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/comerr-dev_2.1-1.45.5-2ubuntu1_arm64.deb;name=comerr-dev"
@@ -44,6 +44,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/e/e2fsprogs/e2fsprogs
 SRC_URI[e2fsprogs.md5sum] = "2caacd0a81cec14e622d3a0866418e31"
 
 # other configs to feed compilation
-PKG_${UPN} = "e2fsprogs"
+PKG:${UPN} = "e2fsprogs"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-linux attr"
 PROVIDES += "e2fsprogs "

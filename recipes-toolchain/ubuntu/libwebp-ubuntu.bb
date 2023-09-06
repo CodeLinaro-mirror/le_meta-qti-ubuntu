@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-clause"
-LICENSE_libwebp6 = "BSD-3-clause"
-LICENSE_libwebp-dev = "BSD-3-clause"
-LICENSE_libwebpmux3 = "BSD-3-clause"
-LICENSE_libwebpdemux2 = "BSD-3-clause"
+LICENSE:libwebp6 = "BSD-3-clause"
+LICENSE:libwebp-dev = "BSD-3-clause"
+LICENSE:libwebpmux3 = "BSD-3-clause"
+LICENSE:libwebpdemux2 = "BSD-3-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebpdemux2_0.6.1-2_arm64.deb;name=libwebpdemux2"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libw/libwebp/libwebp6
 SRC_URI[libwebp6.md5sum] = "f62098e26756d5f21319da94ce0843f0"
 
 # other configs to feed compilation
-PKG_${UPN} = "libwebp6"
+PKG:${UPN} = "libwebp6"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "libwebp "

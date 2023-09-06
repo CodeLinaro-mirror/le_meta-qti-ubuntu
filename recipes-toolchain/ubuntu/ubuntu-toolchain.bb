@@ -31,24 +31,24 @@ INHIBIT_PACKAGE_STRIP = "1"
 INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
 do_install_armmultilib[noexec] = "1"
 do_package_qa[noexec] = "1"
-PACKAGES_remove = "${PN}-dbg"
+PACKAGES:remove = "${PN}-dbg"
 
-#ALLOW_EMPTY_${PN} = "1"
-#ALLOW_EMPTY_${PN}-dev = "1"
-#ALLOW_EMPTY_${PN}-staticdev = "1"
-ALLOW_EMPTY_gcc-sanitizers-dev = "1"
-ALLOW_EMPTY_glibc-extra-nss = "1"
-ALLOW_EMPTY_libsotruss  = "1"
-ALLOW_EMPTY_libasan = "1"
-ALLOW_EMPTY_gcc-sanitizers = "1"
-ALLOW_EMPTY_libnss-db  = "1"
-ALLOW_EMPTY_tzcode  = "1"
-ALLOW_EMPTY_ldd  = "1"
-ALLOW_EMPTY_libcidn = "1"
-ALLOW_EMPTY_nscd = "1"
-ALLOW_EMPTY_catchsegv = "1"
-ALLOW_EMPTY_sln = "1"
-ALLOW_EMPTY_attr = "1"
+#ALLOW_EMPTY:${PN} = "1"
+#ALLOW_EMPTY:${PN}-dev = "1"
+#ALLOW_EMPTY:${PN}-staticdev = "1"
+ALLOW_EMPTY:gcc-sanitizers-dev = "1"
+ALLOW_EMPTY:glibc-extra-nss = "1"
+ALLOW_EMPTY:libsotruss  = "1"
+ALLOW_EMPTY:libasan = "1"
+ALLOW_EMPTY:gcc-sanitizers = "1"
+ALLOW_EMPTY:libnss-db  = "1"
+ALLOW_EMPTY:tzcode  = "1"
+ALLOW_EMPTY:ldd  = "1"
+ALLOW_EMPTY:libcidn = "1"
+ALLOW_EMPTY:nscd = "1"
+ALLOW_EMPTY:catchsegv = "1"
+ALLOW_EMPTY:sln = "1"
+ALLOW_EMPTY:attr = "1"
 
 
 
@@ -155,9 +155,6 @@ do_install(){
      #cp ${CP_ARGS} -H ${EXTERNAL_TOOLCHAIN}/deb/lib/${UBUN_TARGET_SYS}/libselinux.so.1 ${D}${libdir}/${UBUN_TARGET_SYS}
      #ln -sf ./libselinux.so.1 ${D}${libdir}/${UBUN_TARGET_SYS}/libselinux.so
 
-
-    cp ${WORKSPACE}/OTA/device/qcom/common/releasetools.py ${D}${datadir}/
-
     if [ -f ${D}${libdir}/libanl.so ];then
         rm -rf ${D}${libdir}/libanl.so
     fi
@@ -187,10 +184,10 @@ PROVIDES += " \
 			binutils-native \
 			binutils \
 			"
-RPROVIDES_cross-localedef-native = " cross-localedef-native "
-RPROVIDES_binutils-native = " binutils-native "
-RPROVIDES_prelink-native = " prelink-native "
-RPROVIDES_prelink = " prelink "
+RPROVIDES:cross-localedef-native = " cross-localedef-native "
+RPROVIDES:binutils-native = " binutils-native "
+RPROVIDES:prelink-native = " prelink-native "
+RPROVIDES:prelink = " prelink "
 #  gcc-sanitizers
 #PACKAGES += " \
 #            gcc-sanitizers gcc-sanitizers-dev \
@@ -202,15 +199,15 @@ RPROVIDES_prelink = " prelink "
 
 #libltdl7 and libltdl-dev
 
-PKG_cppunit = "libcppunit-1.15-0"
+PKG:cppunit = "libcppunit-1.15-0"
 
 PACKAGES += "cppunit libcppunit-dev"
 PROVIDES += "cppunit libcppunit-dev"
-RPROVIDES_cppunit += "cppunit libcppunit-dev"
-FILES_cppunit += "dummy"
+RPROVIDES:cppunit += "cppunit libcppunit-dev"
+FILES:cppunit += "dummy"
 
-PKGR_cppunit = "0"
-PKGV_cppunit = "0"
+PKGR:cppunit = "0"
+PKGV:cppunit = "0"
 
 PROVIDES += "\
             nativesdk-qemu \
@@ -229,14 +226,17 @@ PROVIDES += "\
 #update-rc.d
 PACKAGES += "update-rc.d"
 PROVIDES += "update-rc.d"
-RPROVIDES_update-rc.d += "iupdate-rc.d"
-FILES_update-rc.d += " \
+RPROVIDES:update-rc.d += "iupdate-rc.d"
+FILES:update-rc.d += " \
 /usr/sbin/update-rc.d \
 "
-PKG_update-rc.d = "init-system-helpers"
-PKGR_update-rc.d = "0"
-PKGV_update-rc.d = "0"
+PKG:update-rc.d = "init-system-helpers"
+PKGR:update-rc.d = "0"
+PKGV:update-rc.d = "0"
 
+
+PROVIDES += "libsemanage"
+PROVIDES += "coreutils"
 
 UBUN_VER_MAIN ??= ""
 
@@ -251,17 +251,17 @@ python () {
 }
 
 #FIX .so should not include in non -dev issue
-#INSANE_SKIP_${PN}-dev += "dev-elf"
-INSANE_SKIP_${PN} += "installed-vs-shipped"
-INSANE_SKIP_${PN}-utils += "ldflags"
-INSANE_SKIP_libstdc++ += "ldflags"
-INSANE_SKIP_libgfortran += "ldflags"
-INSANE_SKIP_libgfortran += "ldflags dev-deps"
-INSANE_SKIP_libstdc++ += "ldflags dev-deps"
-INSANE_SKIP_libatomic += "ldflags"
-INSANE_SKIP_libasan += "ldflags"
-INSANE_SKIP_libubsan += "ldflags"
-INSANE_SKIP_libssp += "ldflags"
-INSANE_SKIP_libgomp += "ldflags"
-INSANE_SKIP_libitm += "ldflags"
-INSANE_SKIP_gdbserver += "ldflags"
+#INSANE_SKIP:${PN}-dev += "dev-elf"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
+INSANE_SKIP:${PN}-utils += "ldflags"
+INSANE_SKIP:libstdc++ += "ldflags"
+INSANE_SKIP:libgfortran += "ldflags"
+INSANE_SKIP:libgfortran += "ldflags dev-deps"
+INSANE_SKIP:libstdc++ += "ldflags dev-deps"
+INSANE_SKIP:libatomic += "ldflags"
+INSANE_SKIP:libasan += "ldflags"
+INSANE_SKIP:libubsan += "ldflags"
+INSANE_SKIP:libssp += "ldflags"
+INSANE_SKIP:libgomp += "ldflags"
+INSANE_SKIP:libitm += "ldflags"
+INSANE_SKIP:gdbserver += "ldflags"

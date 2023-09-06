@@ -56,9 +56,9 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3-defaults/py
 SRC_URI[python3-minimal.md5sum] = "0478297efb6cfa63984502a8bfdf3444"
 
 # other configs to feed compilation
-PKG_${UPN} = "python3.8"
+PKG:${UPN} = "python3.8"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libffi bzip2 openssl sqlite3 zlib virtual/libintl xz virtual/crypt util-linux libtirpc libnsl2 autoconf-archive libffi gdbm readline virtual/update-alternatives"
-RPROVIDES_python3 +="python3-core python3-src python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \
+RPROVIDES:python3 +="python3-core python3-src python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \
 python3-compile python3-compression python3-crypt python3-ctypes python3-curses python3-datetime python3-db \
 python3-debugger python3-difflib python3-distutils-windows python3-distutils python3-doctest python3-email python3-fcntl \
 python3-gdbm python3-html python3-idle python3-image python3-io python3-json python3-logging python3-mailbox python3-math \
@@ -78,7 +78,7 @@ python3-typing python3-unittest python3-unixadmin python3-venv python3-xml pytho
 python3-staticdev python3-dev python3-doc python3-locale python3 python3-misc python3-man libpython3.8-1.0 libpython3.8-staticdev"
 
 
-do_install_append() {
+do_install:append() {
         mkdir -p ${D}${libdir}/python-sysconfigdata
         sysconfigfile=`find ${D} -name _sysconfig*.py`
         cp $sysconfigfile ${D}${libdir}/python-sysconfigdata/

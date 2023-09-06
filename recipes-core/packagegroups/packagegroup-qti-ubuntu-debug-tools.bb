@@ -7,6 +7,6 @@ PACKAGES =  "\
             "
 
 # Add debug support packages to RDEPENDS list for a debug build.
-RDEPENDS_packagegroup-qti-ubuntu-debug-tools = " \
+RDEPENDS:packagegroup-qti-ubuntu-debug-tools = " \
             perf \
         "

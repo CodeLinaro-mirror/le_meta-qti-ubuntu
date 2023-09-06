@@ -1,4 +1,5 @@
-inherit uimage extrausers populate_qti_sdk_ubuntu
+# inherit uimage extrausers populate_qti_sdk_ubuntu
+inherit uimage extrausers 
 
 #require include/mdm-ota-target-image-ubi.inc
 require include/ubuntu-ota-target-image-ext4.inc
@@ -164,7 +165,7 @@ def get_package_mapping (pkg, basepkg, d, depversions=None):
     import oe.packagedata
 
     data = oe.packagedata.read_subpkgdata(pkg, d)
-    key = "PKG_%s" % pkg
+    key = "PKG:%s" % pkg
     if key in data:
         # Have to avoid undoing the write_extra_pkgs(global_variants...)
         if bb.data.inherits_class('allarch', d) and not d.getVar('MULTILIB_VARIANTS') \
@@ -308,7 +309,7 @@ do_enable_adb_root() {
 }
 
 #install debug symbol
-IMAGE_FEATURES_append = "\
+IMAGE_FEATURES:append = "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', ' dbg-pkgs', '', d)} \
 "
 #----------------------------------------------------------
@@ -453,12 +454,12 @@ def check_packages(d) :
                     pn = re.match("PN: (.*)", line).group(1)
                     buildtime_pkg_list[pkg]["PN"] = pn
 
-                elif line.startswith("PKG_{}".format(pkg)) :
-                    deb_name = re.match("PKG_{}: (.*)".format(pkg_regex), line).group(1)
+                elif line.startswith("PKG:{}".format(pkg)) :
+                    deb_name = re.match("PKG:{}: (.*)".format(pkg_regex), line).group(1)
                     buildtime_pkg_list[pkg]["deb_name"] = deb_name
 
-                elif line.startswith("RDEPENDS_{}".format(pkg)) :
-                    rdep_string = re.match("RDEPENDS_{}: (.*)".format(pkg_regex), line).group(1)
+                elif line.startswith("RDEPENDS:{}".format(pkg)) :
+                    rdep_string = re.match("RDEPENDS:{}: (.*)".format(pkg_regex), line).group(1)
                     rdep_list = re.sub(r"\(.*?\)", "", rdep_string).split()
                     buildtime_pkg_list[pkg]["rdep_list"] = rdep_list
 

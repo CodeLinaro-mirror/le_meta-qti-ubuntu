@@ -61,25 +61,25 @@ python copy_buildsystem_append() {
 }
 
 # To include protoc compiler in SDK
-TOOLCHAIN_HOST_TASK_append = " nativesdk-protobuf-compiler "
+TOOLCHAIN_HOST_TASK:append = " nativesdk-protobuf-compiler "
 
 # Add nativesdk-llvm-arm-toolchain in SDK to run on SDKMACHINE
-TOOLCHAIN_HOST_TASK_append = " nativesdk-llvm-arm-toolchain"
+TOOLCHAIN_HOST_TASK:append = " nativesdk-llvm-arm-toolchain"
 
 # To include camera-metadata in SDK
-TOOLCHAIN_TARGET_TASK_append = " camera-metadata-dev"
+TOOLCHAIN_TARGET_TASK:append = " camera-metadata-dev"
 
 # To include libhardware in SDK
-TOOLCHAIN_TARGET_TASK_append = " libhardware-dev"
+TOOLCHAIN_TARGET_TASK:append = " libhardware-dev"
 
 # To include kernel headers in SDK
-TOOLCHAIN_TARGET_TASK_append = " linux-msm-headers-dev"
+TOOLCHAIN_TARGET_TASK:append = " linux-msm-headers-dev"
 
 # To include kernel sources in SDK to build kernel modules
-TOOLCHAIN_TARGET_TASK_append = "  ath6kl-utils-staticdev"
+TOOLCHAIN_TARGET_TASK:append = "  ath6kl-utils-staticdev"
 
 #To include glibc-sdk in SDK to support sdllvm
-TOOLCHAIN_TARGET_TASK_append = "  glibc-sdk"
+TOOLCHAIN_TARGET_TASK:append = "  glibc-sdk"
 
 #To include linux-libc-headers in SDK to support sdllvm
-TOOLCHAIN_TARGET_TASK_append = "  linux-libc-headers"
+TOOLCHAIN_TARGET_TASK:append = "  linux-libc-headers"

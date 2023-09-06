@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style"
-LICENSE_libxtst6 = "MIT-Style"
-LICENSE_libxtst-dev = "MIT-Style"
+LICENSE:libxtst6 = "MIT-Style"
+LICENSE:libxtst-dev = "MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxtst/libxtst-dev_1.2.3-1_arm64.deb;name=libxtst-dev"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxtst/libxtst6
 SRC_URI[libxtst6.md5sum] = "a4ae34aa761976d1c275ff11b34bf607"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxtst6"
+PKG:${UPN} = "libxtst6"
 
 DEPENDS += "libx11 libxext libxi xorgproto"

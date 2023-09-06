@@ -1,13 +1,13 @@
 inherit upkg_base
 
 LICENSE = "Expat"
-LICENSE_libgdal-java = "Expat"
-LICENSE_libgdal-perl = "Expat"
-LICENSE_python3-gdal = "Expat"
-LICENSE_gdal-data = "Expat"
-LICENSE_gdal-bin = "Expat"
-LICENSE_libgdal-dev = "Expat"
-LICENSE_libgdal26 = "Expat"
+LICENSE:libgdal-java = "Expat"
+LICENSE:libgdal-perl = "Expat"
+LICENSE:python3-gdal = "Expat"
+LICENSE:gdal-data = "Expat"
+LICENSE:gdal-bin = "Expat"
+LICENSE:libgdal-dev = "Expat"
+LICENSE:libgdal26 = "Expat"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gdal/libgdal26_3.0.4+dfsg-1build3_arm64.deb;name=libgdal26"
@@ -32,6 +32,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gdal/libgdal-ja
 SRC_URI[libgdal-java.md5sum] = "ec32b1975598bf24938954d0f0bf57ce"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgdal26"
+PKG:${UPN} = "libgdal26"
 
 DEPENDS += " unixodbc lapack armadillo cfitsio charls curl libdap epsilon expat freexl fyba geos libgeotiff giflib libhdf4 hdf5 json-c libkml xz mysql-8.0 netcdf ogdi-dfsg openjpeg2 pcre3 poppler postgresql proj qhull spatialite sqlite3 tiff uriparser libwebp xerces-c xml2 zstd python3-numpy unixodbc zlib"

@@ -3,16 +3,23 @@ SRC_URI += " file://virtualization.cfg file://virtualization_robomaker.cfg "
 
 require recipes-toolchain/bbappends/linux-msm/modules_headers.inc
 
-FILESEXTRAPATHS_prepend := "${COREBASE}/meta-qti-ubuntu/recipes-toolchain/bbappends/linux-msm/:"
-SRC_URI += "file://lunch-make-scripts file://lunch-make-scripts.service"
+FILESEXTRAPATHS:prepend := "${BSPDIR}/meta-qti-ubuntu/recipes-toolchain/bbappends/linux-msm/:"
+SRC_URI += "file://lunch-make-scripts file://lunch-make-scripts.service "
 
 CP_ARGS = "-Prfd --preserve=mode,timestamps --no-preserve=ownership"
 H = "${WORKDIR}/header"
 
-DEPENDS_remove = "llvm-arm-toolchain-native clang-native"
+DEPENDS:remove = "llvm-arm-toolchain-native clang-native"
 TOOLCHAIN = "gcc"
 RUNTIME = ''
-KERNEL_CC = "${CCACHE}${HOST_PREFIX}gcc ${TARGET_CC_ARCH}${TOOLCHAIN_OPTIONS}"
+KERNEL_CC = "${CCACHE}${HOST_PREFIX}gcc ${TARGET_CC_ARCH}${TOOLCHAIN_OPTIONS} "
+
+KERNEL_CC:append = " -Wno-error=format -Wno-error=format-extra-args -Wno-error=implicit-fallthrough -Wno-error=format-security -Wno-error=parentheses -Wno-implicit-int -Wno-error=unused-variable -Wno-error=memset-elt-size -Wno-error=enum-compare "
+#KERNEL_CC:append = " -Wno-error "
+
+do_patch:append () {
+	patch -d ${S} -p1 -i ${WORKDIR}/fix-compile-issue-in-gcc.patch
+}
 
 do_generate_defconfig () {
         ARCH=${ARCH} CROSS_COMPILE=${CROSS_COMPILE} REAL_CC="${CCACHE}${HOST_PREFIX}gcc ${TARGET_CC_ARCH}${TOOLCHAIN_OPTIONS}"
@@ -21,13 +28,13 @@ do_generate_defconfig () {
 }
 do_configure[prefuncs] += "${@oe.utils.conditional('DYNAMIC_DEFCONFIG', 'True', 'do_generate_defconfig', '', d)}"
 
-do_shared_workdir_append_qrb5165 () {
+do_shared_workdir:append:qrb5165 () {
 	mkdir -p ${H}
 	make_header ${H} ${S} ${B}
 	rm_host_arch_files ${H}
 }
 
-do_install_append_qrb5165 () {
+do_install:append:qrb5165 () {
 
 	install -d ${D}/etc/
 	install -d ${D}${systemd_unitdir}/system/multi-user.target.wants/
@@ -44,13 +51,13 @@ do_install_append_qrb5165 () {
 	rm -rf ${H}
 }
 
-do_shared_workdir_append_qcs6490 () {
+do_shared_workdir:append:qcs6490 () {
 	mkdir -p ${H}
 	make_header ${H} ${S} ${B}
 	rm_host_arch_files ${H}
 }
 
-do_install_append_qcs6490 () {
+do_install:append:qcs6490 () {
 
 	install -d ${D}/etc/
 	install -d ${D}${systemd_unitdir}/system/multi-user.target.wants/
@@ -70,7 +77,7 @@ do_install_append_qcs6490 () {
 PACKAGES += " \
 	msm-header \
 "
-FILES_msm-header += " \
+FILES:msm-header += " \
 	/usr/src/header \
 	/etc/lunch-make-scripts \
 	${systemd_unitdir}/system/ \

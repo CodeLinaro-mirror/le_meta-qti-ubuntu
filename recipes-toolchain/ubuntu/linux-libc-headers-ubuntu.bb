@@ -1,7 +1,7 @@
 inherit upkg_base
 
-LICENSE = "GPL-2.0"
-LICENSE_linux-libc-dev = "GPL-2.0"
+LICENSE = "GPL-2.0-only"
+LICENSE:linux-libc-dev = "GPL-2.0-only"
 
 # the information of ubuntu package(s)
 SRC_URI = "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-libc-dev_5.4.0-26.30_arm64.deb;name=linux-libc-dev"

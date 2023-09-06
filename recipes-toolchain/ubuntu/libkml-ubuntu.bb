@@ -1,13 +1,13 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-Clause"
-LICENSE_libkml-dev = "BSD-3-Clause"
-LICENSE_libkmlxsd1 = "BSD-3-Clause"
-LICENSE_libkmlregionator1 = "BSD-3-Clause"
-LICENSE_libkmlengine1 = "BSD-3-Clause"
-LICENSE_libkmldom1 = "BSD-3-Clause"
-LICENSE_libkmlconvenience1 = "BSD-3-Clause"
-LICENSE_libkmlbase1 = "BSD-3-Clause"
+LICENSE:libkml-dev = "BSD-3-Clause"
+LICENSE:libkmlxsd1 = "BSD-3-Clause"
+LICENSE:libkmlregionator1 = "BSD-3-Clause"
+LICENSE:libkmlengine1 = "BSD-3-Clause"
+LICENSE:libkmldom1 = "BSD-3-Clause"
+LICENSE:libkmlconvenience1 = "BSD-3-Clause"
+LICENSE:libkmlbase1 = "BSD-3-Clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libk/libkml/libkmlbase1_1.3.0-8build1_arm64.deb;name=libkmlbase1"
@@ -32,6 +32,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libk/libkml/libkm
 SRC_URI[libkml-dev.md5sum] = "6a86168371722c2f8068368fd13d2d1e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libkmlbase1"
+PKG:${UPN} = "libkmlbase1"
 
 DEPENDS += "boost curl expat minizip uriparser"

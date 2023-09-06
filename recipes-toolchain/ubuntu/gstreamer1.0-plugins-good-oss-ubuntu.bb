@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.0+ & LGPL-2.1+ & MIT & GPL-2.0+ & BSD"
-LICENSE_libgstreamer-plugins-good1.0-0 = "LGPL-2.0+ & LGPL-2.1+ & MIT & GPL-2.0+ & BSD"
-LICENSE_libgstreamer-plugins-good1.0-dev = "LGPL-2.0+ & LGPL-2.1+ & MIT & GPL-2.0+ & BSD"
-LICENSE_gstreamer1.0-plugins-good = "LGPL-2.0+ & LGPL-2.1+ & MIT & GPL-2.0+ & BSD"
+LICENSE = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
+LICENSE:libgstreamer-plugins-good1.0-0 = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
+LICENSE:libgstreamer-plugins-good1.0-dev = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
+LICENSE:gstreamer1.0-plugins-good = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0/gstreamer1.0-plugins-good_1.16.2-1ubuntu2_arm64.deb;name=gstreamer1.0-plugins-good"
@@ -16,9 +16,9 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0
 SRC_URI[libgstreamer-plugins-good1.0-0.md5sum] = "52807278f59cf38f5501e43f8f465bad"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgstreamer-plugins-good1.0-0"
+PKG:${UPN} = "libgstreamer-plugins-good1.0-0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 gstreamer1.0-plugins-base libcap zlib orc  pulseaudio"
 #PROVIDES += "gstreamer1.0-plugins-good"#
 #PACKEGS += "gstreamer1.0-plugins-good"
 #RPROVIDES += "gstreamer1.0-plugins-good"
-#RPROVIDES_gstreamer1.0-plugins-good += "gstreamer1.0-plugins-good"
+#RPROVIDES:gstreamer1.0-plugins-good += "gstreamer1.0-plugins-good"

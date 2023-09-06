@@ -1,8 +1,8 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+ & GPL-2.0+"
-LICENSE_libthai0 = "LGPL-2.1+ & GPL-2.0+"
-LICENSE_libthai-dev = "LGPL-2.1+ & GPL-2.0+"
+LICENSE = "LGPL-2.1-or-later & GPL-2.0-or-later"
+LICENSE:libthai0 = "LGPL-2.1-or-later & GPL-2.0-or-later"
+LICENSE:libthai-dev = "LGPL-2.1-or-later & GPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libthai/libthai-dev_0.1.28-3_arm64.deb;name=libthai-dev"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libthai/libthai0
 SRC_URI[libthai0.md5sum] = "86dc6c3d1601f1c42ad4f79d026300a8"
 
 # other configs to feed compilation
-PKG_${UPN} = "libthai0"
+PKG:${UPN} = "libthai0"
 
 DEPENDS += "libdatrie"

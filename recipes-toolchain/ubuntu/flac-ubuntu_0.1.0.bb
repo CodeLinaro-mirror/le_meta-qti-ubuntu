@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "GFDL-1.1+ & BSD-3-Clause & GPL-2+ & LGPL-2.1+ & PD & ISC"
-LICENSE_libflac++-dev = "GFDL-1.1+ & BSD-3-Clause & GPL-2+ & LGPL-2.1+ & PD & ISC"
-LICENSE_libflac++6v5 = "GFDL-1.1+ & BSD-3-Clause & GPL-2+ & LGPL-2.1+ & PD & ISC"
-LICENSE_libflac8 = "GFDL-1.1+ & BSD-3-Clause & GPL-2+ & LGPL-2.1+ & PD & ISC"
-LICENSE_libflac-dev = "GFDL-1.1+ & BSD-3-Clause & GPL-2+ & LGPL-2.1+ & PD & ISC"
+LICENSE = "GFDL-1.1+ & BSD-3-Clause & GPL-2.0-or-later & LGPL-2.1-or-later & PD & ISC"
+LICENSE:libflac++-dev = "GFDL-1.1+ & BSD-3-Clause & GPL-2.0-or-later & LGPL-2.1-or-later & PD & ISC"
+LICENSE:libflac++6v5 = "GFDL-1.1+ & BSD-3-Clause & GPL-2.0-or-later & LGPL-2.1-or-later & PD & ISC"
+LICENSE:libflac8 = "GFDL-1.1+ & BSD-3-Clause & GPL-2.0-or-later & LGPL-2.1-or-later & PD & ISC"
+LICENSE:libflac-dev = "GFDL-1.1+ & BSD-3-Clause & GPL-2.0-or-later & LGPL-2.1-or-later & PD & ISC"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/flac/libflac-dev_1.3.3-1build1_arm64.deb;name=libflac-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/flac/libflac++-dev_
 SRC_URI[libflac++-dev.md5sum] = "ce2a216ee96c1b6d12ec1b44747d4c0e"
 
 # other configs to feed compilation
-PKG_${UPN} = "libflac8"
+PKG:${UPN} = "libflac8"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libogg"
 PROVIDES += "flac "

@@ -1,8 +1,8 @@
 inherit upkg_base
 
 LICENSE = "MIT-Style"
-LICENSE_libxcursor-dev = "MIT-Style"
-LICENSE_libxcursor1 = "MIT-Style"
+LICENSE:libxcursor-dev = "MIT-Style"
+LICENSE:libxcursor1 = "MIT-Style"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcursor/libxcursor1_1.2.0-2_arm64.deb;name=libxcursor1"
@@ -12,6 +12,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxcursor/libxc
 SRC_URI[libxcursor-dev.md5sum] = "31cde09ac079c091dacc2972458cca39"
 
 # other configs to feed compilation
-PKG_${UPN} = "libxcursor1"
+PKG:${UPN} = "libxcursor1"
 
 DEPENDS += "libx11 libxfixes libxrender xorgproto"

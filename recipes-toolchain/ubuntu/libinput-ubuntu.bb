@@ -1,8 +1,8 @@
 inherit upkg_base
 
-LICENSE = "GPL-2.0+ & MIT"
-LICENSE_libinput10 = "GPL-2.0+ & MIT"
-LICENSE_libinput-dev = "GPL-2.0+ & MIT"
+LICENSE = "GPL-2.0-or-later & MIT"
+LICENSE:libinput10 = "GPL-2.0-or-later & MIT"
+LICENSE:libinput-dev = "GPL-2.0-or-later & MIT"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libinput/libinput-dev_1.15.5-1_arm64.deb;name=libinput-dev"
@@ -12,7 +12,7 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libinput/libinpu
 SRC_URI[libinput10.md5sum] = "098e4f972b3e87d3380952d9a31852c6"
 
 # other configs to feed compilation
-PKG_${UPN} = "libinput10"
+PKG:${UPN} = "libinput10"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libevdev udev mtdev libwacom"
 PROVIDES += "libinput libinput-bin "
-RPROVIDES_libinput += "libinput-bin"
+RPROVIDES:libinput += "libinput-bin"

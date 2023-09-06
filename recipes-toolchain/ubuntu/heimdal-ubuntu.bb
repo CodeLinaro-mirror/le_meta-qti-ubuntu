@@ -1,15 +1,15 @@
 inherit upkg_base
 
-LICENSE = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libwind0-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libasn1-8-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libgssapi3-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libhcrypto4-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libheimbase1-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libheimntlm0-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libhx509-5-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libkrb5-26-heimdal = "BSD-3-Clause & GPL-2.0+"
-LICENSE_libroken18-heimdal = "BSD-3-Clause & GPL-2.0+"
+LICENSE = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libwind0-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libasn1-8-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libgssapi3-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libhcrypto4-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libheimbase1-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libheimntlm0-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libhx509-5-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libkrb5-26-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
+LICENSE:libroken18-heimdal = "BSD-3-Clause & GPL-2.0-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/h/heimdal/libasn1-8-heimdal_7.7.0+dfsg-1ubuntu1_arm64.deb;name=libasn1-8-heimdal"
@@ -42,7 +42,7 @@ SRC_URI[libwind0-heimdal.md5sum]="9527f7eca32d10e4f194c82f3ee010ac"
 
 
 # other configs to feed compilation
-PKG_${UPN} = "heimdal"
+PKG:${UPN} = "heimdal"
 PROVIDES += "heimdal"
 
 DEPENDS += "sqlite3 libx11 libxau ncurses"

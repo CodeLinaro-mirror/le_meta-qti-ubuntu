@@ -1,20 +1,20 @@
-ALLOW_EMPTY_gstreamer1.0-plugins-base-audio = "1"
+ALLOW_EMPTY:gstreamer1.0-plugins-base-audio = "1"
 PACKAGES = "gstreamer1.0-plugins-base-audio gstreamer1.0-plugins-base"
 PROVIDES = "gstreamer1.0-plugins-base-audio gstreamer1.0-plugins-base"
 DEPENDS += "libxcb glib-2.0 gstreamer1.0-plugins-base-oss"
-RPROVIDES_gstreamer1.0-plugins-base-audio = "gstreamer1.0-plugins-base-audio"
-FILES_gstreamer1.0-plugins-base-audio = " ${libdir}/libgstaudio* "
-PKG_${PN} = "gstreamer1.0-plugins-base-audio"
-PKGV_gstreamer1.0-plugins-base-audio = "1.16.3"
-PKGR_gstreamer1.0-plugins-base-audio = "0"
+RPROVIDES:gstreamer1.0-plugins-base-audio = "gstreamer1.0-plugins-base-audio"
+FILES:gstreamer1.0-plugins-base-audio = " ${libdir}/libgstaudio* "
+PKG:${PN} = "gstreamer1.0-plugins-base-audio"
+PKGV:gstreamer1.0-plugins-base-audio = "1.16.3"
+PKGR:gstreamer1.0-plugins-base-audio = "0"
 
-#PROVIDES_remove = "gstreamer1.0-plugins-base"
+#PROVIDES:remove = "gstreamer1.0-plugins-base"
 
-EXTRA_OECONF_append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
-OECMAKE_C_FLAGS_append = " -I ${includedir}/harfbuzz/"
+EXTRA_OECONF:append = " --libdir=${libdir}/${UBUN_TARGET_SYS}"
+OECMAKE_C_FLAGS:append = " -I ${includedir}/harfbuzz/"
 PACKAGECONFIG = " "
 
-do_install_append () {
+do_install:append () {
     rm -rf ${D}${includedir}/gstreamer-1.0/gst/al*
     rm -rf ${D}${includedir}/gstreamer-1.0/gst/ap*
     rm -rf ${D}${includedir}/gstreamer-1.0/gst/f*

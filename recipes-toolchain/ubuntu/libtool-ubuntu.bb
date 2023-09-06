@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "GPL-V2"
-LICENSE_libtool = "GPL-V2"
-LICENSE_libtool-bin = "GPL-V2"
-LICENSE_libltdl7 = "GPL-V2"
-LICENSE_libltdl-dev = "GPL-V2"
+LICENSE:libtool = "GPL-V2"
+LICENSE:libtool-bin = "GPL-V2"
+LICENSE:libltdl7 = "GPL-V2"
+LICENSE:libltdl-dev = "GPL-V2"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtool/libltdl-dev_2.4.6-14_arm64.deb;name=libltdl-dev"
@@ -20,11 +20,11 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libt/libtool/libtool_
 SRC_URI[libtool.md5sum] = "ea5d8a9918b4c2a4b3600559a5531526"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtool"
+PKG:${UPN} = "libtool"
 DEPENDS += " virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"
 PROVIDES += "libtool libltdl libtool-cross"
-FILES_${UPN} += " /usr/lib/libltdl.* "
+FILES:${UPN} += " /usr/lib/libltdl.* "
 
-do_install_append(){
+do_install:append(){
     mv ${D}/usr/lib/aarch64-linux-gnu/libltdl* ${D}/usr/lib/
 }

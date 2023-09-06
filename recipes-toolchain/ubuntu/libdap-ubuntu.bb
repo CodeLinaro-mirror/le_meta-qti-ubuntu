@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1"
-LICENSE_libdap-dev = "LGPL-2.1"
-LICENSE_libdapserver7v5 = "LGPL-2.1"
-LICENSE_libdapclient6v5 = "LGPL-2.1"
-LICENSE_libdap25 = "LGPL-2.1"
+LICENSE = "LGPL-2.1-only"
+LICENSE:libdap-dev = "LGPL-2.1-only"
+LICENSE:libdapserver7v5 = "LGPL-2.1-only"
+LICENSE:libdapclient6v5 = "LGPL-2.1-only"
+LICENSE:libdap25 = "LGPL-2.1-only"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libd/libdap/libdap25_3.20.5-1_arm64.deb;name=libdap25"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/libd/libdap/libda
 SRC_URI[libdap-dev.md5sum] = "0df15fdb9aca3bdf1f2e47174fceaa9f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libdap25"
+PKG:${UPN} = "libdap25"
 
 DEPENDS += "zlib libxml2 curl util-linux cppunit openssl flex pth"

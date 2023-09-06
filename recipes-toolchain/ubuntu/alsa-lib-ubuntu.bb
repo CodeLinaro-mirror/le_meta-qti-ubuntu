@@ -1,11 +1,11 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+"
-LICENSE_libasound2 = "LGPL-2.1+"
-LICENSE_libasound2-dev = "LGPL-2.1+"
-LICENSE_libasound2-plugin-smixer = "LGPL-2.1+"
-LICENSE_libatopology2 = "LGPL-2.1+"
-LICENSE_libatopology-dev = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
+LICENSE:libasound2 = "LGPL-2.1-or-later"
+LICENSE:libasound2-dev = "LGPL-2.1-or-later"
+LICENSE:libasound2-plugin-smixer = "LGPL-2.1-or-later"
+LICENSE:libatopology2 = "LGPL-2.1-or-later"
+LICENSE:libatopology-dev = "LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/alsa-lib/libatopology-dev_1.2.2-2.1_arm64.deb;name=libatopology-dev"
@@ -24,6 +24,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/alsa-lib/libasound2
 SRC_URI[libasound2.md5sum] = "fbefc5f478d87b3b153287c88bdb6d84"
 
 # other configs to feed compilation
-PKG_${UPN} = "libasound2"
+PKG:${UPN} = "libasound2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "alsa-lib "

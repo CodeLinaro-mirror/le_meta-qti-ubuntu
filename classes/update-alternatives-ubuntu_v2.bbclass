@@ -32,9 +32,9 @@
 # To use this class a number of variables should be defined:
 #
 # List all of the alternatives needed by a package:
-# ALTERNATIVE_<pkg> = "name1 name2 name3 ..."
+# ALTERNATIVE:<pkg> = "name1 name2 name3 ..."
 #
-#   i.e. ALTERNATIVE_busybox = "sh sed test bracket"
+#   i.e. ALTERNATIVE:busybox = "sh sed test bracket"
 #
 # The pathname of the link
 # ALTERNATIVE_LINK_NAME[name] = "target"
@@ -144,7 +144,7 @@ def gen_updatealternativesvars(d):
 
     for p in pkgs:
         for v in vars:
-            ret.append(v + "_" + p)
+            ret.append(v + ":" + p)
             ret.append(v + "_VARDEPS_" + p)
     return " ".join(ret)
 
@@ -164,7 +164,7 @@ python apply_update_alternative_renames () {
     # expand files from FILES
     def expand_files(d, pkg):
         pkgdest = d.getVar('PKGD') or ""
-        old_files = d.getVar('FILES_%s' % pkg) or ""
+        old_files = d.getVar('FILES:%s' % pkg) or ""
         new_files = []
         file_list = []
         if not old_files:
@@ -179,20 +179,20 @@ python apply_update_alternative_renames () {
         new_files.sort()
         for f in new_files:
             file_list.append(f[len(pkgdest):])
-        d.setVar('FILES_%s' % pkg, ' '.join(file_list))
+        d.setVar('FILES:%s' % pkg, ' '.join(file_list))
 
 
     def update_files(alt_target, alt_target_rename, pkg, d):
-        f = d.getVar('FILES_' + pkg)
+        f = d.getVar('FILES:' + pkg)
         if f:
             f = re.sub(r'(^|\s)%s(\s|$)' % re.escape (alt_target), r'\1%s\2' % alt_target_rename, f)
-            d.setVar('FILES_' + pkg, f)
+            d.setVar('FILES:' + pkg, f)
 
     def add_files( alt_target, pkg, d):
-        f = d.getVar('FILES_' + pkg)
+        f = d.getVar('FILES:' + pkg)
         if f:
             f = f + " " +alt_target
-            d.setVar('FILES_' + pkg, f)    
+            d.setVar('FILES:' + pkg, f)    
 
     # Check for deprecated usage...
     pn = d.getVar('BPN')
@@ -202,21 +202,21 @@ python apply_update_alternative_renames () {
     # Do actual update alternatives processing
     pkgdest = d.getVar('PKGD')
     for pkg in (d.getVar('PACKAGES') or "").split():
-        if (d.getVar('ALTERNATIVE_%s' % pkg) or "").split():
+        if (d.getVar('ALTERNATIVE:%s' % pkg) or "").split():
             expand_files(d, pkg)
             # append package name to qti-xxxxx
-            pkg_rename = d.getVar('PKG_%s' % pkg) or ""
+            pkg_rename = d.getVar('PKG:%s' % pkg) or ""
             if pkg_rename:
                pkg_rename = 'qti-' + pkg_rename
             else:
                pkg_rename = 'qti-' + pkg
-            d.setVar('PKG_%s' % pkg, pkg_rename)
+            d.setVar('PKG:%s' % pkg, pkg_rename)
         else:
             continue 
 
         # If the src == dest, we know we need to rename the dest by appending ${BPN}
         link_rename = []
-        for alt_name in (d.getVar('ALTERNATIVE_%s' % pkg) or "").split():
+        for alt_name in (d.getVar('ALTERNATIVE:%s' % pkg) or "").split():
             alt_link     = d.getVarFlag('ALTERNATIVE_LINK_NAME', alt_name)
             qti_link    = d.getVarFlag('QTI_SEPECIFIC_LINK', alt_name)
 
@@ -323,7 +323,7 @@ def update_alternatives_alt_targets(d, pkg):
     pn = d.getVar('BPN')
     pkgdest = d.getVar('PKGD')
     updates = list()
-    for alt_name in (d.getVar('ALTERNATIVE_%s' % pkg) or "").split():
+    for alt_name in (d.getVar('ALTERNATIVE:%s' % pkg) or "").split():
         alt_link     = d.getVarFlag('ALTERNATIVE_LINK_NAME', alt_name)
         alt_target   = d.getVarFlag('ALTERNATIVE_TARGET_%s' % pkg, alt_name) or \
                        d.getVarFlag('ALTERNATIVE_TARGET', alt_name) or \
@@ -349,7 +349,7 @@ def update_alternatives_alt_targets(d, pkg):
 
     return updates
 
-PACKAGESPLITFUNCS_prepend = "${@bb.utils.contains("DEPENDS", "virtual/update-alternatives", " ", "populate_packages_updatealternatives ",d)}"
+PACKAGESPLITFUNCS:prepend = "${@bb.utils.contains("DEPENDS", "virtual/update-alternatives", " ", "populate_packages_updatealternatives ",d)}"
 
 python populate_packages_updatealternatives () {
     if not update_alternatives_enabled(d):
@@ -368,20 +368,20 @@ python populate_packages_updatealternatives () {
         if alt_setup_links:
             bb.note('adding update-alternatives calls to postinst/prerm for %s' % pkg)
             bb.note('%s' % alt_setup_links)
-            postinst = d.getVar('pkg_postinst_%s' % pkg)
+            postinst = d.getVar('pkg_postinst:%s' % pkg)
             if postinst:
                 postinst = alt_setup_links + postinst
             else:
                 postinst = '#!/bin/sh\n' + alt_setup_links
-            d.setVar('pkg_postinst_%s' % pkg, postinst)
+            d.setVar('pkg_postinst:%s' % pkg, postinst)
 
             bb.note('%s' % alt_remove_links)
-            prerm = d.getVar('pkg_prerm_%s' % pkg) or '#!/bin/sh\n'
+            prerm = d.getVar('pkg_prerm:%s' % pkg) or '#!/bin/sh\n'
             prerm += alt_remove_links
-            d.setVar('pkg_prerm_%s' % pkg, prerm)
+            d.setVar('pkg_prerm:%s' % pkg, prerm)
 }
 
-python package_do_filedeps_append () {
+python package_do_filedeps:append () {
     if update_alternatives_enabled(d):
         apply_update_alternative_provides(d)
 }
@@ -391,7 +391,7 @@ def apply_update_alternative_provides(d):
     pkgdest = d.getVar('PKGDEST')
 
     for pkg in d.getVar('PACKAGES').split():
-        for alt_name in (d.getVar('ALTERNATIVE_%s' % pkg) or "").split():
+        for alt_name in (d.getVar('ALTERNATIVE:%s' % pkg) or "").split():
             alt_link     = d.getVarFlag('ALTERNATIVE_LINK_NAME', alt_name)
             alt_target   = d.getVarFlag('ALTERNATIVE_TARGET_%s' % pkg, alt_name) or d.getVarFlag('ALTERNATIVE_TARGET', alt_name)
             alt_target   = alt_target or d.getVar('ALTERNATIVE_TARGET_%s' % pkg) or d.getVar('ALTERNATIVE_TARGET') or alt_link

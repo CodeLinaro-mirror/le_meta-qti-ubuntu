@@ -5,7 +5,7 @@ inherit update-alternatives-ubuntu_v2
 ALTERNATIVE_PRIORITY_pugixml = "100"
 
 # set update-alternatives register name for "pugixml" package
-ALTERNATIVE_pugixml = " libpugixml.so.1"
+ALTERNATIVE:pugixml = " libpugixml.so.1"
 
 # set update-alternatives symbolic link path or real target path for "pugixml" package
 QTI_SEPECIFIC_LINK[libpugixml.so.1] = "/usr/lib/libpugixml.so.1"

@@ -22,7 +22,7 @@
 SUMMARY = "Yet Another V4L2 Test Application"
 
 HOMEPAGE = "https://github.com/ebe-forks/yavta"
-LICENSE = "GPL-2.0"
+LICENSE = "GPL-2.0-only"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/${LICENSE};md5=801f80980d171dd6425610833a22dbe6"
 
 SRC_URI = "git://git.codelinaro.org/clo/le/external/yavta;branch=caf_migration/obscuritys/master;protocol=git"

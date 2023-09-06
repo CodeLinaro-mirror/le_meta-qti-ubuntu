@@ -1,10 +1,10 @@
 inherit upkg_base
 
 LICENSE = "LGPL-2.1+-with-openssl-exception"
-LICENSE_libssh-4 = "LGPL-2.1+-with-openssl-exception"
-LICENSE_libssh-gcrypt-4 = "LGPL-2.1+-with-openssl-exception"
-LICENSE_libssh-dev = "LGPL-2.1+-with-openssl-exception"
-LICENSE_libssh-gcrypt-dev = "LGPL-2.1+-with-openssl-exception"
+LICENSE:libssh-4 = "LGPL-2.1+-with-openssl-exception"
+LICENSE:libssh-gcrypt-4 = "LGPL-2.1+-with-openssl-exception"
+LICENSE:libssh-dev = "LGPL-2.1+-with-openssl-exception"
+LICENSE:libssh-gcrypt-dev = "LGPL-2.1+-with-openssl-exception"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libssh/libssh-gcrypt-dev_0.9.3-2ubuntu2_arm64.deb;name=libssh-gcrypt-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libssh/libssh-4_
 SRC_URI[libssh-4.md5sum] = "8623cd32c731056539859089ab1fb683"
 
 # other configs to feed compilation
-PKG_${UPN} = "libssh-4"
+PKG:${UPN} = "libssh-4"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib openssl libgcrypt"
 PROVIDES += "libssh "

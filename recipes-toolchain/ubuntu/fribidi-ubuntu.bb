@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+"
-LICENSE_libfribidi-bin = "LGPL-2.1+"
-LICENSE_libfribidi-dev = "LGPL-2.1+"
-LICENSE_libfribidi0 = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
+LICENSE:libfribidi-bin = "LGPL-2.1-or-later"
+LICENSE:libfribidi-dev = "LGPL-2.1-or-later"
+LICENSE:libfribidi0 = "LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/fribidi/libfribidi0_1.0.8-2_arm64.deb;name=libfribidi0"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/f/fribidi/libfrib
 SRC_URI[libfribidi-bin.md5sum] = "5b604668c94016ccb47d2ea49763c71c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libfribidi0"
+PKG:${UPN} = "libfribidi0"
 
 DEPENDS += "virtual/libc"

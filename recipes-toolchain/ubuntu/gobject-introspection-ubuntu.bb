@@ -1,10 +1,10 @@
 inherit upkg_base
 
-LICENSE = "GPL-2.0+ & LGPL-2.0+ & MIT & BSD-2-clause"
-LICENSE_gobject-introspection = "GPL-2.0+ & LGPL-2.0+ & MIT & BSD-2-clause"
-LICENSE_gir1.2-glib-2.0 = "GPL-2.0+ & LGPL-2.0+ & MIT & BSD-2-clause"
-LICENSE_libgirepository-1.0-1 = "GPL-2.0+ & LGPL-2.0+ & MIT & BSD-2-clause"
-LICENSE_libgirepository1.0-dev = "GPL-2.0+ & LGPL-2.0+ & MIT & BSD-2-clause"
+LICENSE = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
+LICENSE:gobject-introspection = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
+LICENSE:gir1.2-glib-2.0 = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
+LICENSE:libgirepository-1.0-1 = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
+LICENSE:libgirepository1.0-dev = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspection/libgirepository1.0-dev_1.64.0-2_arm64.deb;name=libgirepository1.0-dev"
@@ -20,6 +20,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspecti
 SRC_URI[gobject-introspection.md5sum] = "6acf1c7bd8d37f79bf5fe44e6f3eaee2"
 
 # other configs to feed compilation
-PKG_${UPN} = "gobject-introspection"
+PKG:${UPN} = "gobject-introspection"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc   libffi zlib glib-2.0 python3 autoconf-archive"
 PROVIDES += "gobject-introspection "

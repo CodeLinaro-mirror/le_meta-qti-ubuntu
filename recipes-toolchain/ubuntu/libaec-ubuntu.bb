@@ -1,9 +1,9 @@
 inherit upkg_base
 
 LICENSE = "BSD-2-Clause"
-LICENSE_libsz2 = "BSD-2-Clause"
-LICENSE_libaec0 = "BSD-2-Clause"
-LICENSE_libaec-dev = "BSD-2-Clause"
+LICENSE:libsz2 = "BSD-2-Clause"
+LICENSE:libaec0 = "BSD-2-Clause"
+LICENSE:libaec-dev = "BSD-2-Clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/liba/libaec/libaec-dev_1.0.4-1_arm64.deb;name=libaec-dev"
@@ -16,4 +16,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/liba/libaec/libsz
 SRC_URI[libsz2.md5sum] = "e0150491dc7fe498a6d32f8cb6c19d39"
 
 # other configs to feed compilation
-PKG_${UPN} = "libaec0"
+PKG:${UPN} = "libaec0"

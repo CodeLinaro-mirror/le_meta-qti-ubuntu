@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "BSD-3-clause and GPL-2"
-LICENSE_libzstd1 = "BSD-3-clause and GPL-2"
-LICENSE_zstd = "BSD-3-clause and GPL-2"
-LICENSE_libzstd-dev = "BSD-3-clause and GPL-2"
+LICENSE = "BSD-3-clause and GPL-2.0-only"
+LICENSE:libzstd1 = "BSD-3-clause and GPL-2.0-only"
+LICENSE:zstd = "BSD-3-clause and GPL-2.0-only"
+LICENSE:libzstd-dev = "BSD-3-clause and GPL-2.0-only"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libz/libzstd/libzstd-dev_1.4.4+dfsg-3_arm64.deb;name=libzstd-dev"
@@ -16,6 +16,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libz/libzstd/libzstd1
 SRC_URI[libzstd1.md5sum] = "f26cfd87e0c23d6083da25c825d6cd7f"
 
 # other configs to feed compilation
-PKG_${UPN} = "libzstd1"
+PKG:${UPN} = "libzstd1"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "zstd "

@@ -1,15 +1,15 @@
 inherit upkg_base
 
-LICENSE = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_libudev1 = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_udev = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_libsystemd0 = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_systemd = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_libudev-dev = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
-LICENSE_libsystemd-dev = "LGPL-2.1+ & CCO-1.0 & GPL-2.0-with-Linux-syscall-note-exception & GPL-2.0+ & MIT"
-LICENSE_systemd-sysv = "LGPL-2.1+ & CCO-1.0 & GPL-2.0+ & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:libudev1 = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:udev = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:libsystemd0 = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:systemd = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:libudev-dev = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
+LICENSE:libsystemd-dev = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-with-Linux-syscall-note-exception & GPL-2.0-or-later & MIT"
+LICENSE:systemd-sysv = "LGPL-2.1-or-later & CCO-1.0 & GPL-2.0-or-later & GPL-2.0-with-Linux-syscall-note-exception & MIT & PD"
 
-ALLOW_EMPTY_libudev = "1"
+ALLOW_EMPTY:libudev = "1"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/systemd/libsystemd-dev_245.4-4ubuntu3_arm64.deb;name=libsystemd-dev"
@@ -46,5 +46,5 @@ PROVIDES += " udev libudev libsystemd0 libudev-dev libsystemd-dev"
 #libudev to libudev-dev
 
 PACKAGES += "libudev"
-RPROVIDES_libudev = "libudev"
-PKG_libudev = "libudev1"
+RPROVIDES:libudev = "libudev"
+PKG:libudev = "libudev1"

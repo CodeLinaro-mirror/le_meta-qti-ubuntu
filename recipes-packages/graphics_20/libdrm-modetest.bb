@@ -25,4 +25,4 @@ PACKAGECONFIG[manpages] = "--enable-manpages, --disable-manpages, libxslt-native
 
 do_package_qa[noexec] = "1"
 
-FILES_${PN} = "${bindir}/modetest"
+FILES:${PN} = "${bindir}/modetest"

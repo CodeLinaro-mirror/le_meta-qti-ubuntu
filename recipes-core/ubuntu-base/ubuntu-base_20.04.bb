@@ -7,8 +7,8 @@ SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/20.04/release/${UBUNT
 SRC_URI[md5sum] = "b39023c9ed58323c2bb3c324569cff20"
 SRC_URI[sha256sum] = "e54a49b3f5bc1a4242167a3270d0648cabfb9c02b9a59b7a28a860a9b721cde1"
 
-INSANE_SKIP_${PN} += "already-stripped"
-INSANE_SKIP_${PN} += "installed-vs-shipped"
+INSANE_SKIP:${PN} += "already-stripped"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
 DEPENDS += "fakechroot \
             fakeroot "
 
@@ -170,6 +170,12 @@ get_rootfs_packages () {
 	then
 		UBUN_ROOTFS_PACKAGE="${UBUN_FULLSTACK_PERF_PACKAGES}"
 	fi
+
+	if \
+	${@bb.utils.contains('DISTRO', 'auto', 'true', 'false', d)}; \
+	then
+		UBUN_ROOTFS_PACKAGE="${UBUN_FULLSTACK_DEBUG_PACKAGES}"
+	fi
 	bbnote "packages: ${UBUN_ROOTFS_PACKAGE}"
 }
 
@@ -250,14 +256,13 @@ do_ubuntu_unpack() {
 addtask do_ubuntu_unpack before do_ubuntu_basic_configure after do_unpack
 
 do_ubuntu_basic_configure(){
-
-        #set fakeroot and fakechroot
+        declare -x http_proxy=${http_proxy}
+        declare -x https_proxy=${https_proxy}
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
         cp  ${RECIPE_SYSROOT}/usr/lib/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
         cp  ${RECIPE_SYSROOT}/usr/lib/libfakeroot-0.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
         chmod 777 -R ${TMP_WKDIR}/var/cache/apt/archives/partial
         chmod 777 -R ${TMP_WKDIR}/var/lib/dpkg/
-
         sed -i '1i /usr/lib' ${TMP_WKDIR}/etc/ld.so.conf.d/aarch64-linux-gnu.conf
         echo '/lib/systemd'>> ${TMP_WKDIR}/etc/ld.so.conf.d/aarch64-linux-gnu.conf
         fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "cd /var; rm run; ln -s ../run run"
@@ -274,6 +279,8 @@ do_ubuntu_basic_configure(){
 addtask do_ubuntu_basic_configure after do_compile before do_ubuntu_install
 
 do_ubuntu_install() {
+    declare -x http_proxy=${http_proxy}
+    declare -x https_proxy=${https_proxy}
 	#get packages list should be installed
         get_rootfs_packages
 	# There has a low probability that downloaded broken humanity-icon-theme.
@@ -287,14 +294,14 @@ do_ubuntu_install() {
 	# Create socket directory for logd.service
 	touch ${TMP_WKDIR}/usr/lib/tmpfiles.d/platform.conf
 	echo 'd /dev/socket 0777 - - - -' >> ${TMP_WKDIR}/usr/lib/tmpfiles.d/platform.conf
-	rm ${TMP_WKDIR}/lib/udev/rules.d/60-persistent-v4l.rules
-	rm ${TMP_WKDIR}/lib/udev/v4l_id
+	rm ${TMP_WKDIR}/lib/udev/rules.d/60-persistent-v4l.rules || true
+	rm ${TMP_WKDIR}/lib/udev/v4l_id || true
 
 	#fix pre_postinsts
 	mkdir -p ${TMP_WKDIR}/var/lib/dpkg/info/postinst
-	mv ${TMP_WKDIR}/var/lib/dpkg/info/*.postinst ${TMP_WKDIR}/var/lib/dpkg/info/postinst
+	mv ${TMP_WKDIR}/var/lib/dpkg/info/*.postinst ${TMP_WKDIR}/var/lib/dpkg/info/postinst || true
 	mkdir -p ${TMP_WKDIR}/var/lib/dpkg/info/preinst
-	mv ${TMP_WKDIR}/var/lib/dpkg/info/*.preinst ${TMP_WKDIR}/var/lib/dpkg/info/preinst
+	mv ${TMP_WKDIR}/var/lib/dpkg/info/*.preinst ${TMP_WKDIR}/var/lib/dpkg/info/preinst || true
 
 	# PAM: allow login as root
 	sed -i '/pam_securetty.so/d' ${TMP_WKDIR}/etc/pam.d/login
@@ -312,7 +319,7 @@ do_install() {
 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
 }
 
-do_ubuntu_install_append_qrb5165() {
+do_ubuntu_install:append:qrb5165() {
 	rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so
 	ln -sf ../usr/lib/libwayland-egl.so.1  ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so
 	rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so.1

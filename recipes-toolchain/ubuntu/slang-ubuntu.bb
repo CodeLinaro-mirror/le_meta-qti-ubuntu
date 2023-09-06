@@ -1,9 +1,9 @@
 inherit upkg_base
 
-LICENSE = "GPL-2+"
-LICENSE_libslang2 = "GPL-2+"
-LICENSE_libslang2-dev = "GPL-2+"
-LICENSE_libslang2-modules = "GPL-2+"
+LICENSE = "GPL-2.0-or-later"
+LICENSE:libslang2 = "GPL-2.0-or-later"
+LICENSE:libslang2-dev = "GPL-2.0-or-later"
+LICENSE:libslang2-modules = "GPL-2.0-or-later"
 
 
 
@@ -18,9 +18,9 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/slang2/libslang2_2.
 SRC_URI[libslang2.md5sum] = "a2e683bebb84ae0e27b1ae1e78c177d3"
 
 # other configs to feed compilation
-PKG_${UPN} = "libslang2"
+PKG:${UPN} = "libslang2"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses virtual/libiconv pcre"
 PROVIDES += "slang libslang2"
 
-RPROVIDES_slang += "slang libslang2"
+RPROVIDES:slang += "slang libslang2"
 

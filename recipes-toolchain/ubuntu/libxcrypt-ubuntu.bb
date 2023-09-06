@@ -1,6 +1,6 @@
-LICENSE = "LGPL-2.1+"
-LICENSE_libcrypt1 = "LGPL-2.1+"
-LICENSE_libcrypt-dev = "LGPL-2.1+"
+LICENSE = "LGPL-2.1-or-later"
+LICENSE:libcrypt1 = "LGPL-2.1-or-later"
+LICENSE:libcrypt-dev = "LGPL-2.1-or-later"
 inherit upkg_base
 
 # the information of ubuntu package(s)
@@ -12,5 +12,5 @@ SRC_URI[libcrypt-dev.md5sum] = "e7b9c19b2315949aa7898e2cab9fd063"
 
 # other configs to feed compilation
 PROVIDES += "virtual/crypt"
-PKG_${UPN} = "libcrypt1"
+PKG:${UPN} = "libcrypt1"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc " 

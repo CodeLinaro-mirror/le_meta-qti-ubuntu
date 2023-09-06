@@ -1,22 +1,22 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-clause"
-LICENSE_liblapack64-dev = "BSD-3-clause"
-LICENSE_liblapack-dev = "BSD-3-clause"
-LICENSE_libtmglib64-dev = "BSD-3-clause"
-LICENSE_libtmglib-dev = "BSD-3-clause"
-LICENSE_libtmglib64-3 = "BSD-3-clause"
-LICENSE_libtmglib3 = "BSD-3-clause"
-LICENSE_liblapacke64-dev = "BSD-3-clause"
-LICENSE_liblapacke-dev = "BSD-3-clause"
-LICENSE_liblapacke64 = "BSD-3-clause"
-LICENSE_liblapacke = "BSD-3-clause"
-LICENSE_liblapack64-3 = "BSD-3-clause"
-LICENSE_liblapack3 = "BSD-3-clause"
-LICENSE_libblas64-dev = "BSD-3-clause"
-LICENSE_libblas-dev = "BSD-3-clause"
-LICENSE_libblas64-3 = "BSD-3-clause"
-LICENSE_libblas3 = "BSD-3-clause"
+LICENSE:liblapack64-dev = "BSD-3-clause"
+LICENSE:liblapack-dev = "BSD-3-clause"
+LICENSE:libtmglib64-dev = "BSD-3-clause"
+LICENSE:libtmglib-dev = "BSD-3-clause"
+LICENSE:libtmglib64-3 = "BSD-3-clause"
+LICENSE:libtmglib3 = "BSD-3-clause"
+LICENSE:liblapacke64-dev = "BSD-3-clause"
+LICENSE:liblapacke-dev = "BSD-3-clause"
+LICENSE:liblapacke64 = "BSD-3-clause"
+LICENSE:liblapacke = "BSD-3-clause"
+LICENSE:liblapack64-3 = "BSD-3-clause"
+LICENSE:liblapack3 = "BSD-3-clause"
+LICENSE:libblas64-dev = "BSD-3-clause"
+LICENSE:libblas-dev = "BSD-3-clause"
+LICENSE:libblas64-3 = "BSD-3-clause"
+LICENSE:libblas3 = "BSD-3-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/lapack/liblapack3_3.9.0-1build1_arm64.deb;name=liblapack3"
@@ -68,11 +68,11 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/lapack/libblas64-de
 SRC_URI[libblas64-dev.md5sum] = "f4067a4d6b0dfa628d636cf2af1650a4"
 
 # other configs to feed compilation
-PKG_${UPN} = "liblapack3"
+PKG:${UPN} = "liblapack3"
 
 DEPENDS += "gcc-runtime libgcc "
 
-do_install_append(){
+do_install:append(){
 
 	mv ${D}/usr/lib/aarch64-linux-gnu/blas/* ${D}/usr/lib/aarch64-linux-gnu/
 	mv ${D}/usr/lib/aarch64-linux-gnu/lapack/* ${D}/usr/lib/aarch64-linux-gnu/

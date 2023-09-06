@@ -1,14 +1,14 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-clause"
-LICENSE_libhdf5-mpi-dev = "BSD-3-clause"
-LICENSE_libhdf5-mpich-dev = "BSD-3-clause"
-LICENSE_libhdf5-mpich-103 = "BSD-3-clause"
-LICENSE_libhdf5-openmpi-dev = "BSD-3-clause"
-LICENSE_libhdf5-openmpi-103 = "BSD-3-clause"
-LICENSE_libhdf5-dev = "BSD-3-clause"
-LICENSE_libhdf5-cpp-103 = "BSD-3-clause"
-LICENSE_libhdf5-103 = "BSD-3-clause"
+LICENSE:libhdf5-mpi-dev = "BSD-3-clause"
+LICENSE:libhdf5-mpich-dev = "BSD-3-clause"
+LICENSE:libhdf5-mpich-103 = "BSD-3-clause"
+LICENSE:libhdf5-openmpi-dev = "BSD-3-clause"
+LICENSE:libhdf5-openmpi-103 = "BSD-3-clause"
+LICENSE:libhdf5-dev = "BSD-3-clause"
+LICENSE:libhdf5-cpp-103 = "BSD-3-clause"
+LICENSE:libhdf5-103 = "BSD-3-clause"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/h/hdf5/libhdf5-103_1.10.4+repack-11ubuntu1_arm64.deb;name=libhdf5-103"
@@ -36,6 +36,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/h/hdf5/libhdf5-mp
 SRC_URI[libhdf5-mpi-dev.md5sum] = "9788823a9d92c4609540cbaf6e6d6eda"
 
 # other configs to feed compilation
-PKG_${UPN} = "libhdf5-103"
+PKG:${UPN} = "libhdf5-103"
 
 DEPENDS += "mpich zlib libjpeg8-empty libaec"

@@ -1,6 +1,6 @@
 inherit deb-dl
 
-LICENSE = "BSD-3-clause & GPL-2.0+"
+LICENSE = "BSD-3-clause & GPL-2.0-or-later"
 
 FULL_LINK = 'http://ports.ubuntu.com/ubuntu-ports/pool/main/i/init-system-helpers/init-system-helpers_1.57_all.deb'
 

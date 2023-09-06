@@ -1,16 +1,16 @@
 inherit upkg_base
 
 LICENSE = "BSD-3-clause-alike-CREATIS"
-LICENSE_libvtkgdcm-java = "BSD-3-clause-alike-CREATIS"
-LICENSE_libgdcm-java = "BSD-3-clause-alike-CREATIS"
-LICENSE_python3-vtkgdcm = "BSD-3-clause-alike-CREATIS"
-LICENSE_libvtkgdcm-cil = "BSD-3-clause-alike-CREATIS"
-LICENSE_libvtkgdcm-dev = "BSD-3-clause-alike-CREATIS"
-LICENSE_libvtkgdcm3.0 = "BSD-3-clause-alike-CREATIS"
-LICENSE_python3-gdcm = "BSD-3-clause-alike-CREATIS"
-LICENSE_libgdcm-cil = "BSD-3-clause-alike-CREATIS"
-LICENSE_libgdcm-dev = "BSD-3-clause-alike-CREATIS"
-LICENSE_libgdcm3.0 = "BSD-3-clause-alike-CREATIS"
+LICENSE:libvtkgdcm-java = "BSD-3-clause-alike-CREATIS"
+LICENSE:libgdcm-java = "BSD-3-clause-alike-CREATIS"
+LICENSE:python3-vtkgdcm = "BSD-3-clause-alike-CREATIS"
+LICENSE:libvtkgdcm-cil = "BSD-3-clause-alike-CREATIS"
+LICENSE:libvtkgdcm-dev = "BSD-3-clause-alike-CREATIS"
+LICENSE:libvtkgdcm3.0 = "BSD-3-clause-alike-CREATIS"
+LICENSE:python3-gdcm = "BSD-3-clause-alike-CREATIS"
+LICENSE:libgdcm-cil = "BSD-3-clause-alike-CREATIS"
+LICENSE:libgdcm-dev = "BSD-3-clause-alike-CREATIS"
+LICENSE:libgdcm3.0 = "BSD-3-clause-alike-CREATIS"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gdcm/libgdcm3.0_3.0.5-1.1ubuntu2_arm64.deb;name=libgdcm3.0"
@@ -44,6 +44,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gdcm/libvtkgdcm
 SRC_URI[libvtkgdcm-java.md5sum] = "502bf6aba560bd59ebfd68eefab78fdc"
 
 # other configs to feed compilation
-PKG_${UPN} = "libgdcm3.0"
+PKG:${UPN} = "libgdcm3.0"
 
 DEPENDS += "charls expat libgcc json-c openjpeg2 socket++ openssl zlib util-linux"

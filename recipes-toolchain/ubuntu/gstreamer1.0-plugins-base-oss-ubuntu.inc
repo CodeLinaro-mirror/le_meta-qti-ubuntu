@@ -1,4 +1,4 @@
-SYSROOT_DIRS_BLACKLIST += " \
+SYSROOT_DIRS_IGNORE += " \
 /usr/include/gstreamer-1.0/gst/audio/gstaudiofilter.h \
 /usr/include/gstreamer-1.0/gst/audio/gstaudiometa.h \
 /usr/include/gstreamer-1.0/gst/audio/gstaudioaggregator.h \

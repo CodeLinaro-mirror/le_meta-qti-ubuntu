@@ -1,12 +1,12 @@
 inherit upkg_base
 
 LICENSE = "MIT Variant"
-LICENSE_libtiff-opengl = "MIT Variant"
-LICENSE_libtiff-tools = "MIT Variant"
-LICENSE_libtiffxx5 = "MIT Variant"
-LICENSE_libtiff5-dev = "MIT Variant"
-LICENSE_libtiff5 = "MIT Variant"
-LICENSE_libtiff-dev = "MIT Variant"
+LICENSE:libtiff-opengl = "MIT Variant"
+LICENSE:libtiff-tools = "MIT Variant"
+LICENSE:libtiffxx5 = "MIT Variant"
+LICENSE:libtiff5-dev = "MIT Variant"
+LICENSE:libtiff5 = "MIT Variant"
+LICENSE:libtiff-dev = "MIT Variant"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tiff/libtiff-dev_4.1.0+git191117-2build1_arm64.deb;name=libtiff-dev"
@@ -28,6 +28,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/t/tiff/libtiff-op
 SRC_URI[libtiff-opengl.md5sum] = "6c5e4b421a605f4a8b0caa3766d96d6c"
 
 # other configs to feed compilation
-PKG_${UPN} = "libtiff-opengl"
+PKG:${UPN} = "libtiff-opengl"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  jpeg xz jbigkit zlib"
 PROVIDES += "tiff "

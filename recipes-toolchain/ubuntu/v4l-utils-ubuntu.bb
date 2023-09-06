@@ -1,16 +1,16 @@
 inherit upkg_base
 
-LICENSE = "GPL-2 & LGPL-2.1+"
-LICENSE_v4l-utils = "GPL-2 & LGPL-2.1+"
-LICENSE_ir-keytable = "GPL-2 & LGPL-2.1+"
-LICENSE_qv4l2 = "GPL-2 & LGPL-2.1+"
-LICENSE_dvb-tools = "GPL-2 & LGPL-2.1+"
-LICENSE_libdvbv5-dev = "GPL-2 & LGPL-2.1+"
-LICENSE_libdvbv5-0 = "GPL-2 & LGPL-2.1+"
-LICENSE_libv4l-dev = "GPL-2 & LGPL-2.1+"
-LICENSE_libv4l2rds0 = "GPL-2 & LGPL-2.1+"
-LICENSE_libv4lconvert0 = "GPL-2 & LGPL-2.1+"
-LICENSE_libv4l-0 = "GPL-2 & LGPL-2.1+"
+LICENSE = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:v4l-utils = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:ir-keytable = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:qv4l2 = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:dvb-tools = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libdvbv5-dev = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libdvbv5-0 = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libv4l-dev = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libv4l2rds0 = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libv4lconvert0 = "GPL-2.0-only & LGPL-2.1-or-later"
+LICENSE:libv4l-0 = "GPL-2.0-only & LGPL-2.1-or-later"
 
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/v/v4l-utils/libv4l-0_1.18.0-2build1_arm64.deb;name=libv4l-0"
@@ -44,6 +44,6 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/v/v4l-utils/v4l-u
 SRC_URI[v4l-utils.md5sum] = "9d30c29f93c7a531640b06ada9f8b4e6"
 
 # other configs to feed compilation
-PKG_${UPN} = "v4l-utils"
+PKG:${UPN} = "v4l-utils"
 
 PROVIDES += "media-ctl ir-keytable rc-keymaps libv4l libv4l-dev"
