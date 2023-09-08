@@ -256,7 +256,7 @@ def deb_write_pkg(pkg, d):
         # For example: Depends: adsprpc (>= git)  --->  Depends: adsprpc (>= 0)
         if rdepends:
             qrdepends = bb.utils.join_deps(rdepends)
-            qrdepends = qrdepends.replace('git', '0')
+            qrdepends = re.sub(r"\bgit\b", '0', qrdepends)
             ctrlfile.write("Depends: %s\n" % qrdepends)
         if rsuggests:
             ctrlfile.write("Suggests: %s\n" % bb.utils.join_deps(rsuggests))
