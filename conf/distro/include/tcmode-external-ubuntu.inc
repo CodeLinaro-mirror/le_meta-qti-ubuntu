@@ -43,7 +43,7 @@ IMAGE_LINGUAS:forcevariable = ""
 
 #meta-qti-bsp
 SKIP_RECIPE[libdrm-modetest] = "Using ubuntu toolchain"
-SKIP_RECIPE[libdrm] = "Using ubuntu toolchain"
+#SKIP_RECIPE[libdrm] = "Using ubuntu toolchain"
 
 PREFERRED_PROVIDER_mtdev = "mtdev-ubuntu"
 PREFERRED_PROVIDER_libinput = "libinput-ubuntu"
@@ -249,7 +249,7 @@ PREFERRED_PROVIDER_tbb = "tbb-ubuntu"
 PREFERRED_PROVIDER_libatomic-ops = "libatomic-ops-ubuntu"
 PREFERRED_PROVIDER_gcc-runtime = "gcc-runtime-ubuntu"
 PREFERRED_PROVIDER_gobject-introspection = "gobject-introspection-ubuntu"
-PREFERRED_PROVIDER_libdrm = "libdrm-ubuntu"
+#PREFERRED_PROVIDER_libdrm = "libdrm-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-bad = "gstreamer1.0-plugins-bad-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-good = "gstreamer1.0-plugins-good-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-ugly = "gstreamer1.0-plugins-ugly-ubuntu"
