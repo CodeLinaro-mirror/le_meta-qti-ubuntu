@@ -21,6 +21,7 @@ libpcrecpp0v5 \
 libuvc0 \
 libuvc-dev \
 libseccomp2 \
+libsodium-dev \
 seccomp \
 openssh-server \
 tftp-hpa \
@@ -751,4 +752,36 @@ python3.8-examples \
 pypy3-dev \
 pypy3-lib \
 python3-minimal \
+"
+
+#Package Required by libtheora-ubuntu
+UBUN_DEPENDENCES +=  " \
+libtheora-bin \
+libtheora0 \
+"
+
+#Package Required by iproute2-ubuntu
+UBUN_DEPENDENCES +=  " \
+iproute2 \
+"
+
+#Package Required by ffmpeg-ubuntu
+UBUN_DEPENDENCES +=  " \
+ffmpeg \
+libavfilter7 \
+libavfilter-dev \
+libpostproc-dev \
+libpostproc55 \
+libavutil-dev \
+libavutil56 \
+libavresample-dev \
+libavresample4 \
+libavformat-dev \
+libavformat58 \
+libavdevice-dev \
+libavdevice58 \
+libavcodec-dev \
+libavcodec58 \
+libswresample3 \
+libswresample-dev \
 "
