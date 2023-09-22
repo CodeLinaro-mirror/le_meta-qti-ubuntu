@@ -25,7 +25,7 @@ DEPENDS += "ubuntu-base"
 
 # IMAGE_ROOTFS_SIZE = "15728640"
 # Internal use this size to debug.
-IMAGE_ROOTFS_SIZE = "5728640"
+IMAGE_ROOTFS_SIZE = "7728640"
 
 #Use Ubuntu's
 IMAGE_INSTALL:remove = "\
@@ -84,6 +84,10 @@ do_ubuntu_rootfs(){
     ln -sf /firmware/image ${IMAGE_ROOTFS}/lib/firmware/updates
     mkdir -p ${IMAGE_ROOTFS}/dsp
     mkdir -p ${IMAGE_ROOTFS}/bt_firmware
+    mkdir -p ${IMAGE_ROOTFS}/bluetooth
+    mkdir -p ${IMAGE_ROOTFS}/data
+    mkdir -p ${IMAGE_ROOTFS}/dev/binderfs
+    mkdir -p ${IMAGE_ROOTFS}/var/volatile
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
@@ -91,6 +95,7 @@ do_ubuntu_rootfs(){
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
     ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+    ln -sf /usr/lib ${IMAGE_ROOTFS}/usr/lib64
     bbwarn "*****************do_ubuntu_rootfs END****************************"
 
 }
@@ -243,6 +248,39 @@ EOF
     mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
     rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
 
+# Align with LV fstab
+    cat > ${IMAGE_ROOTFS}/etc/fstab << EOF
+proc                 /proc           proc      defaults              0  0
+devpts               /dev/pts        devpts    mode=0620,gid=5       0  0
+usbdevfs             /proc/bus/usb   usbdevfs  noauto                0  0
+tmpfs                /run            tmpfs     mode=0755,nodev,nosuid,strictatime,rootcontext=system_u:object_r:var_run_t:s0 0  0
+tmpfs                /var/volatile   tmpfs     defaults,rootcontext=system_u:object_r:var_t:s0 0  0
+tmpfs                /media/ram      tmpfs     defaults,noauto       0  0
+
+
+PARTLABEL=userdata   /data           auto      defaults,noauto_da_alloc,discard,nodev,nofail   0  2
+#PARTLABEL=bluetooth  /bluetooth      auto      defaults,ro,slotselect           0  0
+#PARTLABEL=dsp        /dsp            auto      defaults,ro,slotselect           0  0
+#PARTLABEL=modem      /firmware       auto      defaults,ro,slotselect           0  0
+PARTLABEL=persist    /var            auto      defaults                         0  0
+
+# Bind /home to /data
+/data                /home                auto       defaults,bind         0  0
+/var                 /persist             auto       defaults,bind         0  0
+
+# uncomment this if your device has a SD/MMC/Transflash slot
+#/dev/mmcblk0p1       /media/card          auto       defaults,sync,noauto  0  0
+
+#Automatically mount binder drivers
+binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
+
+tmpfs                /tmp            tmpfs     defaults              0  0
+
+EOF
+
+# Align with LV systemd config
+sed -i -e 's/#DefaultLimitNOFILE=/DefaultLimitNOFILE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
+sed -i -e 's/#DefaultLimitMSGQUEUE=/DefaultLimitMSGQUEUE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
 }
 
 do_post_install() {
