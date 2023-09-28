@@ -45,7 +45,6 @@ IMAGE_FEATURES:remove = "read-only-rootfs"
 #Disable because compile error
 MACHINE_FEATURES:remove = "\
     qti-lrh-vmm \
-    qti-usermode-display \
 "
 # MACHINE_FEATURES += "\
 #     qti-core \
