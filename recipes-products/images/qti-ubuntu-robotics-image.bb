@@ -23,6 +23,7 @@ CORE_IMAGE_BASE_INSTALL = " \
             depends-update \
             ota-upgrade \
             e2fsprogs-tools \
+            exfat-utils \
 	    packagegroup-startup-scripts-base \
             packagegroup-startup-scripts \
 	    packagegroup-android-utils-base \
@@ -365,6 +366,12 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
 	${@bb.utils.contains('COMBINED_FEATURES', 'qti-security', 'packagegroup-qti-securemsm', '', d)} \
 "
+# Install qti-umd-gadget if the qti-uvc COMBINED_FEATURES is present
+CORE_IMAGE_BASE_INSTALL += " \
+        ${@bb.utils.contains('COMBINED_FEATURES', 'qti-uvc', 'qti-umd-gadget', '', d)} \
+"
+
+CORE_IMAGE_BASE_INSTALL_remove_qcs6490 = "packagegroup-qti-gst"
 
 #addtask do_pm before do_rootfs
 #addtask do_rec_pm after do_image_qa before do_image_complete
