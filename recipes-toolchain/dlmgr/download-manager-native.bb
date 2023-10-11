@@ -53,7 +53,7 @@ SRC_URI := "${@gen_src_uri(d)}"
 
 python do_install() {
     deb_dir =  (d.getVar('EXTERNAL_TOOLCHAIN') or '') + '/deb/*'
-    cmd_remove = "/usr/bin/rm -rf %s" %(deb_dir)
+    cmd_remove = "rm -rf %s" %(deb_dir)
     if os.system(cmd_remove) != 0 :
         bb.fatal("failed to excute cmd: " + cmd_remove)
     src_uri = (d.getVar('SRC_URI') or '').split()
