@@ -154,6 +154,9 @@ do_ubuntu_rootfs(){
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service
     rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/systemd-networkd-wait-online.service
 
+    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/sysinit.target.wants/systemd-time-wait-sync.service
+    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/systemd-time-wait-sync.service
+
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
     ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
