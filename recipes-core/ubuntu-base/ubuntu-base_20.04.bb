@@ -25,8 +25,8 @@ DEB_CACHE_TARBALL_DIR  = "${TOPDIR}/../deb_cache"
 do_unpack[noexec] = "1"
 do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
-do_ubuntu_unpack[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR} ${OTA_OSS}"
-do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR} ${OTA_OSS}"
+do_ubuntu_unpack[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
+do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[postfuncs] = "restore_sourcelist fix_symlink ubuntu_post_install"
 
 
