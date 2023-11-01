@@ -44,19 +44,8 @@ IMAGE_FEATURES:remove = "read-only-rootfs"
 
 #Disable because compile error
 MACHINE_FEATURES:remove = "\
-    qti-lrh-vmm \
+    qti-vmm \
 "
-# MACHINE_FEATURES += "\
-#     qti-core \
-#     qti-tools \
-#     qti-lrh-multimedia \
-#     qti-usermode-display \
-#     qti-qcrosvm \
-#     qti-usermode-audio \
-#     qti-lrh-vmm \
-#     qti-usermode-camera \
-#     qti-safety \
-# "
 
 UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
