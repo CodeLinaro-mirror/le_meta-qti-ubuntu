@@ -1,0 +1,29 @@
+From c264e520a629d7054c3db7abe15fcb6445ab3824 Mon Sep 17 00:00:00 2001
+From: Lei wang <quic_leiwan@quicinc.com>
+Date: Tue, 25 Jul 2023 11:39:29 +0800
+Subject: [PATCH] add support for --quiet
+
+Upstream-Status: Pending
+
+Signed-off-by: Lei wang <quic_leiwan@quicinc.com>
+---
+ update-alternatives | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/update-alternatives b/update-alternatives
+index e0b31bf..fb4e7c3 100644
+--- a/update-alternatives
++++ b/update-alternatives
+@@ -190,6 +190,9 @@ while [ $# -gt 0 ]; do
+ 		do_remove $*
+ 		exit $?
+ 		;;
++	--quiet)
++		continue
++		;;
+ 	*)
+ 		usage "unknown argument \`$arg'"
+ 		;;
+-- 
+2.34.1
+

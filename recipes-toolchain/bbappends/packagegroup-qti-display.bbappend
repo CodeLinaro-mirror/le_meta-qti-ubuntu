@@ -1,3 +1,3 @@
 RDEPENDS:${PN}:remove = "weston-examples"
-RDEPENDS:${PN}:append = "securemsmdlkm"
+RDEPENDS:${PN}:remove = "securemsmdlkm"
 
