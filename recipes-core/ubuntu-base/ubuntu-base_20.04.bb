@@ -3,7 +3,14 @@ LICENSE = "BSD-3-clause-clear"
 
 include ubuntu-base_20.04.inc
 
-SRC_URI += "http://cdimage.ubuntu.com/ubuntu-base/releases/20.04/release/${UBUNTU_BASE_TAR}"
+#Add mirror to solve ubuntu official cdimage connection issue
+UBUNTU_BASE_SOURCE = "http://cdimage.ubuntu.com"
+MIRRORS += "\
+${UBUNTU_BASE_SOURCE}    http://cdimage.debian.org/mirror/cdimage.ubuntu.com/ \
+${UBUNTU_BASE_SOURCE}    https://mirrors.aliyun.com/ubuntu-cdimage/ \
+"
+
+SRC_URI += "${UBUNTU_BASE_SOURCE}/ubuntu-base/releases/20.04/release/${UBUNTU_BASE_TAR}"
 SRC_URI[md5sum] = "b39023c9ed58323c2bb3c324569cff20"
 SRC_URI[sha256sum] = "e54a49b3f5bc1a4242167a3270d0648cabfb9c02b9a59b7a28a860a9b721cde1"
 
