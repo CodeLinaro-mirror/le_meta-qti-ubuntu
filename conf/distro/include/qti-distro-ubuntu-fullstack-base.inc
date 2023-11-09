@@ -48,7 +48,7 @@ GROUPADD_PARAM:${PN} += " \
                         "
 USERADD_PARAM:${PN}:append =  " -g diag -G root diag ;"
 # Sizes for EXT4 (in bytes)
-SYSTEM_SIZE_EXT4 = "1610612736"
+SYSTEM_SIZE_EXT4 = "107374182400"
 KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 
 ##################################################################

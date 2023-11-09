@@ -7,9 +7,6 @@ LICENSE = "LGPL-2.0+ & BSD & MIT"
 # the information of ubuntu package(s)
 
 
-
-
-
 # other configs to feed compilation
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc gstreamer1.0 iso-codes util-linux zlib libxcb glib-2.0  gobject-introspection orc"
 PROVIDES = " gstreamer1.0-plugins-base-oss"
