@@ -133,7 +133,7 @@ def get_package_mapping (pkg, basepkg, d, depversions=None):
         return data[key]
 
     return pkg
-
+do_rootfs[nostamp] = "1"
 fakeroot python do_rootfs(){
     from oe.rootfs import create_rootfs
     from oe.manifest import create_manifest
@@ -265,8 +265,14 @@ tmpfs                /tmp            tmpfs     defaults              0  0
 EOF
 
 # Align with LV systemd config
-sed -i -e 's/#DefaultLimitNOFILE=/DefaultLimitNOFILE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
-sed -i -e 's/#DefaultLimitMSGQUEUE=/DefaultLimitMSGQUEUE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "DefaultLimitNOFILE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "DefaultLimitMSGQUEUE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "root - msgqueue unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
+echo "root - nofile unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
+
+# Customized lsb_release for Auto Ubuntu
+sed -i -e 's/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION=\"${DISTRO_NAME} ${DISTRO_VERSION}\"/' ${IMAGE_ROOTFS}/etc/lsb-release
+
 }
 
 do_post_install() {
@@ -295,7 +301,7 @@ DEB_PREPROCESS_COMMANDS = " do_deb_pre "
 #DEB_POSTPROCESS_COMMANDS = " do_deb_post "
 #ROOTFS_PREPROCESS_COMMAND += "do_fs_pre; "
 ROOTFS_POSTPROCESS_COMMAND += "do_fs_post; "
-ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_deb; do_enable_adb_root; "
+ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_enable_adb_root; "
 ROOTFS_POSTPROCESS_COMMAND += "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'do_enable_coredump; ', '', d)} \
 "
@@ -541,6 +547,6 @@ do_flush_pseudodb[depends] += "${PN}:do_check_packages"
 do_makesystem[depends] += "${PN}:do_flush_pseudodb"
 #do_image_qa[depends] += "${PN}:do_makesystem"
 #do_image[depends] += "${PN}:do_image_qa"
-do_image_complete[depends] += "${PN}:do_image"
+# do_image_complete[depends] += "${PN}:do_image"
 do_check_packages[depends] += "${PN}:do_rootfs"
 #do_unpack_ubuntu_base[depends] += "${PN}:do_makeboot"
