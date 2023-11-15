@@ -44,7 +44,7 @@ CORE_IMAGE_BASE_INSTALL = " \
             "
 
 
-CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qcs6490', 'qps615-firmware', '', d)}"
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qcs6490', 'qps615-firmware qps615', '', d)}"
 
 #Install packages for debug
 CORE_IMAGE_BASE_INSTALL += " \
