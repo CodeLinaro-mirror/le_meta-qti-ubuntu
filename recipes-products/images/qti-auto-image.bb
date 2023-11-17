@@ -92,9 +92,7 @@ do_ubuntu_rootfs(){
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
 
-    install -d ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
-    ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
-    ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+    install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib ${IMAGE_ROOTFS}/usr/lib64
     bbwarn "*****************do_ubuntu_rootfs END****************************"
 
@@ -261,6 +259,7 @@ tmpfs                /media/ram      tmpfs     defaults,noauto       0  0
 binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
 
 tmpfs                /tmp            tmpfs     defaults              0  0
+PARTLABEL=userdata   /data           ext4     defaults,noauto_da_alloc,discard,nodev,nofail,x-systemd.makefs,x-systemd.growfs   0  2
 
 EOF
 
