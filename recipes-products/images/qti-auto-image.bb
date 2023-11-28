@@ -92,9 +92,7 @@ do_ubuntu_rootfs(){
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
 
-    install -d ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
-    ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
-    ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+    install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib ${IMAGE_ROOTFS}/usr/lib64
     bbwarn "*****************do_ubuntu_rootfs END****************************"
 
@@ -133,7 +131,7 @@ def get_package_mapping (pkg, basepkg, d, depversions=None):
         return data[key]
 
     return pkg
-
+do_rootfs[nostamp] = "1"
 fakeroot python do_rootfs(){
     from oe.rootfs import create_rootfs
     from oe.manifest import create_manifest
@@ -261,12 +259,19 @@ tmpfs                /media/ram      tmpfs     defaults,noauto       0  0
 binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
 
 tmpfs                /tmp            tmpfs     defaults              0  0
+PARTLABEL=userdata   /data           ext4     defaults,noauto_da_alloc,discard,nodev,nofail,x-systemd.makefs,x-systemd.growfs   0  2
 
 EOF
 
 # Align with LV systemd config
-sed -i -e 's/#DefaultLimitNOFILE=/DefaultLimitNOFILE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
-sed -i -e 's/#DefaultLimitMSGQUEUE=/DefaultLimitMSGQUEUE=infinity/' ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "DefaultLimitNOFILE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "DefaultLimitMSGQUEUE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "root - msgqueue unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
+echo "root - nofile unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
+
+# Customized lsb_release for Auto Ubuntu
+sed -i -e 's/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION=\"${DISTRO_NAME} ${DISTRO_VERSION}\"/' ${IMAGE_ROOTFS}/etc/lsb-release
+
 }
 
 do_post_install() {
@@ -295,7 +300,7 @@ DEB_PREPROCESS_COMMANDS = " do_deb_pre "
 #DEB_POSTPROCESS_COMMANDS = " do_deb_post "
 #ROOTFS_PREPROCESS_COMMAND += "do_fs_pre; "
 ROOTFS_POSTPROCESS_COMMAND += "do_fs_post; "
-ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_deb; do_enable_adb_root; "
+ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_enable_adb_root; "
 ROOTFS_POSTPROCESS_COMMAND += "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'do_enable_coredump; ', '', d)} \
 "
@@ -541,6 +546,6 @@ do_flush_pseudodb[depends] += "${PN}:do_check_packages"
 do_makesystem[depends] += "${PN}:do_flush_pseudodb"
 #do_image_qa[depends] += "${PN}:do_makesystem"
 #do_image[depends] += "${PN}:do_image_qa"
-do_image_complete[depends] += "${PN}:do_image"
+# do_image_complete[depends] += "${PN}:do_image"
 do_check_packages[depends] += "${PN}:do_rootfs"
 #do_unpack_ubuntu_base[depends] += "${PN}:do_makeboot"
