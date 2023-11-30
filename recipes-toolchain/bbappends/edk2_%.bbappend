@@ -1,15 +1,4 @@
-FILESEXTRAPATHS:append := "${THISDIR}:${THISDIR}/edk2:"
-  
-
-PARALLEL_MAKE += "-j 1"
-
-CLANG_PREFIX_ubuntu = "${TARGET_PREFIX}"
-ENABLED_BOOT_WITH_FS = "${@bb.utils.contains('DISTRO_FEATURES', 'boot_with_fs', '1', '', d)}"
-
-EXTRA_OEMAKE:append = " \
-    'RW_ROOTFS=1'\
-    'UBUNTU_AB_OTA=1'\
-    'ENABLE_SYSTEMD_BOOTSLOT=${SYSTEMD_BOOTSLOT_ENABLED}'\
-    'BOOT_WITH_FS=${ENABLED_BOOT_WITH_FS}'\
-"
-EXTRA_OEMAKE:append = " 'DISABLE_PARALLEL_DOWNLOAD_FLASH=1'"
+# remove unnecessary parameters in cmdline
+do_compile:prepend() {
+    sed -i 's/STATIC CHAR8 \*RootCmdLine = " rootwait ro init="/STATIC CHAR8 \*RootCmdLine = " init="/g' ${B}/*/Library/BootLib/UpdateCmdLine.c
+}
