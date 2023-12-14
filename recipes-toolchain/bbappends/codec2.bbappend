@@ -11,6 +11,3 @@ do_configure:prepend() {
 	fi
 }
 
-TARGET_SYS:qcs6490 = "${TARGET_ARCH}-linux-gnu"
-
-DEPENDS:remove:qcs6490 = "clang-native"
