@@ -279,7 +279,7 @@ do_ubuntu_basic_configure(){
         echo '${MACHINE}' > ${TMP_WKDIR}/etc/hostname
         echo '127.0.0.1 localhost' > ${TMP_WKDIR}/etc/hosts
         echo '127.0.1.1 ${MACHINE}' >> ${TMP_WKDIR}/etc/hosts
-        fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install rsyslog curl -y"
+        fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install curl -y"
         do_tzdata_install
         do_add_sourcelist
 

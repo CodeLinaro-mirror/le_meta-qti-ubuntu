@@ -27,7 +27,6 @@ openssh-server \
 tftp-hpa \
 tftpd-hpa \
 vim \
-hostapd \
 apparmor \
 dnsmasq \
 iw \
