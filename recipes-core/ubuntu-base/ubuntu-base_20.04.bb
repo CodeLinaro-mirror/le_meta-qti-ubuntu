@@ -262,6 +262,9 @@ do_ubuntu_unpack() {
 
 addtask do_ubuntu_unpack before do_ubuntu_basic_configure after do_unpack
 
+do_ubuntu_basic_configure[network] = "1"
+do_ubuntu_install[network] = "1"
+
 do_ubuntu_basic_configure(){
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
         cp  ${RECIPE_SYSROOT}/usr/lib/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
