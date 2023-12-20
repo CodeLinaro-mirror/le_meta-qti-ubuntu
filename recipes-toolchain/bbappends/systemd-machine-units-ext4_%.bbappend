@@ -1,3 +1,6 @@
+
+OVERLAY_MNT_POINTS:kalama = ""
+
 do_install:append(){
 
     for entry in ${MACHINE_MNT_POINTS}; do
@@ -7,7 +10,7 @@ do_install:append(){
 	    rm -f ${D}${systemd_unitdir}/system/${mountname}-mount-${IMAGETYPE}.service
             install -m 0644 ${S}/${mountname}-mount.service ${D}${systemd_unitdir}/system/${mountname}-mount.service
         else
-            rm -f ${D}${systemd_unitdir}/system/${mountname}-mount-${IMAGETYPE}.servic
+            rm -f ${D}${systemd_unitdir}/system/${mountname}-mount-${IMAGETYPE}.service
             install -m 0644 ${S}/${mountname}.mount ${D}${systemd_unitdir}/system/${mountname}.mount
         fi
     done

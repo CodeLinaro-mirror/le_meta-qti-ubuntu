@@ -7,5 +7,5 @@ LICENSE = "BSD-3-Clause"
 
 
 # other configs to feed compilation
-DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
-PROVIDES += "libogg "
+DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc"
+PROVIDES += "libogg"

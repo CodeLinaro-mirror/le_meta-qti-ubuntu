@@ -1,0 +1,2 @@
+DEPENDS += "liblog"
+LDFLAGS += "-llog"

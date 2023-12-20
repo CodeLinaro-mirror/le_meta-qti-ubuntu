@@ -2,40 +2,208 @@ PATH =. "/usr/bin:/usr/sbin:/usr/local/sbin:/usr/sbin:/sbin:/bin:"
 UBUNTU_BASE_TAR="ubuntu-base-22.04.2-base-arm64.tar.gz"
 
 #Packages to ensure boot up and WLAN function
-UBUN_BASIC_PACKAGES = " systemd \
-                        udev \
-                        dhcpcd5 \
-                        kmod \
-                        inetutils-ping \
-                        wget \
-                        net-tools \
-                        ${@bb.utils.contains('MACHINE_FEATURES', 'qca-wifi', '', 'wireless-tools', d)} \
-                        psmisc \
-                        usbutils \
-                        procps \
-                        zlib1g \
-                        zip \
-                        ssh-import-id \
-						cron \
-                       "
+UBUN_BASIC_PACKAGES = " \
+	systemd \
+	udev \
+	dhcpcd5 \
+	kmod \
+	inetutils-ping \
+	wget \
+	net-tools \
+	${@bb.utils.contains('MACHINE_FEATURES', 'qca-wifi', '', 'wireless-tools', d)} \
+	psmisc \
+	usbutils \
+	procps \
+	zlib1g \
+	zip \
+	ssh-import-id \
+	cron \
+	dpkg \
+"
 
+UBUN_PLATFORM_EXTRA_PACKAGES = " \
+	libseccomp-dev \
+	libpcrecpp0v5 \
+	libseccomp2 \
+	seccomp \
+	openssh-server \
+	apparmor \
+	dnsmasq \
+	vim \
+	libsodium-dev \
+	libion0 \
+"
 
-UBUN_PLATFORM_EXTRA_PACKAGES = " "
-
-UBUN_DEBUG_PACKAGES = " gdb \
-                        strace \
-                        valgrind \
+UBUN_DEBUG_PACKAGES = " \
+	gdb \
+	strace \
+	valgrind \
 "
 
 #Packages to ensure display and audio function
-UBUN_MULTIMEDIA_BASIC_PACKAFES = " alsa-utils \
-                                   xkb-data \
-                                   libdrm-tests \
-                                   kbd \
-                                 "
+UBUN_MULTIMEDIA_BASIC_PACKAFES = " \
+	alsa-utils \
+	xkb-data \
+	libdrm-tests \
+	kbd \
+"
+
+UBUN_MULTIMEDIA_PACKAGES = " \
+	lsb-release \
+	libcc1-0 \
+	libspeexdsp1 \
+	libspeexdsp-dev \
+	libspeex1 \
+	libspeex-dev \
+	linux-libc-dev \
+"
+
+# gcc-runtime-ubuntu
+UBUN_DEPENDENCES += " \
+	libgfortran5 \
+	libatomic1 \
+	libgomp1 \
+	libitm1 \
+	liblsan0 \
+	libtsan0 \
+	gcc-11 \
+	gcc \
+"
+
+# glibc-ubuntu
+UBUN_DEPENDENCES += " \
+	libc6-dev \
+"
+
+# curl-ubuntu
+UBUN_DEPENDENCES += " \
+	libcurl4 \
+	curl \
+	libcurl3-gnutls \
+	libcurl3-nss \
+"
+
+# libevdev-ubuntu
+UBUN_DEPENDENCES += " \
+	libevdev2 \
+"
+
+# flac-ubuntu
+UBUN_DEPENDENCES += " \
+	libflac8 \
+	libflac++6v5 \
+"
+
+# libgcc-ubuntu
+UBUN_DEPENDENCES += " \
+	libgcc-s1 \
+"
+
+# libgudev-ubuntu
+UBUN_DEPENDENCES += " \
+"
+
+# libinput-ubuntu
+UBUN_DEPENDENCES += " \
+	libinput10 \
+"
+
+# jsoncpp-ubuntu
+UBUN_DEPENDENCES += " \
+	libjsoncpp25 \
+"
+
+# openldap-ubuntu
+UBUN_DEPENDENCES += " \
+	libldap-2.5-0 \
+"
+
+# libtool-ubuntu
+UBUN_DEPENDENCES += " \
+	libltdl7 \
+"
+
+# mtdev-ubuntu
+UBUN_DEPENDENCES += " \
+	libmtdev1 \
+"
+
+# nghttp2-ubuntu
+UBUN_DEPENDENCES += " \
+	libnghttp2-14 \
+"
+
+# libnl-ubuntu
+UBUN_DEPENDENCES += " \
+	libnl-3-200 \
+	libnl-xfrm-3-200 \
+	libnl-nf-3-200 \
+	libnl-idiag-3-200 \
+	libnl-genl-3-200 \
+	libnl-utils \
+	libnl-cli-3-200 \
+"
+
+# libogg-ubuntu
+UBUN_DEPENDENCES += " \
+	libogg0 \
+"
+
+# libopus-ubuntu
+UBUN_DEPENDENCES += " \
+	libopus0 \
+"
+
+# rtmpdump-ubuntu
+UBUN_DEPENDENCES += " \
+	librtmp1 \
+"
+
+# cyrus-sasl-ubuntu
+UBUN_DEPENDENCES += " \
+	libsasl2-2 \
+	libsasl2-modules \
+"
+
+# libsndfile1-ubuntu
+UBUN_DEPENDENCES += " \
+	libsndfile1 \
+"
+
+# libssh-ubuntu
+UBUN_DEPENDENCES += " \
+	libssh-4 \
+	libssh-gcrypt-4 \
+"
+
+# libvorbis-ubuntu
+UBUN_DEPENDENCES += " \
+	libvorbis0a \
+	libvorbisenc2 \
+	libvorbisfile3 \
+"
+
+# libwacom-ubuntu
+UBUN_DEPENDENCES += " \
+	libwacom9 \
+"
+
+# libwayland-ubuntu
+UBUN_DEPENDENCES += " \
+	libwayland-bin \
+	libwayland-cursor0 \
+	libwayland-server0 \
+	libwayland-client0 \
+	libwayland-egl1 \
+"
+
+# libxkbcommon-ubuntu
+UBUN_DEPENDENCES += " \
+	libxkbcommon0 \
+	libxkbcommon-x11-0 \
+"
 
 UBUN_BASIC_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES}"
 UBUN_BASIC_PERF_PACKAGES = "${UBUN_BASIC_PACKAGES}"
-#UBUN_FULLSTACK_DEBUG_PACKAGES = "${UBUN_BASIC_PERF_PACKAGES}"
-UBUN_FULLSTACK_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES}"
-UBUN_FULLSTACK_PERF_PACKAGES = "${UBUN_BASIC_PERF_PACKAGES}"
+UBUN_FULLSTACK_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES} ${UBUN_PLATFORM_EXTRA_PACKAGES} ${UBUN_MULTIMEDIA_PACKAGES} ${UBUN_DEPENDENCES} ${UBUN_DEBUG_PACKAGES}"
+UBUN_FULLSTACK_PERF_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES} ${UBUN_PLATFORM_EXTRA_PACKAGES} ${UBUN_MULTIMEDIA_PACKAGES} ${UBUN_DEPENDENCES}"

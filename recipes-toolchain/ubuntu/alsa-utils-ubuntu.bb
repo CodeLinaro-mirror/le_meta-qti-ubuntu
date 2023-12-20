@@ -6,8 +6,9 @@ LICENSE = "GPL-2.0 & LGPL-2.0+"
 # the information of ubuntu package(s)
 
 # other configs to feed compilation
-DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc alsa-lib ncurses libsamplerate0 udev"
-PROVIDES += "alsa-utils "
+DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc alsa-lib ncurses libsamplerate0 udev"
+PROVIDES += "alsa-utils"
+INSANE_SKIP:${PN} += "installed-vs-shipped"
 
 PROVIDES += " \
 alsa-utils-alsabat    \
@@ -25,6 +26,7 @@ alsa-utils-aseqdump   \
 alsa-utils-alsaloop   \
 alsa-utils-alsaucm    \
 "
+
 RPROVIDES:alsa-utils += " \
 alsa-utils-alsabat    \
 alsa-utils-alsatplg   \

@@ -9,4 +9,4 @@ LICENSE = "BSD-3-clause and GPL-2"
 
 # other configs to feed compilation
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
-PROVIDES += "zstd "
+PROVIDES += "zstd libzstd1"

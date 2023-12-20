@@ -1,4 +1,4 @@
-require libbsd-ubuntu.inc
+require libmd-ubuntu.inc
 inherit upkg_base
 
 LICENSE = "BSD-3-clause"
@@ -7,3 +7,6 @@ LICENSE = "BSD-3-clause"
 
 
 # other configs to feed compilation
+DEPENDS += "virtual/libc"
+
+PROVIDES += "libmd"

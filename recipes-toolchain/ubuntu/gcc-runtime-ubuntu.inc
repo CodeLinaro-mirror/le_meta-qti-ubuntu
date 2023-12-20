@@ -1,12 +1,12 @@
 
-UBUNTU_PACKAGE_LIST = "libatomic1 libgfortran-10-dev libgfortran5 libiberty-dev libgomp1 libitm1 liblsan0 libstdc++-10-dev libstdc++6 libtsan0"
-LICENSE_libatomic1 = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libatomic1_12-20220319-1ubuntu1_arm64.deb;name=libatomic1'
-SRC_URI[libatomic1.md5sum] = "f25db6d8289c759d4b20973849be2211"
+UBUNTU_PACKAGE_LIST = "libatomic1 libgfortran-12-dev libgfortran5 libiberty-dev libgomp1 libitm1 liblsan0 libstdc++-11-dev libstdc++6 libtsan0"
+LICENSE_libatomic1-cross = "GPL-3.0-with-GCC-exception-3.1"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/libatomic1-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=libatomic1-cross'
+SRC_URI[libatomic1-cross.md5sum] = "135cfc74f8547fd0bb84b8d830ad911e"
 
-LICENSE_libgfortran-10-dev = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gcc-10/libgfortran-10-dev_10.3.0-15ubuntu1_arm64.deb;name=libgfortran-10-dev'
-SRC_URI[libgfortran-10-dev.md5sum] = "8bd04200d1cfc08e9a2a0e59119b7a6c"
+LICENSE_libgfortran-12-dev = "GPL-3.0-with-GCC-exception-3.1"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/libgfortran-12-dev-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=libgfortran-12-dev'
+SRC_URI[libgfortran-12-dev.md5sum] = "9a80e973629e2261ca14052b8d7f0949"
 
 LICENSE_libgfortran5 = "GPL-3.0-with-GCC-exception-3.1"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libgfortran5_12-20220319-1ubuntu1_arm64.deb;name=libgfortran5'
@@ -17,27 +17,27 @@ SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/libi/libiberty/libibe
 SRC_URI[libiberty-dev.md5sum] = "85e09c1f05c11fa344703d384140b47b"
 
 LICENSE_libgomp1 = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libgomp1_12-20220319-1ubuntu1_arm64.deb;name=libgomp1'
-SRC_URI[libgomp1.md5sum] = "4f91656c336f531d975ee2e2080f40db"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/libgomp1-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=libgomp1'
+SRC_URI[libgomp1.md5sum] = "ad846c20855fffaf88e234ce2e127cdc"
 
 LICENSE_libitm1 = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libitm1_12-20220319-1ubuntu1_arm64.deb;name=libitm1'
-SRC_URI[libitm1.md5sum] = "8d7fa75c246501b727e0fae5b70c5c89"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/libitm1-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=libitm1'
+SRC_URI[libitm1.md5sum] = "f685c87489fecabda4a4a71857fc0797"
 
 LICENSE_liblsan0 = "BSD-3-Clause & MIT"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/liblsan0_12-20220319-1ubuntu1_arm64.deb;name=liblsan0'
-SRC_URI[liblsan0.md5sum] = "603e322261d9016f77bcb85749df83c1"
-
-LICENSE_libstdc++-10-dev = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gcc-10/libstdc++-10-dev_10.3.0-15ubuntu1_arm64.deb;name=libstdc++-10-dev'
-SRC_URI[libstdc++-10-dev.md5sum] = "986afc60053140a90b8105bb4556dc30"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/liblsan0-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=liblsan0'
+SRC_URI[liblsan0.md5sum] = "fbb875088cd33297028bdf3d7dfa85f3"
 
 LICENSE_libstdc++6 = "GPL-3.0-with-GCC-exception-3.1"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12/libstdc++6_12-20220319-1ubuntu1_arm64.deb;name=libstdc++6'
-SRC_URI[libstdc++6.md5sum] = "47ef7ad4603339fb1ffc403ee200ebda"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-12-cross/libstdc++6-arm64-cross_12-20220222-1ubuntu1cross1_all.deb;name=libstdc++6'
+SRC_URI[libstdc++6.md5sum] = "3966710e3880db29217e3d316be5824c"
+
+LICENSE_libstdc++-11-dev = "GPL-3.0-with-GCC-exception-3.1"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-11-cross/libstdc++-11-dev-arm64-cross_11.2.0-17ubuntu1cross1_all.deb;name=libstdc++-11-dev'
+SRC_URI[libstdc++-11-dev.md5sum] = "806731692e818cb9fafec5d1b9aa2ea1"
 
 LICENSE_libtsan0 = "BSD-3-Clause & MIT"
-SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-11/libtsan0_11.2.0-19ubuntu1_arm64.deb;name=libtsan0'
-SRC_URI[libtsan0.md5sum] = "dfbbe56e9acdd2092d3d677aa5562373"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gcc-11-cross/libtsan0-arm64-cross_11.2.0-17ubuntu1cross1_all.deb;name=libtsan0'
+SRC_URI[libtsan0.md5sum] = "9cadb7c746224bf7822661c40123f99c"
 
-PKG:${UPN} = "libatomic1"
+PKG:${UPN} = "gcc"

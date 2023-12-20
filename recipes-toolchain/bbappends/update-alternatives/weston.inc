@@ -1,28 +1,28 @@
 # use update-alternatives mechanism
 inherit update-alternatives-ubuntu_v2
 
-# set update-alternatives priority for "libweston-8" package
-ALTERNATIVE_PRIORITY_libweston-8 = "100"
+# set update-alternatives priority for "libweston-10" package
+ALTERNATIVE_PRIORITY_libweston-10 = "100"
 
-# set update-alternatives register name for "libweston-8" package
-ALTERNATIVE_libweston-8 = " libweston-desktop-8.so.0 gl-renderer.so libweston-desktop-8.so.0.0.0 libweston-8.so.0 libweston-8.so.0.0.0 drm-backend.so"
+# set update-alternatives register name for "libweston-10" package
+ALTERNATIVE_libweston-10 = " libweston-desktop-10.so.0 gl-renderer.so libweston-desktop-10.so.0.0.0 libweston-10.so.0 libweston-10.so.0.0.0 drm-backend.so"
 
-# set update-alternatives symbolic link path or real target path for "libweston-8" package
-QTI_SEPECIFIC_LINK[libweston-desktop-8.so.0.0.0] = "/usr/lib/libweston-desktop-8.so.0.0.0"
-ALTERNATIVE_LINK_NAME[libweston-desktop-8.so.0.0.0] = "/usr/lib/aarch64-linux-gnu/libweston-desktop-8.so.0.0.0"
+# set update-alternatives symbolic link path or real target path for "libweston-10" package
+QTI_SEPECIFIC_LINK[libweston-desktop-10.so.0.0.0] = "/usr/lib/libweston-desktop-10.so.0.0.0"
+ALTERNATIVE_LINK_NAME[libweston-desktop-10.so.0.0.0] = "/usr/lib/aarch64-linux-gnu/libweston-desktop-10.so.0.0.0"
 
-ALTERNATIVE_LINK_NAME[libweston-8.so.0] = "/usr/lib/aarch64-linux-gnu/libweston-8.so.0"
+ALTERNATIVE_LINK_NAME[libweston-10.so.0] = "/usr/lib/aarch64-linux-gnu/libweston-10.so.0"
 
-ALTERNATIVE_LINK_NAME[libweston-desktop-8.so.0] = "/usr/lib/aarch64-linux-gnu/libweston-desktop-8.so.0"
+ALTERNATIVE_LINK_NAME[libweston-desktop-10.so.0] = "/usr/lib/aarch64-linux-gnu/libweston-desktop-10.so.0"
 
-QTI_SEPECIFIC_LINK[gl-renderer.so] = "/usr/lib/libweston-8/gl-renderer.so"
-ALTERNATIVE_LINK_NAME[gl-renderer.so] = "/usr/lib/aarch64-linux-gnu/libweston-8/gl-renderer.so"
+QTI_SEPECIFIC_LINK[gl-renderer.so] = "/usr/lib/libweston-10/gl-renderer.so"
+ALTERNATIVE_LINK_NAME[gl-renderer.so] = "/usr/lib/aarch64-linux-gnu/libweston-10/gl-renderer.so"
 
-QTI_SEPECIFIC_LINK[libweston-8.so.0.0.0] = "/usr/lib/libweston-8.so.0.0.0"
-ALTERNATIVE_LINK_NAME[libweston-8.so.0.0.0] = "/usr/lib/aarch64-linux-gnu/libweston-8.so.0.0.0"
+QTI_SEPECIFIC_LINK[libweston-10.so.0.0.0] = "/usr/lib/libweston-10.so.0.0.0"
+ALTERNATIVE_LINK_NAME[libweston-10.so.0.0.0] = "/usr/lib/aarch64-linux-gnu/libweston-10.so.0.0.0"
 
-QTI_SEPECIFIC_LINK[drm-backend.so] = "/usr/lib/libweston-8/drm-backend.so"
-ALTERNATIVE_LINK_NAME[drm-backend.so] = "/usr/lib/aarch64-linux-gnu/libweston-8/drm-backend.so"
+QTI_SEPECIFIC_LINK[drm-backend.so] = "/usr/lib/libweston-10/drm-backend.so"
+ALTERNATIVE_LINK_NAME[drm-backend.so] = "/usr/lib/aarch64-linux-gnu/libweston-10/drm-backend.so"
 
 # set update-alternatives priority for "weston" package
 ALTERNATIVE_PRIORITY_weston = "100"
@@ -136,7 +136,7 @@ ALTERNATIVE_LINK_NAME[desktop-shell.so] = "/usr/lib/aarch64-linux-gnu/weston/des
 
 ALTERNATIVE_LINK_NAME[weston-touch-calibrator] = "/usr/bin/weston-touch-calibrator"
 
-ALTERNATIVE_LINK_NAME[weston-debug.xml] = "/usr/share/libweston-8/protocols/weston-debug.xml"
+ALTERNATIVE_LINK_NAME[weston-debug.xml] = "/usr/share/libweston-10/protocols/weston-debug.xml"
 
 QTI_SEPECIFIC_LINK[screen-share.so] = "/usr/lib/weston/screen-share.so"
 ALTERNATIVE_LINK_NAME[screen-share.so] = "/usr/lib/aarch64-linux-gnu/weston/screen-share.so"
@@ -145,7 +145,7 @@ ALTERNATIVE_LINK_NAME[weston-subsurfaces] = "/usr/bin/weston-subsurfaces"
 
 ALTERNATIVE_LINK_NAME[weston-simple-touch] = "/usr/bin/weston-simple-touch"
 
-ALTERNATIVE_LINK_NAME[weston-direct-display.xml] = "/usr/share/libweston-8/protocols/weston-direct-display.xml"
+ALTERNATIVE_LINK_NAME[weston-direct-display.xml] = "/usr/share/libweston-10/protocols/weston-direct-display.xml"
 
 ALTERNATIVE_LINK_NAME[icon_flower.png] = "/usr/share/weston/icon_flower.png"
 

@@ -8,7 +8,7 @@ SRC_URI[sha256sum] = "4180f82e41fc42d24fa6cf43f7ea592b63833520e43687b3012cbc6055
 
 INSANE_SKIP:${PN} += "already-stripped"
 INSANE_SKIP:${PN} += "installed-vs-shipped"
-DEPENDS += "fakechroot fakeroot "
+DEPENDS += "fakechroot fakeroot ubuntu-base"
 
 PACKAGE_NO_LOCALE = "1"
 PACKAGES = "${PN}"

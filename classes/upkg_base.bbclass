@@ -42,7 +42,7 @@ FILES:${UPN} = "${bindir}/* ${sbindir} ${sbindir}/* ${libexecdir}/* ${libdir}/li
             ${datadir}/idl ${datadir}/omf ${datadir}/sounds \
             ${libdir}/bonobo/servers ${libdir}/*.so* \
             ${libdir}/${UBUNTU_TARGET_ARCH} \
-			${libdir}/${UBUNTU_TARGET_ARCH}\* \
+            ${libdir}/${UBUNTU_TARGET_ARCH}\* \
             ${exec_prefix}/${UBUNTU_TARGET_ARCH} \
             ${base_libdir}/${UBUNTU_TARGET_ARCH}/*.so* \
             ${includedir}/* ${FILES_SOLIBSDEV} ${libdir}/*.la \

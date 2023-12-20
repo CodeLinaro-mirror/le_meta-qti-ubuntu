@@ -48,11 +48,11 @@ do_image_ext4[noexec] = "1"
 IMAGE_VERSION_SUFFIX = ""
 
 # Default Image names
-BOOTIMAGE_TARGET ?= "${IMAGE_NAME}-boot.img"
-SYSTEMIMAGE_TARGET ?= "${IMAGE_NAME}-sysfs.ext4"
-SYSTEMIMAGE_MAP_TARGET ?= "${IMAGE_NAME}-sysfs.map"
-OVERLAYIMAGE_TARGET ?= "${IMAGE_NAME}-overlayfs.ext4"
-OVERLAYIMAGE_MAP_TARGET ?= "${IMAGE_NAME}-overlayfs.map"
+BOOTIMAGE_TARGET ?= "boot.img"
+SYSTEMIMAGE_TARGET ?= "system.img"
+SYSTEMIMAGE_MAP_TARGET ?= "system.map"
+OVERLAYIMAGE_TARGET ?= "userdata.img"
+OVERLAYIMAGE_MAP_TARGET ?= "userdata.map"
 
 MACHINE_PARTITION_CONF ??= ""
 
@@ -317,11 +317,25 @@ do_ubuntu_rootfs(){
     mkdir -p ${IMAGE_ROOTFS}/bt_firmware
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
     # replace the cpufreq governor ondemand with schedutil
-    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/ondemand.service
+
+    # Disable kernel rtd time sync
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-networkd.service
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-networkd-wait-online.service
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-time-wait-sync.service
+
+    # Disable hostapd by default
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/hostapd.service
+
+    # Disable init-mss
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/init_sys_mss.service
 
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
-    ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
-    ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+    ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/bt_firmware-mount.service
+    ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/dsp-mount.service
+    ln -sf /usr/lib/systemd/system/firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/firmware-mount.service
+
+    rm -rf ${IMAGE_ROOTFS}/var/cache/apt/archives/*.deb
 }
 
 ################################################
@@ -493,11 +507,11 @@ ROOTFS_POSTPROCESS_COMMAND += "\
 do_makesystem[prefuncs]  += " ${@bb.utils.contains('DISTRO_FEATURES', 'dm-verity', 'adjust_system_size_for_verity', '', d)}"
 do_makesystem[prefuncs]  += " ${@bb.utils.contains('DISTRO_FEATURES', 'boot_with_fs', 'do_mount_bootfs', '', d)}"
 do_makesystem[postfuncs] += " ${@bb.utils.contains('DISTRO_FEATURES', 'dm-verity', 'make_verity_enabled_system_image', '', d)}"
-do_makesystem[dirs]       = "${DEPLOY_DIR_IMAGE}"
+do_makesystem[dirs]       = "${IMGDEPLOYDIR}"
 
 do_makesystem() {
     cp ${THISDIR}/${BASEMACHINE}/${BASEMACHINE}-fsconfig.conf ${WORKDIR}/rootfs-fsconfig.conf
-    make_ext4fs -s -l ${SYSTEM_SIZE_EXT4} -C ${WORKDIR}/rootfs-fsconfig.conf -B ${DEPLOY_DIR_IMAGE}/system.map ${IMAGE_EXT4_SELINUX_OPTIONS} -a / -b 4096 ${DEPLOY_DIR_IMAGE}/${SYSTEMIMAGE_TARGET} ${IMAGE_ROOTFS}
+    make_ext4fs -s -l ${SYSTEM_SIZE_EXT4} -C ${WORKDIR}/rootfs-fsconfig.conf -B ${IMGDEPLOYDIR}/${IMAGE_BASENAME}/system.map ${IMAGE_EXT4_SELINUX_OPTIONS} -a / -b 4096 ${IMGDEPLOYDIR}/${IMAGE_BASENAME}/${SYSTEMIMAGE_TARGET} ${IMAGE_ROOTFS}
 }
 
 ################################################
@@ -599,7 +613,7 @@ do_make_veritybootimg[depends] += "virtual/kernel:do_deploy"
 # add a task for populated rootfs as Ubuntu's SDK sysroot
 do_populate_ubuntu_sdk() {
     if [ ! -s "${WORKDIR}/sdk_sysroot.tar.gz" ];then
-        tar -zcf ${WORKDIR}/sdk_sysroot.tar.gz ${IMAGE_ROOTFS} ${DEPLOY_DIR_IMAGE}/system.map ${WORKDIR}/rootfs-fsconfig.conf
+        tar -zcf ${WORKDIR}/sdk_sysroot.tar.gz ${IMAGE_ROOTFS} ${IMGDEPLOYDIR}/${IMAGE_BASENAME}/system.map ${WORKDIR}/rootfs-fsconfig.conf
     fi
 }
 do_populate_ubuntu_sdk[depends] += "${PN}:do_rootfs"
@@ -705,3 +719,39 @@ fakeroot python do_rootfs(){
     progress_reporter.finish()
 }
 
+# all files needed to flash the device must be in DEPLOY_DIR_NAME/IMAGE_BASENAME
+# so we need to copy files, which can't be directly installed into this path
+# from actual recipes.
+
+do_deploy_fixup[dirs] = "${IMGDEPLOYDIR}/${IMAGE_BASENAME}"
+do_deploy_fixup () {
+    # copy the bootloader ELF file
+    for f in ${EXTRA_IMAGEDEPENDS}; do
+        if [ "$f" = "edk2" ] || [ "$f" = "lib64-edk2" ]; then
+            install -m 0644 ${DEPLOY_DIR_IMAGE}/abl.elf .
+        elif [ "$f" = "lk" ]; then
+            install -m 0644 ${DEPLOY_DIR_IMAGE}/*appsboot.mbn .
+        fi
+    done
+
+    # copy vmlinux, zImage
+    install -m 0644 ${DEPLOY_DIR_IMAGE}/vmlinux .
+    install -m 0644 ${DEPLOY_DIR_IMAGE}/${KERNEL_IMAGETYPE} .
+
+    # Copy nHLOS bins
+    if [ -f ${DEPLOY_DIR_IMAGE}/NHLOS_IMAGES.tar ]; then
+       tar -xvf ${DEPLOY_DIR_IMAGE}/NHLOS_IMAGES.tar -C .
+    fi
+
+    # Copy ipa_fws.elf
+    if [ -f ${DEPLOY_DIR_IMAGE}/ipa-fws/ipa_fws.elf ]; then
+       install -m 0644 ${DEPLOY_DIR_IMAGE}/ipa-fws/ipa_fws.elf .
+    fi
+
+}
+addtask do_deploy_fixup after do_image before do_image_complete
+
+do_check_packages[depends]     += "${PN}:do_rootfs"
+do_image[depends]              += "${PN}:do_image_qa"
+do_makesystem[depends]         += "${PN}:do_image"
+do_image_complete[depends]     += "${PN}:do_makesystem"

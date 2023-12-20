@@ -1,1 +1,1 @@
-LLVM_VERSION := "12.0"
+LLVM_VERSION := "14.0"

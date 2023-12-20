@@ -9,4 +9,5 @@ LICENSE = "FTL & GPL-2.0+ & MIT & PD"
 
 # other configs to feed compilation
 
-DEPENDS = "libpng zlib" 
+DEPENDS = "libpng zlib libbrotli1" 
+PROVIDES += "libfreetype6 freetype2"

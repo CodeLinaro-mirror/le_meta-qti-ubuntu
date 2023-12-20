@@ -1,7 +1,7 @@
 inherit uimage extrausers
 
 #require include/mdm-ota-target-image-ubi.inc
-#require include/ubuntu-ota-target-image-ext4.inc
+require include/ubuntu-ota-target-image-ext4.inc
 
 #EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
@@ -11,37 +11,61 @@ do_populate_lic_deploy[noexec] = "1"
 
 DEPENDS += "ubuntu-base"
 
-CORE_IMAGE_EXTRA_INSTALL += "\
-        chronyc \
-        e2fsprogs \
+CORE_IMAGE_EXTRA_INSTALL += " \
         gki-kernel-modules-second-stage \
+        systemd-machine-units-ext4 \
         packagegroup-android-utils \
-        packagegroup-qti-core \
-        packagegroup-qti-core-prop \
         packagegroup-startup-scripts \
         packagegroup-support-utils \
-        systemd-machine-units \
 "
 
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "chronyc"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-audio"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-bluetooth"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-camera"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-cvp"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-data"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-display"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-dsp"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-fastcv"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-gfx"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-gst"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-ml"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-mmframeworks"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-qmmf"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-robotics"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-securemsm"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-ss-mgr"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-test-sensors-see"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-video"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-wifi"
-CORE_IMAGE_EXTRA_INSTALL:remove:kalama = "packagegroup-qti-core-prop"
-CORE_IMAGE_BASE_INSTALL:remove:kalama = "shadow packagegroup-core-boot packagegroup-base-extended"
+CORE_IMAGE_EXTRA_INSTALL += " \
+        packagegroup-qti-core \
+        packagegroup-qti-core-prop \
+        packagegroup-qti-audio \
+        packagegroup-qti-pulseaudio \
+        packagegroup-qti-camera \
+        packagegroup-qti-camera-kernel \
+        packagegroup-qti-qmmf \
+        packagegroup-qti-display \
+        packagegroup-qti-dsp \
+        packagegroup-qti-fastcv \
+        packagegroup-qti-gfx \
+        packagegroup-qti-mmframeworks \
+        packagegroup-qti-securemsm \
+        packagegroup-qti-ss-mgr \
+        packagegroup-qti-video \
+        packagegroup-qti-wifi \
+        packagegroup-qti-bluetooth \
+        packagegroup-qti-eva \
+        packagegroup-qti-perf \
+        packagegroup-qti-touch \
+        packagegroup-qti-sensors-ship \
+        packagegroup-qti-location \
+"
+
+CORE_IMAGE_EXTRA_INSTALL += " \
+        qti-ib2c \
+        qti-umd-gadget \
+        qti-auto-framing-stabilization \
+"
+
+PACKAGE_EXCLUDE += " \
+        libdrm \
+        dpkg \
+"
+
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        dataipa \
+"
+
+CORE_IMAGE_EXTRA_INSTALL:remove:kalama = " \
+        chronyc \
+        packagegroup-qti-data \
+"
+
+CORE_IMAGE_BASE_INSTALL:remove:kalama = " \
+        shadow \
+        packagegroup-core-boot \
+        packagegroup-base-extended \
+"

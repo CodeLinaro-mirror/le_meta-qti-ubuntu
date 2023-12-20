@@ -1,2 +1,2 @@
 # config update-alternatives for pugixml
-require  update-alternatives/pugixml.inc
+# require  update-alternatives/pugixml.inc

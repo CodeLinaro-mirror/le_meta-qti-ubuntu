@@ -144,10 +144,10 @@ python toolchain_metadata_setup () {
 }
 addhandler toolchain_metadata_setup
 
-UBUN_VER_MAIN = '9.3.0'
-UBUN_VER_GCC = '9.3.0'
-UBUN_VER_LIBC = '2.31'
-UBUN_VER_KERNEL = '4.19'
+UBUN_VER_MAIN = '11.4.0'
+UBUN_VER_GCC = '11.4.0'
+UBUN_VER_LIBC = '2.35'
+UBUN_VER_KERNEL = '5.15'
 PREFERRED_PROVIDER_iso-codes = "iso-codes-ubuntu"
 PREFERRED_PROVIDER_libcap = "libcap-ubuntu"
 PREFERRED_PROVIDER_gnutls = "gnutls-ubuntu"
@@ -187,7 +187,7 @@ PREFERRED_PROVIDER_libpng = "libpng-ubuntu"
 PREFERRED_PROVIDER_libthai = "libthai-ubuntu"
 PREFERRED_PROVIDER_libdatrie = "libdatrie-ubuntu"
 PREFERRED_PROVIDER_libxft = "libxft-ubuntu"
-PREFERRED_PROVIDER_libbsd = "libbsd-ubuntu"
+PREFERRED_PROVIDER_libmd = "libmd-ubuntu"
 PREFERRED_PROVIDER_gdk-pixbuf = "gdk-pixbuf-ubuntu"
 #PREFERRED_PROVIDER_wayland-protocols = "wayland-protocols-ubuntu"
 PREFERRED_PROVIDER_libxext = "libxext-ubuntu"
@@ -249,7 +249,6 @@ PREFERRED_PROVIDER_tbb = "tbb-ubuntu"
 PREFERRED_PROVIDER_libatomic-ops = "libatomic-ops-ubuntu"
 PREFERRED_PROVIDER_gcc-runtime = "gcc-runtime-ubuntu"
 PREFERRED_PROVIDER_gobject-introspection = "gobject-introspection-ubuntu"
-#PREFERRED_PROVIDER_libdrm = "libdrm-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-bad = "gstreamer1.0-plugins-bad-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-good = "gstreamer1.0-plugins-good-ubuntu"
 PREFERRED_PROVIDER_gstreamer1.0-plugins-ugly = "gstreamer1.0-plugins-ugly-ubuntu"
@@ -317,6 +316,7 @@ PREFERRED_PROVIDER_slang = "slang-ubuntu"
 PREFERRED_PROVIDER_bridge-utils= "bridge-utils-ubuntu"
 PREFERRED_PROVIDER_sysfsutils = "sysfsutils-ubuntu"
 PREFERRED_PROVIDER_pciutils = "pciutils-ubuntu"
+PREFERRED_PROVIDER_libopus = "libopus-ubuntu"
 PREFERRED_PROVIDER_attr = "attr-ubuntu"
 PREFERRED_PROVIDER:libnsl = "libnsl-ubuntu"
 PREFERRED_PROVIDER:binutils = "binutils-ubuntu"
