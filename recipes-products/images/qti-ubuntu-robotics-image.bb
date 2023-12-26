@@ -40,9 +40,9 @@ CORE_IMAGE_BASE_INSTALL = " \
             tdk-chx01-get-data-app \
             tdk-hvc4223f-scripts \
             tdk-thermistor-app \
-            packagegroup-qti-robotics \
             "
 
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qrb5165', 'packagegroup-qti-robotics', '', d)}"
 
 CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qcs6490', 'qps615-firmware', '', d)}"
 
@@ -59,6 +59,10 @@ CORE_IMAGE_BASE_INSTALL += " \
 	    ${@bb.utils.contains('MACHINE_FEATURES', 'qti-wifi', 'packagegroup-qti-wifi', '', d)} \
 	    ${@bb.utils.contains('MACHINE_FEATURES', 'qca-wifi', 'packagegroup-qti-qcawifi', '', d)} \
             "
+CORE_IMAGE_BASE_INSTALL += " \
+            ${@bb.utils.contains('MACHINE_FEATURES', 'qti-drone', 'packagegroup-qti-drone', '', d)} \
+            "
+
 #install drm
 #Install packages for graphic and display
 CORE_IMAGE_BASE_INSTALL += " \
@@ -76,6 +80,7 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
 	    ${@bb.utils.contains('DISTRO_FEATURES', 'qti-video', "packagegroup-qti-video", "", d)} \
             ${@bb.utils.contains_any("DISTRO", "qti-distro-ubuntu-fullstack-debug qti-distro-ubuntu-fullstack-perf",  "packagegroup-qti-gst", "", d)} \
+            ${@bb.utils.contains_any("BASEMACHINE", "qrbx210 qcs6490", bb.utils.contains_any("DISTRO", "qti-distro-ubuntu-fullstack-debug qti-distro-ubuntu-fullstack-perf", "qti-c2-module", "", d), "", d)} \
 	    "
 #Install packages for OTA
 CORE_IMAGE_BASE_INSTALL += " \
@@ -101,25 +106,22 @@ CORE_IMAGE_BASE_INSTALL += " \
 "
 
 #Install packages for vslam
-CORE_IMAGE_BASE_INSTALL += " \
-            librealsense2 \
-            librealsense2-tests \
-            librealsense2-dev \
-            "
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qrb5165', 'librealsense2 librealsense2-tests librealsense2-dev', '', d)}"
 
 #Install packages for imu-ros2node
-CORE_IMAGE_BASE_INSTALL += " \
-            ${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-sensors', 'imu-ros2node', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+                             bb.utils.contains('DISTRO_FEATURES', 'qti-sensors', 'imu-ros2node', '', d), '', d), '', d)} "
 
 #Install packages for gst-ros2node
-CORE_IMAGE_BASE_INSTALL += " \
-            ${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2node', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+                             bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2node', '', d), '', d), '', d)} "
+
 #Install packages for gst-ros2sink
-CORE_IMAGE_BASE_INSTALL += " \
-			${@bb.utils.contains("DISTRO_FEATURES", "ros2-foxy", bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2sink', '', d), "", d)} \
-"
+CORE_IMAGE_BASE_INSTALL += " ${@bb.utils.contains('BASEMACHINE', 'qrb5165', bb.utils.contains('DISTRO_FEATURES', 'ros2-foxy', \
+			     bb.utils.contains('DISTRO_FEATURES', 'qti-gst-ros2', 'gst-ros2sink', '', d), '', d), '', d)} "
+
+#Install packages for perflock
+CORE_IMAGE_BASE_INSTALL += "${@bb.utils.contains('BASEMACHINE', 'qcs6490', 'packagegroup-qti-perf', '', d)}"
 
 UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
@@ -148,23 +150,26 @@ do_ubuntu_rootfs(){
     mkdir -p ${IMAGE_ROOTFS}/bt_firmware
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
 #   replace the cpufreq governor ondemand with schedutil
-    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
-    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/ondemand.service
+    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/ondemand.service
 
-    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/systemd-networkd.service
-    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/systemd-networkd.service
-
-    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service
-    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/systemd-networkd-wait-online.service
-
-    rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/sysinit.target.wants/systemd-time-wait-sync.service
-    rm -rf ${IMAGE_ROOTFS}/usr/lib/systemd/system/systemd-time-wait-sync.service
+    # Disable local time sync service based on kernel rtc
+    if [[ "${BASEMACHINE}" == "qcs6490" ]]; then
+        ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-networkd.service
+        ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-networkd-wait-online.service
+        ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/systemd-time-wait-sync.service
+    fi
 
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
     ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
     cp ${IMAGE_ROOTFS}//usr/share/systemd/tmp.mount ${IMAGE_ROOTFS}//etc/systemd/system/
     ln -sf /etc/systemd/system/tmp.mount ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/
+
+    if [[ "${BASEMACHINE}" == "qcs6490" ]] && [[ -e "${IMAGE_ROOTFS}/etc/default/hostapd" ]];then
+        sed -in 's!^#DAEMON_CONF=".*"!DAEMON_CONF="/etc/wlan/hostapd.conf"!' ${IMAGE_ROOTFS}/etc/default/hostapd
+        # Disable hostapd by default, enduser can comment below line if it's required by product.
+        ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/hostapd.service
+    fi
 }
 
 def runtime_mapping_rename (varname, pkg, d):
@@ -376,6 +381,8 @@ CORE_IMAGE_BASE_INSTALL += " \
 CORE_IMAGE_BASE_INSTALL += " \
         ${@bb.utils.contains('COMBINED_FEATURES', 'qti-uvc', 'qti-umd-gadget', '', d)} \
 "
+
+CORE_IMAGE_BASE_INSTALL_remove_qcs6490 = "${@bb.utils.contains('DISTRO_FEATURES', 'qim-sdk-disable', '', 'packagegroup-qti-gst', d)}"
 
 #addtask do_pm before do_rootfs
 #addtask do_rec_pm after do_image_qa before do_image_complete
