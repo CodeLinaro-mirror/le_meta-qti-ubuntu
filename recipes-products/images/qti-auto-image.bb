@@ -257,6 +257,7 @@ echo "DefaultLimitNOFILE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "DefaultLimitMSGQUEUE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "root - msgqueue unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
 echo "root - nofile unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
+echo "ExecStartPost=/bin/loginctl enable-linger root" >> ${IMAGE_ROOTFS}/lib/systemd/system/systemd-user-sessions.service
 
 # Customized lsb_release for Auto Ubuntu
 sed -i -e 's/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION=\"${DISTRO_NAME} ${DISTRO_VERSION}\"/' ${IMAGE_ROOTFS}/etc/lsb-release
