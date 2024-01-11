@@ -1,0 +1,37 @@
+From 8d237c219dedfa5c3d8588ef1e214a4a78531c5a Mon Sep 17 00:00:00 2001
+From: Lei wang <quic_leiwan@quicinc.com>
+Date: Fri, 1 Dec 2023 13:45:18 +0800
+Subject: [PATCH] early-ramdik-init: add usb storage support in ramdisk
+
+Upstream-Status: Pending
+
+Signed-off-by: Lei wang <quic_leiwan@quicinc.com>
+---
+ conf/sa8775/01-base.conf | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/conf/sa8775/01-base.conf b/conf/sa8775/01-base.conf
+index 1414d18..03ed2bc 100644
+--- a/conf/sa8775/01-base.conf
++++ b/conf/sa8775/01-base.conf
+@@ -25,4 +25,17 @@ kernel/drivers/clk/qcom/dispcc0-sa8775p.ko
+ kernel/drivers/clk/qcom/dispcc1-sa8775p.ko
+ kernel/drivers/clk/qcom/gpucc-sa8775p.ko
+ kernel/drivers/clk/qcom/videocc-sa8775p.ko
++kernel/drivers/phy/qualcomm/phy-qcom-qmp-usb.ko
++kernel/drivers/usb/gadget/udc/udc-core.ko
++kernel/drivers/usb/dwc3/dwc3-qcom.ko
++kernel/drivers/usb/dwc3/dwc3.ko
++kernel/drivers/usb/storage/usb-storage.ko
++kernel/drivers/usb/storage/uas.ko
++kernel/drivers/phy/qualcomm/phy-qcom-snps-femto-v2.ko
++kernel/drivers/spmi/spmi.ko
++kernel/drivers/spmi/spmi-pmic-arb.ko
++kernel/drivers/base/regmap/regmap-spmi.ko
++kernel/drivers/mfd/qcom-spmi-pmic.ko
++kernel/drivers/nvmem/nvmem_qcom-spmi-sdam.ko
++kernel/drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko
+ @wait_rootfs_tasklet
+-- 
+2.25.1
+

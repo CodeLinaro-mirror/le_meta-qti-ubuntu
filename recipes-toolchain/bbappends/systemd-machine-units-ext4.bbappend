@@ -1,5 +1,4 @@
 #remove etc data cache mount on overlayfs for services auto-start
-OVERLAY_MNT_POINTS:qrb5165 = ""
 
 do_install:append(){
 
