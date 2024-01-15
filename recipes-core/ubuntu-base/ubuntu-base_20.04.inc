@@ -73,6 +73,8 @@ UBUN_FULLSTACK_PERF_PACKAGES = "${UBUN_BASIC_PERF_PACKAGES} ${UBUN_PLATFORM_EXTR
 #Package Required by ubuntu-toolchain.bb
 UBUN_DEPENDENCES +=  " \
 libcppunit-1.15-0 \
+attr \
+libcap2-bin \
 "
 
 #Package Required by xtrans-ubuntu.bb
