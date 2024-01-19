@@ -262,6 +262,13 @@ echo "ExecStartPost=/bin/loginctl enable-linger root" >> ${IMAGE_ROOTFS}/lib/sys
 # Customized lsb_release for Auto Ubuntu
 sed -i -e 's/DISTRIB_DESCRIPTION=.*/DISTRIB_DESCRIPTION=\"${DISTRO_NAME} ${DISTRO_VERSION}\"/' ${IMAGE_ROOTFS}/etc/lsb-release
 
+# Customized os_release override on Auto Ubuntu
+echo "OE_VERSION=${OE_VERSION}" >> ${IMAGE_ROOTFS}/etc/os-release
+
+# Add Key FEATURES
+echo "MACHINE_FEATURES=${MACHINE_FEATURES}" >> ${IMAGE_ROOTFS}/etc/os-release
+echo "DISTRO_FEATURES=${DISTRO_FEATURES}" >> ${IMAGE_ROOTFS}/etc/os-release
+
 }
 
 do_post_install() {
