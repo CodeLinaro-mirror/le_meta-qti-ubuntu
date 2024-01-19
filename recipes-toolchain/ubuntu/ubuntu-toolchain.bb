@@ -49,8 +49,7 @@ ALLOW_EMPTY:nscd = "1"
 ALLOW_EMPTY:catchsegv = "1"
 ALLOW_EMPTY:sln = "1"
 ALLOW_EMPTY:attr = "1"
-
-
+ALLOW_EMPTY:libcap2-bin = "1"
 
 PV = "0"
 BINV = "0"
@@ -67,7 +66,6 @@ PROVIDES += "\
             virtual/${TARGET_PREFIX}binutils \
             binutils-cross-${TARGET_ARCH} \
             mtd-utils-native \
-            attr \
 "
 
 
@@ -183,7 +181,17 @@ PACKAGES += " \
 PROVIDES += " \ 
 			binutils-native \
 			binutils \
+			attr \
+			libcap2-bin \
 			"
+RPROVIDES:${PN} += "libcap2-bin"
+
+# ubuntu package manpages require attr version later than 1:2.4.47-3, so need to set the real attr version manually here
+RPROVIDES:${PN} += "attr"
+PKGR:attr = "5"
+PKGV:attr = "2.4.48"
+PKGE:attr = "1"
+
 RPROVIDES:cross-localedef-native = " cross-localedef-native "
 RPROVIDES:binutils-native = " binutils-native "
 RPROVIDES:prelink-native = " prelink-native "
