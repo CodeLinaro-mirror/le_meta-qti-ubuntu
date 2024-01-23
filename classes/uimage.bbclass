@@ -315,6 +315,8 @@ do_ubuntu_rootfs(){
     ln -sf /firmware/image ${IMAGE_ROOTFS}/lib/firmware/updates
     mkdir -p ${IMAGE_ROOTFS}/dsp
     mkdir -p ${IMAGE_ROOTFS}/bt_firmware
+    #Create persist for qwesd
+    mkdir -p ${IMAGE_ROOTFS}/persist
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
     # replace the cpufreq governor ondemand with schedutil
     ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/ondemand.service
