@@ -113,6 +113,9 @@ do_ubuntu_install() {
 
 	fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "export DEBIAN_FRONTEND=noninteractive; apt-get install ${UBUN_BASIC_PACKAGES} -y --no-install-recommends --no-install-suggests"
 
+	#Erase downloaded archive files
+	fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get clean"
+
 	rm -rf ${TMP_WKDIR}/sbin/init
 	ln -sf ../lib/systemd/systemd ${TMP_WKDIR}/sbin/init
 	# Create socket directory for logd.service

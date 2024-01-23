@@ -42,19 +42,10 @@ DEPENDS += "ubuntu-base-ramdisk"
 # "
 
 CORE_IMAGE_BASE_INSTALL = " \
-    ext4-utils \
     ${@d.getVar('kern_mods')} \
-    fsmgr \
     first-stage-scripts-init \
     gki-kernel-modules-linkmodulesload \
-    glib-2.0 \
-    glibc \
     initrd-release \
-    libbase \
-    libcutils \
-    liblog \
-    logwrapper \
-    packagegroup-core-boot \
     ${@bb.utils.contains('DISTRO_FEATURES', 'selinux', 'libselinux libpcre', '', d)} \
 "
 
@@ -122,8 +113,6 @@ do_rm_cache() {
     find ${IMAGE_ROOTFS}/ -name "*.a" | xargs rm -rf
     find ${IMAGE_ROOTFS}/ -name "share" | xargs rm -rf
     find ${IMAGE_ROOTFS}/ -name "locale" | xargs rm -rf
-
-    find ./ -name "*pam*" | xargs rm -rf
 }
 
 #----------------------------------------------------------
@@ -131,4 +120,4 @@ do_rm_cache() {
 DEB_PREPROCESS_COMMANDS = " do_ubuntu_rootfs "
 ROOTFS_POSTPROCESS_COMMAND += "do_fs_post; "
 #----------------------------------------------------------
-# do_rootfs[postfuncs] += "do_rm_cache"
+do_rootfs[postfuncs] += "do_rm_cache"
