@@ -61,7 +61,6 @@ KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
 # wayland:         Include the Wayland display server protocol
 # drm:             Use DRM display drivers, provided machine supports it
 # qwes             Enable qwes feature support
-# ros2-foxy:       Enable ros2 foxy
 # vslam            Enable vslam
 # vulkan:          Include the Vulkan Library
 
@@ -73,7 +72,6 @@ DISTRO_FEATURES:append = " \
     wayland \
     drm \
     qwesd \
-    ros2-foxy \
     vslam \
     vulkan \
     "
@@ -93,7 +91,6 @@ DISTRO_FEATURES:append = " \
 # qti-fastcv:        Support QTI fastcv solution
 # qti-qmmf:          Support QMMF
 # qti-security:      Support QTI security solution
-# qti-gst-ros2:      Support QTI gst ros2
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
 
 DISTRO_FEATURES:append = " \
@@ -113,7 +110,6 @@ DISTRO_FEATURES:append = " \
     qti-security \
     qti-mmframeworks \
     qti-sensors \
-    qti-gst-ros2 \
     qti-ab-boot \
     "
 
