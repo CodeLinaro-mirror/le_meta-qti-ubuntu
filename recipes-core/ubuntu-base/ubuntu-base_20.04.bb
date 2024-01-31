@@ -319,12 +319,12 @@ do_ubuntu_install() {
 	do_create_the_links
 
     # Remove useless EGL and GLES libs
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL.so.1
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libGLESv2.so.2.1.0
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libGLESv2.so.2
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0
-    rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL.so.1
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libGLESv2.so.2.1.0
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libGLESv2.so.2
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0
+    # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0
 }
 addtask do_ubuntu_install after do_compile before do_install
 

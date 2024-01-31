@@ -27,6 +27,10 @@ DEPENDS += "ubuntu-base"
 # Internal use this size to debug.
 IMAGE_ROOTFS_SIZE = "7728640"
 
+IMAGE_INSTALL:append = " \
+    update-alternatives-recovery \
+    depends-update \
+"
 #Use Ubuntu's
 IMAGE_INSTALL:remove = "\
     openssh-scp \
