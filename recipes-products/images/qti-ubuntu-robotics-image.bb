@@ -1,7 +1,4 @@
-inherit uimage extrausers
-
-#require include/mdm-ota-target-image-ubi.inc
-require include/ubuntu-ota-target-image-ext4.inc
+inherit uimage extrausers ubuntu-ab-ota-ext4
 
 #EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
@@ -19,6 +16,7 @@ CORE_IMAGE_EXTRA_INSTALL += " \
         packagegroup-support-utils \
         depends-update \
         update-alternatives-recovery \
+        ota-upgrade \
 "
 
 CORE_IMAGE_EXTRA_INSTALL += " \
