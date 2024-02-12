@@ -96,6 +96,7 @@ PREFERRED_PROVIDER_binutils-native = "ubuntu-toolchain"
 PREFERRED_PROVIDER_udev = "ubuntu-toolchain"
 PREFERRED_PROVIDER_jpeg = "libjpeg-turbo-ubuntu"
 PREFERRED_PROVIDER_libltdl = "ubuntu-toolchain"
+PREFERRED_PROVIDER_libcap-bin = "ubuntu-toolchain"
 
 PREFERRED_VERSION_gobject-introspection = "1.56.1"
 PREFERRED_VERSION_libhardware = "1.0"
