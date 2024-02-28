@@ -6,9 +6,10 @@ LICENSE = "BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://${COREBASE}/meta/files/common-licenses/\
 ${LICENSE};md5=550794465ba0ec5312d6919e203a55f9"
 
-SRC_URI   = "file://depends-update"
+SRC_URI   = "${PATH_TO_REPO}/vendor/qcom/opensource/ubuntu-oss/depends-update/.git;protocol=${PROTO};destsuffix=vendor/qcom/opensource/ubuntu-oss/depends-update;usehead=1"
+SRCREV = "${AUTOREV}"
 
-S = "${WORKDIR}/depends-update"
+S = "${WORKDIR}/vendor/qcom/opensource/ubuntu-oss/depends-update"
 
 do_compile[noexec]="1"
 
