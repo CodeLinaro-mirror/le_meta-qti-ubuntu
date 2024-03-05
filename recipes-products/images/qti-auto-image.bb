@@ -25,7 +25,7 @@ DEPENDS += "ubuntu-base"
 
 # IMAGE_ROOTFS_SIZE = "15728640"
 # Internal use this size to debug.
-IMAGE_ROOTFS_SIZE = "7728640"
+IMAGE_ROOTFS_SIZE = "5242880"
 
 IMAGE_INSTALL:append = " \
     update-alternatives-recovery \
@@ -273,6 +273,19 @@ echo "OE_VERSION=${OE_VERSION}" >> ${IMAGE_ROOTFS}/etc/os-release
 echo "MACHINE_FEATURES=${MACHINE_FEATURES}" >> ${IMAGE_ROOTFS}/etc/os-release
 echo "DISTRO_FEATURES=${DISTRO_FEATURES}" >> ${IMAGE_ROOTFS}/etc/os-release
 
+# Resize rootfs to disk size
+echo -e \
+"[Unit]\n\
+Description=Resize the root filesystem to fill partition\n\
+[Service]\n\
+Type=oneshot\n\
+ExecStart=/usr/sbin/resize2fs /dev/disk/by-partlabel/system_a\n\
+ExecStartPost=/usr/bin/systemctl disable resizerootfs.service ; /usr/bin/rm /lib/systemd/system/resizerootfs.service\n\
+[Install]\n\
+WantedBy=multi-user.target" \
+> ${IMAGE_ROOTFS}/lib/systemd/system/resizerootfs.service
+ln -s "${IMAGE_ROOTFS}/lib/systemd/system/resizerootfs.service" \
+      "${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/resizerootfs.service"
 }
 
 do_post_install() {
