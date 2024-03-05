@@ -170,6 +170,11 @@ do_ubuntu_rootfs(){
         # Disable hostapd by default, enduser can comment below line if it's required by product.
         ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/hostapd.service
     fi
+
+    if [[ "${BASEMACHINE}" == "qcs6490" ]] && [[ -e "${IMAGE_ROOTFS}/usr/lib/udev/rules.d/50-udev-default.rules" ]];then
+        sed -i 's#SUBSYSTEM==\"drm\", KERNEL==\"renderD\*\", GROUP=\"render\", MODE=\"0660\"#SUBSYSTEM==\"drm\", KERNEL==\"renderD\*\", GROUP=\"render\", MODE=\"0666\"#' \
+        ${IMAGE_ROOTFS}/usr/lib/udev/rules.d/50-udev-default.rules
+    fi
 }
 
 def runtime_mapping_rename (varname, pkg, d):
