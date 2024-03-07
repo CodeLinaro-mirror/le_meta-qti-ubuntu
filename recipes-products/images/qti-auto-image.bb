@@ -78,6 +78,10 @@ do_ubuntu_rootfs(){
     mkdir -p ${IMAGE_ROOTFS}/dev/binderfs
     mkdir -p ${IMAGE_ROOTFS}/var/volatile
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
+
+    #disable dnsmasq.service to avoid conflict with systemd-resolved.service
+    ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/dnsmasq.service
+
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
 
