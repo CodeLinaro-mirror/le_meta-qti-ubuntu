@@ -14,7 +14,7 @@ diff --git a/conf/sa8775/01-base.conf b/conf/sa8775/01-base.conf
 index 1414d18..03ed2bc 100644
 --- a/conf/sa8775/01-base.conf
 +++ b/conf/sa8775/01-base.conf
-@@ -25,4 +25,17 @@ kernel/drivers/clk/qcom/dispcc0-sa8775p.ko
+@@ -25,5 +25,18 @@ kernel/drivers/clk/qcom/dispcc0-sa8775p.ko
  kernel/drivers/clk/qcom/dispcc1-sa8775p.ko
  kernel/drivers/clk/qcom/gpucc-sa8775p.ko
  kernel/drivers/clk/qcom/videocc-sa8775p.ko
@@ -31,6 +31,7 @@ index 1414d18..03ed2bc 100644
 +kernel/drivers/mfd/qcom-spmi-pmic.ko
 +kernel/drivers/nvmem/nvmem_qcom-spmi-sdam.ko
 +kernel/drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko
+ @dm_create_tasklet
  @wait_rootfs_tasklet
 -- 
 2.25.1
