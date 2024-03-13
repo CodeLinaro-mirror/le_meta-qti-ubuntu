@@ -253,7 +253,7 @@ tmpfs                /var/volatile   tmpfs     defaults,rootcontext=system_u:obj
 tmpfs                /media/ram      tmpfs     defaults,noauto       0  0
 
 #Automatically mount binder drivers
-binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
+#binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
 
 tmpfs                /tmp            tmpfs     defaults              0  0
 PARTLABEL=userdata   /data           ext4     defaults,noauto_da_alloc,discard,nodev,nofail,x-systemd.makefs,x-systemd.growfs   0  2
