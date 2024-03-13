@@ -194,13 +194,14 @@ do_ubuntu_install() {
 
 	rm -rf ${TMP_WKDIR}/sbin/init
 	ln -sf ../lib/systemd/systemd ${TMP_WKDIR}/sbin/init
-	rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so
-	ln -sf ../usr/lib/libwayland-egl.so.1  ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so
-	rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so.1
-	ln -sf ../usr/lib/libwayland-egl.so.1  ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libwayland-egl.so.1
 	# Create socket directory for logd.service
 	touch ${TMP_WKDIR}/usr/lib/tmpfiles.d/platform.conf
 	echo 'd /dev/socket 0777 - - - -' >> ${TMP_WKDIR}/usr/lib/tmpfiles.d/platform.conf
+	# Create ramdump directory for subsystem_ramdump.service
+	echo 'd /data/vendor/ramdump 0775 system system - -' >> ${TMP_WKDIR}/usr/lib/tmpfiles.d/platform.conf
+	# Update kmsg node permissions
+	touch ${TMP_WKDIR}/etc/udev/rules.d/50-kmsg.rules
+	echo 'SUBSYSTEM=="mem", KERNEL=="kmsg", OWNER="root", GROUP="kmsg", MODE="0664"' >> ${TMP_WKDIR}/etc/udev/rules.d/50-kmsg.rules
 	rm ${TMP_WKDIR}/lib/udev/rules.d/60-persistent-v4l.rules
 	rm ${TMP_WKDIR}/lib/udev/v4l_id
 
