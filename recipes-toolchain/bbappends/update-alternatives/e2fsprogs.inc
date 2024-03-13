@@ -2,10 +2,10 @@
 inherit update-alternatives-ubuntu_v2
 
 # set update-alternatives priority for libext2fs package
-ALTERNATIVE_PRIORITY_e2fsprogs-tools = "100"
+ALTERNATIVE_PRIORITY:e2fsprogs-tools = "100"
 
 # set update-alternatives register name for libext2fs package
-ALTERNATIVE_e2fsprogs-tools = "libext2fs.so.2 libext2fs.so.2.4 libss.so.2 libss.so.2.0 compile_et mk_cmds libcom_err.so libe2p.so libext2fs.so libss.so libcom_err.so.2 libcom_err.so.2.1 libe2p.so.2 libe2p.so.2.3 e2scrub.conf mke2fs.conf badblocks debugfs dumpe2fs e2fsck e2image e2label e2undo fsck.ext2 fsck.ext3 fsck.ext4 logsave mke2fs mkfs.ext2 mkfs.ext3 mkfs.ext4 resize2fs tune2fs chattr lsattr e2freefrag e2mmpstatus e2scrub e2scrub_all e4crypt e4defrag filefrag mklost+found"
+ALTERNATIVE:e2fsprogs-tools = "libext2fs.so.2 libext2fs.so.2.4 libss.so.2 libss.so.2.0 compile_et mk_cmds libcom_err.so libe2p.so libext2fs.so libss.so libcom_err.so.2 libcom_err.so.2.1 libe2p.so.2 libe2p.so.2.3 e2scrub.conf mke2fs.conf badblocks debugfs dumpe2fs e2fsck e2image e2label e2undo fsck.ext2 fsck.ext3 fsck.ext4 logsave mke2fs mkfs.ext2 mkfs.ext3 mkfs.ext4 resize2fs tune2fs chattr lsattr e2freefrag e2mmpstatus e2scrub e2scrub_all e4crypt e4defrag filefrag mklost+found"
 
 # set update-alternatives symbolic link path and real target path for libext2fs package
 ALTERNATIVE_LINK_NAME[libext2fs.so.2] = "/lib/aarch64-linux-gnu/libext2fs.so.2"

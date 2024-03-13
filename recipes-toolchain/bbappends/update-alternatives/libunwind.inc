@@ -2,10 +2,10 @@
 inherit update-alternatives-ubuntu_v2
 
 # set update-alternatives priority for "libunwind" package
-ALTERNATIVE_PRIORITY_libunwind = "100"
+ALTERNATIVE_PRIORITY:libunwind = "100"
 
 # set update-alternatives register name for "libunwind" package
-ALTERNATIVE_libunwind = " libunwind-aarch64.so.8.0.1 libunwind-coredump.so.0.0.0 libunwind-setjmp.so.0.0.0 libunwind-ptrace.so.0 libunwind-ptrace.so.0.0.0 libunwind.so.8.0.1 libunwind-coredump.so.0 libunwind-aarch64.so.8 libunwind.so.8 libunwind-setjmp.so.0"
+ALTERNATIVE:libunwind = " libunwind-aarch64.so.8.0.1 libunwind-coredump.so.0.0.0 libunwind-setjmp.so.0.0.0 libunwind-ptrace.so.0 libunwind-ptrace.so.0.0.0 libunwind.so.8.0.1 libunwind-coredump.so.0 libunwind-aarch64.so.8 libunwind.so.8 libunwind-setjmp.so.0"
 
 # set update-alternatives symbolic link path or real target path for "libunwind" package
 QTI_SEPECIFIC_LINK[libunwind.so.8.0.1] = "/usr/lib/libunwind.so.8.0.1"
