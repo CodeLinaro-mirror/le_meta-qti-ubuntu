@@ -46,7 +46,8 @@ SRC_URI[e2fsprogs.md5sum] = "2caacd0a81cec14e622d3a0866418e31"
 # other configs to feed compilation
 PKG:${UPN} = "e2fsprogs"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc util-linux attr"
-PROVIDES += "e2fsprogs e2fsprogs-dumpe2fs "
-PACKAGES += "e2fsprogs-dumpe2fs"
+PROVIDES += "e2fsprogs e2fsprogs-dumpe2fs e2fsprogs-tune2fs"
+PACKAGES += "e2fsprogs-dumpe2fs e2fsprogs-tune2fs"
 ALLOW_EMPTY:e2fsprogs-dumpe2fs = "1"
+ALLOW_EMPTY:e2fsprogs-tune2fs = "1"
 
