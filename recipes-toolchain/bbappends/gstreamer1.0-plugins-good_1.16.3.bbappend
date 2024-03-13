@@ -62,4 +62,4 @@ do_install:append () {
 #do_package_qa[noexec] = "1"
 
 # config update-alternatives for gstreamer1.0-plugins-good
-require update-alternatives/gstreamer1.0-plugins-good.inc
+# require update-alternatives/gstreamer1.0-plugins-good.inc
