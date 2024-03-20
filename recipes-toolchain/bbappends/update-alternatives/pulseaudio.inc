@@ -5,7 +5,7 @@ inherit update-alternatives-ubuntu_v2
 ALTERNATIVE_PRIORITY:libpulse = "100"
 
 # set update-alternatives register name for "libpulse" package
-ALTERNATIVE:libpulse = " libpulse.so.0 client.conf"
+ALTERNATIVE:libpulse = "libpulse.so.0 client.conf"
 
 # set update-alternatives symbolic link path or real target path for "libpulse" package
 QTI_SEPECIFIC_LINK[libpulse.so.0] = "/usr/lib/libpulse.so.0"
@@ -17,42 +17,46 @@ ALTERNATIVE_LINK_NAME[client.conf] = "/etc/pulse/client.conf"
 ALTERNATIVE_PRIORITY:libpulse-simple = "100"
 
 # set update-alternatives register name for "libpulse-simple" package
-ALTERNATIVE:libpulse-simple = " libpulse-simple.so.0.1.1 libpulse-simple.so.0"
+ALTERNATIVE:libpulse-simple = "libpulse-simple.so.0"
 
 # set update-alternatives symbolic link path or real target path for "libpulse-simple" package
 QTI_SEPECIFIC_LINK[libpulse-simple.so.0] = "/usr/lib/libpulse-simple.so.0"
 ALTERNATIVE_LINK_NAME[libpulse-simple.so.0] = "/usr/lib/aarch64-linux-gnu/libpulse-simple.so.0"
 
-QTI_SEPECIFIC_LINK[libpulse-simple.so.0.1.1] = "/usr/lib/libpulse-simple.so.0.1.1"
-ALTERNATIVE_LINK_NAME[libpulse-simple.so.0.1.1] = "/usr/lib/aarch64-linux-gnu/libpulse-simple.so.0.1.1"
-
-# set update-alternatives priority for "pulseaudio-lib-cli" package
-ALTERNATIVE_PRIORITY:pulseaudio-lib-cli = "100"
-
-# set update-alternatives register name for "pulseaudio-lib-cli" package
-ALTERNATIVE:pulseaudio-lib-cli = " libcli.so"
-
-# set update-alternatives symbolic link path or real target path for "pulseaudio-lib-cli" package
-QTI_SEPECIFIC_LINK[libcli.so] = "/usr/lib/pulse-13.0/modules/libcli.so"
-ALTERNATIVE_LINK_NAME[libcli.so] = "/usr/lib/pulse-13.99.1/modules/libcli.so"
-
 # set update-alternatives priority for "pulseaudio-misc" package
 ALTERNATIVE_PRIORITY:pulseaudio-misc = "100"
 
 # set update-alternatives register name for "pulseaudio-misc" package
-ALTERNATIVE:pulseaudio-misc = " libpulsedsp.so"
+ALTERNATIVE:pulseaudio-misc = "pacat pacmd padsp pasuspender libpulsedsp.so pamon paplay parec parecord"
 
 # set update-alternatives symbolic link path or real target path for "pulseaudio-misc" package
 QTI_SEPECIFIC_LINK[libpulsedsp.so] = "/usr/lib/pulseaudio/libpulsedsp.so"
 ALTERNATIVE_LINK_NAME[libpulsedsp.so] = "/usr/lib/aarch64-linux-gnu/pulseaudio/libpulsedsp.so"
 
+ALTERNATIVE_LINK_NAME[pacat] = "/usr/bin/pacat"
+
+ALTERNATIVE_LINK_NAME[pacmd] = "/usr/bin/pacmd"
+
+ALTERNATIVE_LINK_NAME[padsp] = "/usr/bin/padsp"
+
+ALTERNATIVE_LINK_NAME[pasuspender] = "/usr/bin/pasuspender"
+
+ALTERNATIVE_LINK_NAME[pamon] = "/usr/bin/pamon"
+
+ALTERNATIVE_LINK_NAME[paplay] = "/usr/bin/paplay"
+
+ALTERNATIVE_LINK_NAME[parec] = "/usr/bin/parec"
+
+ALTERNATIVE_LINK_NAME[parecord] = "/usr/bin/parecord"
+
 # set update-alternatives priority for "pulseaudio-module-alsa-card" package
 ALTERNATIVE_PRIORITY:pulseaudio-module-alsa-card = "100"
 
 # set update-alternatives register name for "pulseaudio-module-alsa-card" package
-ALTERNATIVE_pulseaudio-module-alsa-card = " hdmi-output-0.conf native-instruments-traktor-audio2.conf analog-input-tvtuner.conf default.conf hdmi-output-7.conf force-speaker.conf sb-omni-surround-5.1.conf hdmi-output-5.conf analog-output-headphones-2.conf analog-input-internal-mic.conf native-instruments-traktor-audio6.conf native-instruments-traktorkontrol-s4.conf analog-input-headphone-mic.conf hdmi-output-2.conf analog-output-mono.conf hdmi-output-4.conf analog-input-internal-mic-always.conf analog-input-linein.conf native-instruments-korecontroller.conf native-instruments-traktor-audio10.conf analog-input-mic.conf analog-input-mic-line.conf iec958-stereo-output.conf analog-input-video.conf maudio-fasttrack-pro.conf hdmi-output-1.conf force-speaker-and-int-mic.conf analog-output-headphones.conf analog-output-speaker-always.conf analog-input-dock-mic.conf analog-input-headset-mic.conf native-instruments-audio8dj.conf analog-input-aux.conf analog-input-front-mic.conf dell-dock-tb16-usb-audio.conf analog-input-mic.conf.common hdmi-output-3.conf analog-output-lineout.conf iec958-stereo-input.conf analog-input-rear-mic.conf analog-output.conf.common kinect-audio.conf native-instruments-audio4dj.conf analog-output-speaker.conf analog-input.conf analog-input.conf.common analog-input-fm.conf cmedia-high-speed-true-hdaudio.conf analog-output.conf hdmi-output-6.conf"
+ALTERNATIVE:pulseaudio-module-alsa-card = "hdmi-output-0.conf native-instruments-traktor-audio2.conf analog-input-tvtuner.conf default.conf hdmi-output-7.conf force-speaker.conf sb-omni-surround-5.1.conf hdmi-output-5.conf analog-output-headphones-2.conf analog-input-internal-mic.conf native-instruments-traktor-audio6.conf native-instruments-traktorkontrol-s4.conf analog-input-headphone-mic.conf hdmi-output-2.conf analog-output-mono.conf hdmi-output-4.conf analog-input-internal-mic-always.conf analog-input-linein.conf native-instruments-korecontroller.conf native-instruments-traktor-audio10.conf analog-input-mic.conf analog-input-mic-line.conf iec958-stereo-output.conf analog-input-video.conf maudio-fasttrack-pro.conf hdmi-output-1.conf force-speaker-and-int-mic.conf analog-output-headphones.conf analog-output-speaker-always.conf analog-input-dock-mic.conf analog-input-headset-mic.conf native-instruments-audio8dj.conf analog-input-aux.conf analog-input-front-mic.conf dell-dock-tb16-usb-audio.conf analog-input-mic.conf.common hdmi-output-3.conf analog-output-lineout.conf iec958-stereo-input.conf analog-input-rear-mic.conf analog-output.conf.common kinect-audio.conf native-instruments-audio4dj.conf analog-output-speaker.conf analog-input.conf analog-input.conf.common analog-input-fm.conf cmedia-high-speed-true-hdaudio.conf analog-output.conf hdmi-output-6.conf"
 
 # set update-alternatives symbolic link path or real target path for "pulseaudio-module-alsa-card" package
+
 ALTERNATIVE_LINK_NAME[native-instruments-audio8dj.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/native-instruments-audio8dj.conf"
 
 ALTERNATIVE_LINK_NAME[analog-output-lineout.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/analog-output-lineout.conf"
@@ -157,40 +161,45 @@ ALTERNATIVE_LINK_NAME[analog-output-speaker-always.conf] = "/usr/share/pulseaudi
 ALTERNATIVE_PRIORITY:pulseaudio-server = "100"
 
 # set update-alternatives register name for "pulseaudio-server" package
-ALTERNATIVE:pulseaudio-server = " default.pa parecord pulseaudio.service system.pa pasuspender pactl 90-pulseaudio.rules daemon.conf pacmd pulseaudio-system.conf parec pulseaudio.socket pamon padsp pacat paplay pulseaudio"
+ALTERNATIVE:pulseaudio-server = "pulseaudio-system.conf daemon.conf default.pa system.pa pulseaudio.service 90-pulseaudio.rules pactl pulseaudio pulseaudio-x11.service pulseaudio.service pulseaudio.socket"
 
 # set update-alternatives symbolic link path or real target path for "pulseaudio-server" package
 ALTERNATIVE_LINK_NAME[pulseaudio.socket] = "/usr/lib/systemd/user/pulseaudio.socket"
 
-ALTERNATIVE_LINK_NAME[pacat] = "/usr/bin/pacat"
-
-ALTERNATIVE_LINK_NAME[pamon] = "/usr/bin/pamon"
-
-ALTERNATIVE_LINK_NAME[pasuspender] = "/usr/bin/pasuspender"
-
 ALTERNATIVE_LINK_NAME[pulseaudio.service] = "/usr/lib/systemd/user/pulseaudio.service"
+
+ALTERNATIVE_LINK_NAME[pulseaudio-x11.service] = "/usr/lib/systemd/user/pulseaudio-x11.service"
 
 ALTERNATIVE_LINK_NAME[system.pa] = "/etc/pulse/system.pa"
 
 ALTERNATIVE_LINK_NAME[pulseaudio] = "/usr/bin/pulseaudio"
 
-ALTERNATIVE_LINK_NAME[parec] = "/usr/bin/parec"
-
-ALTERNATIVE_LINK_NAME[padsp] = "/usr/bin/padsp"
-
-ALTERNATIVE_LINK_NAME[parecord] = "/usr/bin/parecord"
-
 ALTERNATIVE_LINK_NAME[pactl] = "/usr/bin/pactl"
 
 ALTERNATIVE_LINK_NAME[90-pulseaudio.rules] = "/lib/udev/rules.d/90-pulseaudio.rules"
-
-ALTERNATIVE_LINK_NAME[pacmd] = "/usr/bin/pacmd"
 
 ALTERNATIVE_LINK_NAME[default.pa] = "/etc/pulse/default.pa"
 
 ALTERNATIVE_LINK_NAME[daemon.conf] = "/etc/pulse/daemon.conf"
 
-ALTERNATIVE_LINK_NAME[paplay] = "/usr/bin/paplay"
-
 ALTERNATIVE_LINK_NAME[pulseaudio-system.conf] = "/etc/dbus-1/system.d/pulseaudio-system.conf"
 
+ALTERNATIVE_PRIORITY:libpulsecommon = "100"
+
+ALTERNATIVE:libpulsecommon = "libpulsecommon-15.99.so"
+QTI_SEPECIFIC_LINK[libpulsecommon-15.99.so] = "/usr/lib/pulseaudio/libpulsecommon-15.99.so"
+ALTERNATIVE_LINK_NAME[libpulsecommon-15.99.so] = "/usr/lib/aarch64-linux-gnu/pulseaudio/libpulsecommon-15.99.so"
+
+ALTERNATIVE_PRIORITY:libpulsecore = "100"
+ALTERNATIVE:libpulsecore = "libpulsecore-15.99.so"
+QTI_SEPECIFIC_LINK[libpulsecore-15.99.so] = "/usr/lib/pulseaudio/libpulsecore-15.99.so"
+ALTERNATIVE_LINK_NAME[libpulsecore-15.99.so] = "/usr/lib/aarch64-linux-gnu/pulseaudio/libpulsecore-15.99.so"
+
+ALTERNATIVE_PRIORITY:pulseaudio-pa-info = "100"
+ALTERNATIVE:pulseaudio-pa-info = "pa-info"
+ALTERNATIVE_LINK_NAME[pa-info] = "/usr/bin/pa-info"
+
+ALTERNATIVE_PRIORITY:libpulse-mainloop-glib0 = "100"
+ALTERNATIVE:libpulse-mainloop-glib0 = "libpulse-mainloop-glib.so.0"
+QTI_SEPECIFIC_LINK[libpulse-mainloop-glib.so.0] = "/usr/lib/libpulse-mainloop-glib.so.0"
+ALTERNATIVE_LINK_NAME[libpulse-mainloop-glib.so.0] = "/usr/lib/aarch64-linux-gnu/libpulse-mainloop-glib.so.0"

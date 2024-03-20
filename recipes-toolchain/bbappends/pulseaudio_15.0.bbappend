@@ -8,6 +8,12 @@ RDEPENDS:pulseaudio-misc += "libpulse-simple"
 
 SYSTEMD_SERVICE:${PN}-server:remove = "volatile-var-lib-pulse.service"
 
+PV = "15.99"
+EXTRA_OEMESON:remove = "-Dpa_version=15.0"
+EXTRA_OEMESON:append = " -Dpa_version=15.99"
+
+INSANE_SKIP:${PN} += "installed-vs-shipped"
+
 EXTRA_OECONF += "--disable-effect-trumpet"
 
 # PACKAGES:prepend = " \
@@ -24,9 +30,8 @@ EXTRA_OECONF += "--disable-effect-trumpet"
 #             pulseaudio-module-qahw-card \
 #             "
 
-
-# config update-alternatives for pulseaudio
-# require  update-alternatives/pulseaudio.inc
+#config update-alternatives for pulseaudio
+require  update-alternatives/pulseaudio.inc
 do_package_qa[noexec] = "1"
 PKG_CONFIG_DIR .= ":${STAGING_DIR_TARGET}/${libdir}/${UBUN_TARGET_SYS}/pkgconfig:${STAGING_DIR_TARGET}/usr/share/pkgconfig"
 PKG_CONFIG_LIBDIR .= ":${STAGING_DIR_TARGET}/${libdir}/${UBUN_TARGET_SYS}/pkgconfig:${STAGING_DIR_TARGET}/usr/share/pkgconfig"
