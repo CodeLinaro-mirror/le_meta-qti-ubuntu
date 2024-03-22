@@ -14,12 +14,11 @@ diff --git a/conf/sa8775/01-base.conf b/conf/sa8775/01-base.conf
 index 1414d18..03ed2bc 100644
 --- a/conf/sa8775/01-base.conf
 +++ b/conf/sa8775/01-base.conf
-@@ -25,5 +25,18 @@ kernel/drivers/clk/qcom/dispcc0-sa8775p.ko
+@@ -25,5 +25,17 @@ kernel/drivers/clk/qcom/dispcc0-sa8775p.ko
  kernel/drivers/clk/qcom/dispcc1-sa8775p.ko
  kernel/drivers/clk/qcom/gpucc-sa8775p.ko
  kernel/drivers/clk/qcom/videocc-sa8775p.ko
 +kernel/drivers/phy/qualcomm/phy-qcom-qmp-usb.ko
-+kernel/drivers/usb/gadget/udc/udc-core.ko
 +kernel/drivers/usb/dwc3/dwc3-qcom.ko
 +kernel/drivers/usb/dwc3/dwc3.ko
 +kernel/drivers/usb/storage/usb-storage.ko
