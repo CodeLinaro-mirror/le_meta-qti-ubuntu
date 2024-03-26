@@ -11,5 +11,6 @@ LICENSE = "LGPL-2.0+ & LGPL-2.1+ & CC0-1.0"
 
 
 # other configs to feed compilation
-
-DEPENDS += "glib-2.0 libpng  libxcursor libx11 libxinerama libxrandr libxcomposite libxdamage"
+PKG:${UPN} = "libgdk-pixbuf-2.0-0"
+DEPENDS += "glib-2.0 libpng libxcursor libx11 libxinerama libxrandr libxcomposite libxdamage"
+PROVIDES += "libgdk-pixbuf-2.0-0 gdk-pixbuf-2.0"
