@@ -17,6 +17,8 @@ CORE_IMAGE_EXTRA_INSTALL += " \
         packagegroup-android-utils \
         packagegroup-startup-scripts \
         packagegroup-support-utils \
+        depends-update \
+        update-alternatives-recovery \
 "
 
 CORE_IMAGE_EXTRA_INSTALL += " \
