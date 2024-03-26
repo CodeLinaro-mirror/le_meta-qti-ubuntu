@@ -2,10 +2,10 @@
 inherit update-alternatives-ubuntu_v2
 
 # set update-alternatives priority for "gbm" package
-ALTERNATIVE_PRIORITY_gbm = "100"
+ALTERNATIVE_PRIORITY:gbm = "100"
 
 # set update-alternatives register name for "gbm" package
-ALTERNATIVE_gbm = " gbm.pc libgbm.so gbm.h"
+ALTERNATIVE:gbm = " gbm.pc libgbm.so gbm.h"
 
 # set update-alternatives symbolic link path or real target path for "gbm" package
 QTI_SEPECIFIC_LINK[libgbm.so] = "/usr/lib/libgbm.so"

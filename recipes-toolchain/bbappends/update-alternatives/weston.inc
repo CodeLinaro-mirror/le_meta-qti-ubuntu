@@ -2,20 +2,20 @@
 inherit update-alternatives-ubuntu_v2
 
 # set update-alternatives priority for "libweston-10" package
-ALTERNATIVE_PRIORITY_libweston-10 = "100"
+ALTERNATIVE_PRIORITY:libweston-10 = "100"
 
 # set update-alternatives register name for "libweston-10" package
-ALTERNATIVE_libweston-10 = " gl-renderer.so "
+ALTERNATIVE:libweston-10 = " gl-renderer.so "
 
 # set update-alternatives symbolic link path or real target path for "libweston-10" package
 QTI_SEPECIFIC_LINK[gl-renderer.so] = "/usr/lib/libweston-10/gl-renderer.so"
 ALTERNATIVE_LINK_NAME[gl-renderer.so] = "/usr/lib/aarch64-linux-gnu/libweston-9/gl-renderer.so"
 
 # set update-alternatives priority for "weston" package
-ALTERNATIVE_PRIORITY_weston = "100"
+ALTERNATIVE_PRIORITY:weston = "100"
 
 # set update-alternatives register name for "weston" package
-ALTERNATIVE_weston = "weston-simple-im weston-keyboard weston-ivi-shell-user-interface weston-desktop-shell terminal.png panel.png home.png fullscreen.png border.png background.png weston-image libexec_weston.so.0 weston-terminal icon_ivi_simple-shm.png libexec_weston.so.0.0.0 desktop-shell.so weston-screenshooter weston-simple-touch weston-simple-egl icon_ivi_flower.png weston-confine hmi-controller.so screen-share.so weston-transformed icon_flower.png weston-editor weston-calibrator sidebyside.png pattern.png weston ivi-shell.so wayland.png weston-debug weston-content_protection weston-multi-resource icon_editor.png weston-dnd sign_maximize.png weston-debug.xml tiling.png weston-presentation-shm weston-simple-shm icon_ivi_clickdot.png wayland.svg icon_ivi_simple-egl.png weston-fullscreen weston-clickdot weston-cliptest weston-info icon_ivi_smoke.png weston-stacking sign_close.png weston-eventdemo weston.desktop sign_minimize.png random.png icon_terminal.png weston-flower icon_window.png weston-smoke weston-simple-dmabuf-v4l weston-simple-damage weston-resizor weston-scaler weston-touch-calibrator weston-direct-display.xml wcap-decode weston-simple-dmabuf-egl weston-subsurfaces fullscreen-shell.so kiosk-shell.so"
+ALTERNATIVE:weston = "weston-simple-im weston-keyboard weston-ivi-shell-user-interface weston-desktop-shell terminal.png panel.png home.png fullscreen.png border.png background.png weston-image libexec_weston.so.0 weston-terminal icon_ivi_simple-shm.png libexec_weston.so.0.0.0 desktop-shell.so weston-screenshooter weston-simple-touch weston-simple-egl icon_ivi_flower.png weston-confine hmi-controller.so screen-share.so weston-transformed icon_flower.png weston-editor weston-calibrator sidebyside.png pattern.png weston ivi-shell.so wayland.png weston-debug weston-content_protection weston-multi-resource icon_editor.png weston-dnd sign_maximize.png weston-debug.xml tiling.png weston-presentation-shm weston-simple-shm icon_ivi_clickdot.png wayland.svg icon_ivi_simple-egl.png weston-fullscreen weston-clickdot weston-cliptest weston-info icon_ivi_smoke.png weston-stacking sign_close.png weston-eventdemo weston.desktop sign_minimize.png random.png icon_terminal.png weston-flower icon_window.png weston-smoke weston-simple-dmabuf-v4l weston-simple-damage weston-resizor weston-scaler weston-touch-calibrator weston-direct-display.xml wcap-decode weston-simple-dmabuf-egl weston-subsurfaces fullscreen-shell.so kiosk-shell.so"
 
 # set update-alternatives symbolic link path or real target path for "weston" package
 QTI_SEPECIFIC_LINK[background.png] = "/usr/share/weston/background.png"

@@ -8,9 +8,9 @@ PKG_CONFIG_LIBDIR .= ":${STAGING_DIR_TARGET}/${libdir}/${UBUN_TARGET_SYS}/pkgcon
 # do_package_qa[noexec] = "1"
 INSANE_SKIP:${PN} += "installed-vs-shipped"
 RDEPENDS:${PN}:append:${MACHINE} = " libweston-10"
-PKG:${PN} = "qti-weston"
-PKG:${PN}-dev = "qti-weston-dev"
-PKG:${PN}-doc = "qti-weston-doc"
+# PKG:${PN} = "qti-weston"
+# PKG:${PN}-dev = "qti-weston-dev"
+# PKG:${PN}-doc = "qti-weston-doc"
 
 do_write_config:append() {
     # Write out a qemu wrapper that will be used as exe_wrapper so that meson

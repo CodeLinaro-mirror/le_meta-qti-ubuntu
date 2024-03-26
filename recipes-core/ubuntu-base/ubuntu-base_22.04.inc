@@ -27,11 +27,22 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	libseccomp2 \
 	seccomp \
 	openssh-server \
+	libmagic1 \
+	file \
+	hostapd \
 	apparmor \
 	dnsmasq \
 	vim \
 	libsodium-dev \
 	libion0 \
+	iproute2 \
+	libatm1 \
+	libbpf0 \
+	libcap2-bin \
+	libpam-cap \
+	libxtables12 \
+	tzdata \
+	chrony \
 "
 
 UBUN_DEBUG_PACKAGES = " \
