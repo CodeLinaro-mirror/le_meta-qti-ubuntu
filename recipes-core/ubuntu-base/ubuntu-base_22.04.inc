@@ -43,6 +43,8 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	libxtables12 \
 	tzdata \
 	chrony \
+	libpci3 \
+	pciutils \
 "
 
 UBUN_DEBUG_PACKAGES = " \
@@ -212,6 +214,87 @@ UBUN_DEPENDENCES += " \
 UBUN_DEPENDENCES += " \
 	libxkbcommon0 \
 	libxkbcommon-x11-0 \
+"
+
+#Package Required by libtheora-ubuntu
+UBUN_DEPENDENCES +=  " \
+	libtheora0 \
+	libtheora-dev \
+"
+
+#Package Required by ffmpeg-ubuntu
+UBUN_DEPENDENCES +=  " \
+	ffmpeg \
+	libavfilter7 \
+	libavfilter-dev \
+	libpostproc-dev \
+	libpostproc55 \
+	libavutil-dev \
+	libavutil56 \
+	libavformat-dev \
+	libavformat58 \
+	libavdevice-dev \
+	libavdevice58 \
+	libavcodec-dev \
+	libavcodec58 \
+	libswresample3 \
+	libswresample-dev \
+"
+
+#Package Required by gdk-pixbuf-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	gir1.2-gdkpixbuf-2.0 \
+	libgdk-pixbuf-2.0-0 \
+	libgdk-pixbuf2.0-bin \
+"
+
+#Package Required by orc-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	liborc-0.4.0 \
+"
+
+#Package Required by liba52-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	liba52-0.7.4 \
+"
+
+#Package Required by libdaemon-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libdaemon0 \
+"
+
+#Package Required by json-glib-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libjson-glib-1.0-0 \
+"
+
+#Package Required by taglib-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libtagc0 \
+	libtag1v5 \
+	libtag1v5-vanilla \
+"
+
+#Package Required by sbc-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libsbc1 \
+"
+
+#Package Required by libsoup-2.4-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libsoup2.4-1 \
+	gir1.2-soup-2.4 \
+	libsoup-gnome2.4-1 \
+"
+
+#Package Required by lame-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libmp3lame0 \
+"
+
+#Package Required by mpg123-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libmpg123-0 \
 "
 
 UBUN_BASIC_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES}"
