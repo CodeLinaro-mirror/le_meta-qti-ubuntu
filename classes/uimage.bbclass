@@ -467,6 +467,9 @@ EOF
     cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/kgsl.rules << EOF
 KERNEL=="kgsl-3d0", MODE="0666"
 EOF
+    cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/dma_heap.rules << EOF
+SUBSYSTEM=="dma_heap", KERNEL=="qcom,system", GROUP="system", MODE="0640"
+EOF
     # fix issue that fails to reboot due to tty driver hangs
     rm -rf ${IMAGE_ROOTFS}/sbin/reboot
     cat > ${IMAGE_ROOTFS}/sbin/reboot << EOF
