@@ -1,0 +1,29 @@
+From 3c1f31f4749d3cb07ffb3a5721714b9e5d715ca5 Mon Sep 17 00:00:00 2001
+From: jiafwu <quic_jiafwu@quicinc.com>
+Date: Sat, 20 Apr 2024 12:22:18 +0800
+Subject: [PATCH] fix_update_font_cache_fail_for_sdk
+
+Change-Id: Id821e8523f1a51ec108e0a7f18a97973b399474c
+Signed-off-by: jiafwu <quic_jiafwu@quicinc.com>
+---
+ scripts/postinst-intercepts/update_font_cache | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/scripts/postinst-intercepts/update_font_cache b/scripts/postinst-intercepts/update_font_cache
+index 900db042d6..b2ea873ef6 100644
+--- a/scripts/postinst-intercepts/update_font_cache
++++ b/scripts/postinst-intercepts/update_font_cache
+@@ -7,7 +7,7 @@ set -e
+ 
+ rm -f $D${fontconfigcachedir}/CACHEDIR.TAG
+ 
+-PSEUDO_UNLOAD=1 ${binprefix}qemuwrapper -L $D -E ${fontconfigcacheenv} $D${libexecdir}/${binprefix}fc-cache --sysroot=$D --system-only ${fontconfigcacheparams}
++#PSEUDO_UNLOAD=1 ${binprefix}qemuwrapper -L $D -E ${fontconfigcacheenv} $D${libexecdir}/${binprefix}fc-cache --sysroot=$D --system-only ${fontconfigcacheparams}
+ 
+-chown -R root:root $D${fontconfigcachedir}
+-find $D -type f -name .uuid -exec chown root:root '{}' +
++#chown -R root:root $D${fontconfigcachedir}
++#find $D -type f -name .uuid -exec chown root:root '{}' +
+-- 
+2.34.1
+

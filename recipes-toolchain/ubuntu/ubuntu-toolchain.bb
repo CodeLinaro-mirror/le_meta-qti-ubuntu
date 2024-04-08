@@ -109,7 +109,6 @@ PROVIDES += "\
             nativesdk-qemu \
             nativesdk-qemu-helper \
             nativesdk-qemuwrapper-cross \
-            nativesdk-packagegroup-sdk-host \
             qemuwrapper-cross \
             qemu-helper-native \
             qemu-native \
