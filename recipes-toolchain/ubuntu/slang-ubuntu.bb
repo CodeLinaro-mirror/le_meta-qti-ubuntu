@@ -1,3 +1,4 @@
+require slang-ubuntu.inc
 inherit upkg_base
 LICENSE = "GPL-2+"
 
