@@ -45,6 +45,9 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	chrony \
 	libpci3 \
 	pciutils \
+	iperf \
+	iperf3 \
+	rfkill \
 "
 
 UBUN_DEBUG_PACKAGES = " \
