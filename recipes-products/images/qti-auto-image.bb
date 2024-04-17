@@ -82,6 +82,10 @@ do_ubuntu_rootfs(){
     mkdir -p ${IMAGE_ROOTFS}/dev/binderfs
     mkdir -p ${IMAGE_ROOTFS}/var/volatile
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
+
+    #disable dnsmasq.service to avoid conflict with systemd-resolved.service
+    ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/dnsmasq.service
+
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
 
@@ -249,7 +253,7 @@ tmpfs                /var/volatile   tmpfs     defaults,rootcontext=system_u:obj
 tmpfs                /media/ram      tmpfs     defaults,noauto       0  0
 
 #Automatically mount binder drivers
-binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
+#binder               /dev/binderfs        binder     auto,exec,dev,nofail  0  0
 
 tmpfs                /tmp            tmpfs     defaults              0  0
 PARTLABEL=userdata   /data           ext4     defaults,noauto_da_alloc,discard,nodev,nofail,x-systemd.makefs,x-systemd.growfs   0  2

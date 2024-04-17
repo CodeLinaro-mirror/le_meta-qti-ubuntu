@@ -17,9 +17,8 @@ fakeroot do_ubuntu_ramdisk_create() {
    ln -sf /lib ${IMAGE_ROOTFS}/usr/lib
 }
 
-IMAGE_INSTALL:sa8775 += "\
+IMAGE_INSTALL:append = "\
                  kernel-module-phy-qcom-qmp-usb-${KERNEL_VERSION} \
-                 kernel-module-udc-core-${KERNEL_VERSION} \
                  kernel-module-dwc3-qcom-${KERNEL_VERSION} \
                  kernel-module-dwc3-${KERNEL_VERSION} \
                  kernel-module-usb-storage-${KERNEL_VERSION} \
