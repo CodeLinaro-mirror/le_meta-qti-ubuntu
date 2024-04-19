@@ -1,9 +1,5 @@
-inherit uimage extrausers
+inherit uimage extrausers ubuntu-ab-ota-ext4
 
-#require include/mdm-ota-target-image-ubi.inc
-require include/ubuntu-ota-target-image-ext4.inc
-
-#MULTILIBRE_ALLOW_REP =. "/usr/include/python2.7/*|${base_bindir}|${base_sbindir}|${bindir}|${sbindir}|${libexecdir}|${sysconfdir}|${nonarch_base_libdir}/udev|/lib/modules/[^/]*/modules.*|"
 
 PASSWORD = "\$5\$14wnt7dBB\$WRKCgiaZTPbwuxf0y/vmD0uigpuHdrFcqLJYph4GUN1"
 EXTRA_USERS_PARAMS = "usermod -p '${PASSWORD}' root;"

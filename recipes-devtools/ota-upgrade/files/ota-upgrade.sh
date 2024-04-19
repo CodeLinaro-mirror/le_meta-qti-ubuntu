@@ -28,6 +28,10 @@
 #OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 #IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
+#Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+#Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
+
 ###############################################################################
 
 R="\033[1;31m"
@@ -136,6 +140,19 @@ done
 ##Update the QTI pacakges list in the device and remove it from /data/QTI
 cp /data/QTI/qti_deb_list /var/lib/dpkg/qti_deb_list_device -rf
 rm /data/QTI/qti_deb_list
+
+echo '############################################'
+echo '#                                          #'
+echo '#            Turn off remoteproc           #'
+echo '#                                          #'
+echo '############################################'
+echo ''
+if [[ -e /sys/class/remoteproc ]]; then
+    for x in `ls /sys/class/remoteproc/`
+    do
+        echo "enabled" > /sys/class/remoteproc/${x}/recovery
+    done
+fi
 
 ##Use apt install command to install the OSS packages
 echo '############################################'
