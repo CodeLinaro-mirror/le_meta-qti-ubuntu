@@ -10,4 +10,4 @@ LICENSE = "BSD-2-Clause & ZLIB & MIT"
 
 # other configs to feed compilation
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libpng tiff lcms zlib"
-PROVIDES += "openjpeg2"
+PROVIDES += "openjpeg2 openjpeg"
