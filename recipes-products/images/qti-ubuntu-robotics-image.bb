@@ -60,6 +60,10 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         diag-reboot-app \
 "
 
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        qirp-sdk \
+"
+
 CORE_IMAGE_EXTRA_INSTALL:remove:kalama = " \
         chronyc \
         packagegroup-qti-data \
