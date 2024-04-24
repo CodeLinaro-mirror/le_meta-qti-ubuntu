@@ -1,2 +1,3 @@
-DEPENDS += "liblog"
-LDFLAGS += "-llog"
+DEPENDS += "liblog libcutils"
+LDFLAGS += "-llog -lcutils"
+CXX += "-Wl,--no-as-needed"
