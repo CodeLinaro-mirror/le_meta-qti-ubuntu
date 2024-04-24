@@ -6,12 +6,6 @@ LICENSE = "BSD-3-clause"
 # the information of ubuntu package(s)
 
 
-
-
-
-
-
-
 # other configs to feed compilation
 
 DEPENDS += "mpich zlib libjpeg8-empty libaec"

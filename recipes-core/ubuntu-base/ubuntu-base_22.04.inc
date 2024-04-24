@@ -337,3 +337,21 @@ UBUN_DEPENDENCES +=  " \
 	python3-docutils \
 "
 
+#Package Required by libflann-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libflann-dev \
+    libflann1.9 \
+"
+#Package Required by libxslt-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libxslt1-dev \
+    libxslt1.1 \
+"
+
+#Package Required by libxslt-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libopenblas-dev \
+    libopenblas-pthread-dev \
+    libopenblas0-pthread \
+    libopenblas0 \
+"

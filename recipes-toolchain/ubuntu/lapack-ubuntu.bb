@@ -5,24 +5,11 @@ LICENSE = "BSD-3-clause"
 
 # the information of ubuntu package(s)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 # other configs to feed compilation
 
 DEPENDS += "gcc-runtime libgcc "
+
+PROVIDES += "openblas"
 
 do_install:append(){
 
