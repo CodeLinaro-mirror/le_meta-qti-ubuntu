@@ -58,6 +58,9 @@ PACKAGE_EXCLUDE += " \
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         dataipa \
         diag-reboot-app \
+        atrace \
+        perf \
+        procrank \
 "
 
 CORE_IMAGE_EXTRA_INSTALL:remove:kalama = " \
