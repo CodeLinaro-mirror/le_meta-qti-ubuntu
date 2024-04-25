@@ -48,7 +48,7 @@ GROUPADD_PARAM:${PN} += " \
 USERADD_PARAM:${PN}:append =  " -g diag -G root diag "
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "102005473280"
-KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
+KERNEL_CMD_PARAMS += "net.ifnames=0 apparmor=1 security=apparmor"
 
 
 ## QTI defined distro features ##
