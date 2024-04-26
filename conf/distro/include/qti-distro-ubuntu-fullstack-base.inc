@@ -92,6 +92,8 @@ DISTRO_FEATURES:append = " \
 # qti-qmmf:          Support QMMF
 # qti-security:      Support QTI security solution
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
+# ros2:              Support ROS2
+# ros2-humble:       Support ROS2-humble
 
 DISTRO_FEATURES:append = " \
     qti-audio \
@@ -111,6 +113,8 @@ DISTRO_FEATURES:append = " \
     qti-mmframeworks \
     qti-sensors \
     qti-ab-boot \
+    ros2 \
+    ros2-humble \
     "
 
 ## bootfs parameter ##
