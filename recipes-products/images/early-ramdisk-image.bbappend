@@ -24,10 +24,7 @@ IMAGE_INSTALL:append = "\
                  kernel-module-usb-storage-${KERNEL_VERSION} \
                  kernel-module-uas-${KERNEL_VERSION} \
                  kernel-module-phy-qcom-snps-femto-v2-${KERNEL_VERSION} \
-                 kernel-module-spmi-${KERNEL_VERSION} \
                  kernel-module-spmi-pmic-arb-${KERNEL_VERSION} \
-                 kernel-module-regmap-spmi-${KERNEL_VERSION} \
-                 kernel-module-qcom-spmi-pmic-${KERNEL_VERSION} \
                  kernel-module-pinctrl-spmi-gpio-${KERNEL_VERSION} \
                  kernel-module-nvmem-qcom-spmi-sdam-${KERNEL_VERSION} \
 "

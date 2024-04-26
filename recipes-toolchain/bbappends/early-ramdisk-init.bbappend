@@ -6,10 +6,7 @@ do_compile:prepend () {
     kernel/drivers/usb/storage/usb-storage.ko\
     kernel/drivers/usb/storage/uas.ko\
     kernel/drivers/phy/qualcomm/phy-qcom-snps-femto-v2.ko\
-    kernel/drivers/spmi/spmi.ko\
     kernel/drivers/spmi/spmi-pmic-arb.ko\
-    kernel/drivers/base/regmap/regmap-spmi.ko\
-    kernel/drivers/mfd/qcom-spmi-pmic.ko\
     kernel/drivers/nvmem/nvmem_qcom-spmi-sdam.ko\
     kernel/drivers/pinctrl/qcom/pinctrl-spmi-gpio.ko' ${S}/conf/sa8775/01-base.conf
 }
