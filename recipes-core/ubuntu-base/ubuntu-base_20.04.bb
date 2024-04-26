@@ -16,8 +16,9 @@ SRC_URI[sha256sum] = "e54a49b3f5bc1a4242167a3270d0648cabfb9c02b9a59b7a28a860a9b7
 
 INSANE_SKIP:${PN} += "already-stripped"
 INSANE_SKIP:${PN} += "installed-vs-shipped"
-DEPENDS += "fakechroot \
-            fakeroot "
+DEPENDS += "libfakechroot \
+            libfakeroot "
+DEPENDS:remove = "virtual/aarch64-linux-gnu-compilerlibs virtual/aarch64-linux-gnu-gcc virtual/libc"
 
 PACKAGE_NO_LOCALE = "1"
 PACKAGES = "${PN}"
@@ -267,8 +268,8 @@ do_ubuntu_install[network] = "1"
 
 do_ubuntu_basic_configure(){
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
-        cp  ${RECIPE_SYSROOT}/usr/lib/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
-        cp  ${RECIPE_SYSROOT}/usr/lib/libfakeroot-0.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
+        cp  ${RECIPE_SYSROOT}/usr/lib/aarch64-linux-gnu/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
+        cp  ${RECIPE_SYSROOT}/usr/lib/aarch64-linux-gnu/libfakeroot/libfakeroot-sysv.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
         chmod 777 -R ${TMP_WKDIR}/var/cache/apt/archives/partial
         chmod 777 -R ${TMP_WKDIR}/var/lib/dpkg/
         sed -i '1i /usr/lib' ${TMP_WKDIR}/etc/ld.so.conf.d/aarch64-linux-gnu.conf
