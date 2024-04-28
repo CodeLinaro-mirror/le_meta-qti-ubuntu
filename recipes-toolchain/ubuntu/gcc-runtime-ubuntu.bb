@@ -66,3 +66,8 @@ PACKAGES += " \
             libasan-dev libubsan-dev liblsan-dev libtsan-dev \
             libasan-staticdev libubsan-staticdev liblsan-staticdev libtsan-staticdev \
             "
+
+ALLOW_EMPTY:libatomic = "1"
+ALLOW_EMPTY:libatomic-dev = "1"
+ALLOW_EMPTY:libstdc++ = "1"
+ALLOW_EMPTY:libstdc++-dev = "1"

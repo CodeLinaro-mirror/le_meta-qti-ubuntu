@@ -1,4 +1,4 @@
-inherit uimage extrausers ubuntu-ab-ota-ext4
+inherit uimage extrausers ubuntu-ab-ota-ext4 populate_qti_sdk_ubuntu
 
 #EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
