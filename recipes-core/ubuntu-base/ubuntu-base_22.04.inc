@@ -357,3 +357,33 @@ UBUN_DEPENDENCES +=  " \
     libopenblas0-pthread \
     libopenblas0 \
 "
+
+#Package Required by python3-empy-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-empy \ 
+"
+
+#Package Required by python3-argcomplete-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-argcomplete \ 
+"
+
+#Package Required by python3-lark-parser-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-lark \ 
+"
+
+#Package Required by python3-more-itertools-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-more-itertools \ 
+"
+
+#Package Required by python3-importlib-metadata-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-importlib-metadata \ 
+"
+
+#Package Required by python3-zipp-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-zipp \ 
+"
