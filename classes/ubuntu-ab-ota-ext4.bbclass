@@ -69,7 +69,7 @@ do_recovery_ext4() {
     #copy the QTI debs list according to the qti_deb_list
     for name in `cat ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI/qti_deb_list`
     do
-        find ${DEPLOY_DIR_DEB} -type f -name ${name}_* | xargs cp -t ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI
+        find ${DEPLOY_DIR_DEB} -type f -name "${name}_*" | xargs cp -t ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI
     done
 
     rm -rf ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI/*-dbg_*.deb

@@ -63,6 +63,10 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         procrank \
 "
 
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        qirp-sdk \
+"
+
 CORE_IMAGE_EXTRA_INSTALL:remove:kalama = " \
         chronyc \
         packagegroup-qti-data \
