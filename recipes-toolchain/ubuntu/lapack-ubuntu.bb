@@ -16,7 +16,9 @@ do_install:append(){
     # commnent by prevent package conflict with openblas-ubuntu
     #mv ${D}/usr/lib/aarch64-linux-gnu/blas/* ${D}/usr/lib/aarch64-linux-gnu/
     #mv ${D}/usr/lib/aarch64-linux-gnu/lapack/* ${D}/usr/lib/aarch64-linux-gnu/
+    # blas would provide by openblas
+    rm -f ${D}/usr/lib/aarch64-linux-gnu/blas/* 
 }
 
-
+# prevent to conflict with lapack due to same library
 PRIVATE_LIBS = " liblapack.so.3 "

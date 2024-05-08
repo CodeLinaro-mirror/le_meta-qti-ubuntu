@@ -3,6 +3,7 @@ UBUNTU_PACKAGE_LIST = "libpython3.10 libpython3.10-dev libpython3.10-minimal lib
 LICENSE_libpython3.10 = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
 LICENSE_libpython3.10-dev = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
 LICENSE_libpython3.10-minimal = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
+LICENSE_python3.10-minimal = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
 LICENSE_libpython3.10-testsuite = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
 LICENSE_libpython3.10-stdlib = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
 LICENSE_python3.10-dev = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
@@ -17,6 +18,9 @@ LICENSE_python3-minimal = "PSF-2.0 & MIT"
 # the information of ubuntu package(s)
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.10/libpython3.10_3.10.4-3_arm64.deb;name=libpython3.10"
 SRC_URI[libpython3.10.md5sum] = "2586dbb840b07ae172b83a1f022bb794"
+
+SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.10/python3.10-minimal_3.10.4-3_arm64.deb;name=python3.10-minimal"
+SRC_URI[python3.10-minimal.md5sum] = "5dff510972c22cb0587c705d837799a7"
 
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.10/libpython3.10-dev_3.10.4-3_arm64.deb;name=libpython3.10-dev"
 SRC_URI[libpython3.10-dev.md5sum] = "a63a76cfa73de41efccc31fa0deb9466"

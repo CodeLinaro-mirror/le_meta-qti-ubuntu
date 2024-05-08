@@ -6,7 +6,7 @@ LICENSE = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC & MIT"
 # other configs to feed compilation
 PKG:${UPN} = "python3.10"
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc libffi bzip2 openssl sqlite3 zlib virtual/libintl xz virtual/crypt util-linux libtirpc libnsl2 autoconf-archive libffi gdbm readline virtual/update-alternatives"
-RPROVIDES:python3 +="python3-core python3-src python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \
+RPROVIDES:python3 +=" python3-src python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \
 python3-compile python3-compression python3-crypt python3-ctypes python3-curses python3-datetime python3-db \
 python3-debugger python3-difflib python3-distutils-windows python3-distutils python3-doctest python3-email python3-fcntl \
 python3-gdbm python3-html python3-idle python3-image python3-io python3-json python3-logging python3-mailbox python3-math \
@@ -25,6 +25,10 @@ python3-smtpd python3-sqlite3 python3-stringold python3-syslog python3-terminal 
 python3-typing python3-unittest python3-unixadmin python3-venv python3-xml python3-xmlrpc libpython3 libpython3-staticdev \
 python3-staticdev python3-dev python3-doc python3-locale python3 python3-misc python3-man libpython3.10-1.0 libpython3.10-staticdev"
 
+FILES:python3-core = " /usr/bin /usr/bin/python3 "
+PKG:python3-core = "python3-minimal"
+
+FILES:${UPN}:remove = " /usr/bin /usr/bin/* "
 
 do_install:append() {
         mkdir -p ${D}${libdir}/python-sysconfigdata
@@ -38,6 +42,12 @@ do_install:append() {
                 -e "/^ 'INCLDIRSTOMAKE'/{N; s,/usr/include,${STAGING_INCDIR},g}" \
                 -e "/^ 'INCLUDEPY'/s,/usr/include,${STAGING_INCDIR},g" \
                 ${D}${libdir}/python-sysconfigdata/_sysconfigdata.py
+
+        # rename python3.10 to python3 for QA check in yocto
+        if [ -f "${D}/usr/bin/python3" ]; then
+            rm ${D}/usr/bin/python3 -f
+            cp ${D}/usr/bin/python3.10 ${D}/usr/bin/python3
+        fi
 }
 
 PACKAGES += "python3-core python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \
@@ -59,7 +69,7 @@ ALLOW_EMPTY_python3-audio = "1"
 ALLOW_EMPTY_python3-codecs = "1"
 ALLOW_EMPTY_python3-compile = "1"
 ALLOW_EMPTY_python3-compression = "1"
-ALLOW_EMPTY_python3-core = "1"
+#ALLOW_EMPTY_python3-core = "1"
 ALLOW_EMPTY_python3-crypt = "1"
 ALLOW_EMPTY_python3-ctypes = "1"
 ALLOW_EMPTY_python3-curses = "1"
