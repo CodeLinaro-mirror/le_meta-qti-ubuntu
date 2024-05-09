@@ -451,12 +451,12 @@ do_fix_oe_depends() {
     cat ${IMAGE_ROOTFS}/var/lib/dpkg/status | while read line
     do
       let i+=1
-      if [[ "$line" == Depends:* && "$line" != "Depends: libc6 (>= 2.27)" ]];then
+      if [[ "$line" == Depends:* && "$line" != "Depends: libc6 (>= 2.35)" ]];then
           j=$i
       elif [[ "$line" == Package:* ]];then
           j=0
       elif [[ "$line" == OE:* && "$j" != 0 ]];then
-         sed -in "${j}c Depends: libc6 (>= 2.27)" ${IMAGE_ROOTFS}/var/lib/dpkg/status
+         sed -in "${j}c Depends: libc6 (>= 2.35)" ${IMAGE_ROOTFS}/var/lib/dpkg/status
       fi
     done
 }
