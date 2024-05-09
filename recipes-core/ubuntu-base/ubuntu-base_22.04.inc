@@ -48,6 +48,8 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	iperf \
 	iperf3 \
 	rfkill \
+	libterm-readkey-perl \
+	perl \
 "
 
 UBUN_DEBUG_PACKAGES = " \
