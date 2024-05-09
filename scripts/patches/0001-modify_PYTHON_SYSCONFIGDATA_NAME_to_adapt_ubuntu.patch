@@ -1,0 +1,37 @@
+From cbcc71153df05fd5d6a78a309f9f427d350dcc11 Mon Sep 17 00:00:00 2001
+From: chenghen <quic_chenghen@quicinc.com>
+Date: Mon, 6 May 2024 09:52:12 +0800
+Subject: [PATCH] modify_PYTHON_SYSCONFIGDATA_NAME_to_adapt_ubuntu
+
+Change-Id: I1f89277b3d0f9f361fb619af1a6f77197d60729e
+Signed-off-by: chenghen <quic_chenghen@quicinc.com>
+---
+ meta/classes/python3targetconfig.bbclass | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/meta/classes/python3targetconfig.bbclass b/meta/classes/python3targetconfig.bbclass
+index 2476858cae..366d30d4d4 100644
+--- a/meta/classes/python3targetconfig.bbclass
++++ b/meta/classes/python3targetconfig.bbclass
+@@ -5,15 +5,15 @@ EXTRA_PYTHON_DEPENDS:class-target = "python3"
+ DEPENDS:append = " ${EXTRA_PYTHON_DEPENDS}"
+ 
+ do_configure:prepend:class-target() {
+-        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata"
++        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata__linux_aarch64-linux-gnu"
+ }
+ 
+ do_compile:prepend:class-target() {
+-        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata"
++        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata__linux_aarch64-linux-gnu"
+ }
+ 
+ do_install:prepend:class-target() {
+-        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata"
++        export _PYTHON_SYSCONFIGDATA_NAME="_sysconfigdata__linux_aarch64-linux-gnu"
+ }
+ 
+ do_configure:prepend:class-nativesdk() {
+-- 
+2.34.1
+
