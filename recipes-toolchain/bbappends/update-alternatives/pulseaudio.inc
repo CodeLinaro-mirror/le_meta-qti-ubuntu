@@ -161,7 +161,7 @@ ALTERNATIVE_LINK_NAME[analog-output-speaker-always.conf] = "/usr/share/pulseaudi
 ALTERNATIVE_PRIORITY:pulseaudio-server = "100"
 
 # set update-alternatives register name for "pulseaudio-server" package
-ALTERNATIVE:pulseaudio-server = "pulseaudio-system.conf daemon.conf default.pa system.pa pulseaudio.service 90-pulseaudio.rules pactl pulseaudio pulseaudio-x11.service pulseaudio.service pulseaudio.socket"
+ALTERNATIVE:pulseaudio-server = "pulseaudio-system.conf daemon.conf default.pa system.pa pulseaudio.service 90-pulseaudio.rules pactl pulseaudio pulseaudio-x11.service pulseaudio.socket"
 
 # set update-alternatives symbolic link path or real target path for "pulseaudio-server" package
 ALTERNATIVE_LINK_NAME[pulseaudio.socket] = "/usr/lib/systemd/user/pulseaudio.socket"
