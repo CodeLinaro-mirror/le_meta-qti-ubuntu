@@ -147,10 +147,10 @@ ubuntu_post_install() {
 }
 
 restore_sourcelist() {
-	if [ -e "${TMP_WKDIR}/etc/apt/sources.list_backup" ];then
-	    mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
-#	    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
-	fi
+    if [ -e "${TMP_WKDIR}/etc/apt/sources.list_backup" ];then
+        mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
+        bbwarn "Restore ${TMP_WKDIR}/etc/apt/sources.list to default"
+    fi
 }
 
 get_rootfs_packages () {
@@ -196,20 +196,19 @@ do_create_the_links() {
 
 
 humanity_theme_install() {
-	set +e
-	fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
-	exitcode=$?
-	flag=0
-	while [[ "$exitcode" != "0" && "${flag}" -le "3" ]]; do
-		echo "humanity-icon-theme package install failed"
-		echo "re-try count: ${flag}"
-		((flag++));
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get clean"
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
-		exitcode=$?
-	done
-	set -e
+    set +e
+    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
+    exitcode=$?
+    flag=0
+    while [[ "$exitcode" != "0" && "${flag}" -le "3" ]]; do
+        echo "humanity-icon-theme package install failed"
+        echo "re-try count: ${flag}"
+        ((flag++));
+        recover_dpkg_interrupt
+        exitcode=$?
+        bbwarn "Detect dpkg interrupt and recover ret=${exitcode}"
+    done
+    set -e
 }
 
 apt_update() {
@@ -264,6 +263,7 @@ addtask do_ubuntu_unpack before do_ubuntu_basic_configure after do_unpack
 
 do_ubuntu_basic_configure[network] = "1"
 do_ubuntu_install[network] = "1"
+
 
 do_ubuntu_basic_configure(){
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
@@ -332,4 +332,12 @@ addtask do_ubuntu_install after do_compile before do_install
 do_install() {
 	install -d ${D}${datadir}
 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
+}
+
+recover_dpkg_interrupt() {
+    rm -rf ${TMP_WKDIR}/*
+    fakeroot tar xz --no-same-owner -f ${DL_DIR}/${UBUNTU_BASE_TAR} -C ${TMP_WKDIR}
+    get_rootfs_packages
+    do_ubuntu_basic_configure
+    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
 }
