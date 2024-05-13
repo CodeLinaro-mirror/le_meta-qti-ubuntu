@@ -4,6 +4,10 @@ LICENSE_libboost-dev = "MIT"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/boost-defaults/libboost-dev_1.74.0.3ubuntu7_arm64.deb;name=libboost-dev'
 SRC_URI[libboost-dev.md5sum] = "d424fb0102162eab3d7c8fe1d3d1053c"
 
+LICENSE_libboost1.74-dev = "BSL-1.0"
+SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/b/boost1.74/libboost1.74-dev_1.74.0-14ubuntu3_arm64.deb;name=libboost1.74-dev'
+SRC_URI[libboost1.74-dev.md5sum] = "03e2d95b0e9466d46d076113d2b70e62"
+
 LICENSE_libboost-wave1.74-dev = "BSL-1.0"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/universe/b/boost1.74/libboost-wave1.74-dev_1.74.0-14ubuntu3_arm64.deb;name=libboost-wave1.74-dev'
 SRC_URI[libboost-wave1.74-dev.md5sum] = "721d1c8fca611ee6209e0940abe63097"
