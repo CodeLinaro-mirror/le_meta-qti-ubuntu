@@ -9,10 +9,14 @@ LICENSE = "BSD-3-clause"
 
 DEPENDS += "gcc-runtime libgcc "
 
-PROVIDES += "openblas"
+# openblas would provide by openblas-ubuntu
+#PROVIDES += "openblas"
 
 do_install:append(){
-
-	mv ${D}/usr/lib/aarch64-linux-gnu/blas/* ${D}/usr/lib/aarch64-linux-gnu/
-	mv ${D}/usr/lib/aarch64-linux-gnu/lapack/* ${D}/usr/lib/aarch64-linux-gnu/
+    # commnent by prevent package conflict with openblas-ubuntu
+    #mv ${D}/usr/lib/aarch64-linux-gnu/blas/* ${D}/usr/lib/aarch64-linux-gnu/
+    #mv ${D}/usr/lib/aarch64-linux-gnu/lapack/* ${D}/usr/lib/aarch64-linux-gnu/
 }
+
+
+PRIVATE_LIBS = " liblapack.so.3 "
