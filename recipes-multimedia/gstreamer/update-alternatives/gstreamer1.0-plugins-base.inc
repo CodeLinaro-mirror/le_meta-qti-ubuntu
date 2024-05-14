@@ -163,4 +163,4 @@ ALTERNATIVE_LINK_NAME[libgsttag-1.0.so.0] = "/usr/lib/aarch64-linux-gnu/libgstta
 QTI_SEPECIFIC_LINK[libgstvideo-1.0.so.0] = "/usr/lib/libgstvideo-1.0.so.0"
 ALTERNATIVE_LINK_NAME[libgstvideo-1.0.so.0] = "/usr/lib/aarch64-linux-gnu/libgstvideo-1.0.so.0"
 
-ALTERNATIVE_LINK_NAME[license-translations.dict] = "/usr/share/gst-plugins-base/license-translations.dict"
+ALTERNATIVE_LINK_NAME[license-translations.dict] = "/usr/share/gst-plugins-base/1.0/license-translations.dict"
