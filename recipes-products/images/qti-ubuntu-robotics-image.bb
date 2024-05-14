@@ -80,4 +80,5 @@ CORE_IMAGE_BASE_INSTALL:remove:kalama = " \
 
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         packagegroup-qti-gst \
+        packagegroup-qti-ml \
 "
