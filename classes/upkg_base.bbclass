@@ -134,4 +134,3 @@ python do_fix_symlink(){
             os.symlink(rel_symlink, src_abs_path)
 }
 addtask fix_symlink after do_compile before do_install
-
