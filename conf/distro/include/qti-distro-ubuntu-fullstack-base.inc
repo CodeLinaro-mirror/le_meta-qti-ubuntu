@@ -94,6 +94,7 @@ DISTRO_FEATURES:append = " \
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
 # ros2:              Support ROS2
 # ros2-humble:       Support ROS2-humble
+# qti-uvc:           Support QTI UVC solution
 
 DISTRO_FEATURES:append = " \
     qti-audio \
@@ -115,6 +116,7 @@ DISTRO_FEATURES:append = " \
     qti-ab-boot \
     ros2 \
     ros2-humble \
+    qti-uvc \
     "
 
 ## bootfs parameter ##
