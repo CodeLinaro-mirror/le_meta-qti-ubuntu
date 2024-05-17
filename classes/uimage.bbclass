@@ -67,7 +67,7 @@ IMAGE_INSTALL_ATTEMPTONLY[type] = "list"
 # to ensure dependencies are not messed up in case package is absent.
 PACKAGE_INSTALL_ATTEMPTONLY = "${IMAGE_INSTALL_ATTEMPTONLY} ${FEATURE_INSTALL_OPTIONAL}"
 
-MACHINE_FSCONFIG_SEARCH_PATH = "${TOPDIR}/../poky/meta-qti-ubuntu/conf/machine/fsconfig/${MACHINE}"
+MACHINE_FSCONFIG_SEARCH_PATH = "${COREBASE}/meta-qti-ubuntu/conf/machine/fsconfig/${MACHINE}"
 
 IMAGE_LINGUAS = ""
 
@@ -249,7 +249,7 @@ do_unpack_ubuntu_base(){
 }
 addtask do_unpack_ubuntu_base after do_prepare_recipe_sysroot before do_rootfs
 
-MACHINE_PARTITION_CONF_SEARCH_PATH = "${TOPDIR}/../poky/meta-qti-ubuntu/conf/machine/partition"
+MACHINE_PARTITION_CONF_SEARCH_PATH = "${COREBASE}/meta-qti-ubuntu/conf/machine/partition"
 MACHINE_PARTITION_CONF_FULL_PATH = "${MACHINE_PARTITION_CONF_SEARCH_PATH}/${MACHINE_PARTITION_CONF}"
 
 # generate partitions artifact in an image-specific folder since they include
