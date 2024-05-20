@@ -393,3 +393,9 @@ UBUN_DEPENDENCES +=  " \
 libbsd-dev \
 libbsd0 \
 "
+
+#Package Required by yaml-cpp-ubuntu
+UBUN_DEPENDENCES +=  " \
+libyaml-cpp-dev \
+libyaml-cpp0.7 \
+"
