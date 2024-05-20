@@ -41,7 +41,7 @@ PKG:${UPN} = "libc6-dev"
 
 do_install() {
     cp -r ${DEBOUT}/* ${D}/
-    bbwarn "do_install *****************************fuck************ "
+    bbnote "do_install: remove the used file "
     if [ -d ${D}/${exec_prefix}/${UBUN_TARGET_SYS}/include ];then
         rm -rf ${D}/${exec_prefix}/${UBUN_TARGET_SYS}/include
         install -d ${D}${includedir}
