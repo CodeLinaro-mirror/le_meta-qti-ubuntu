@@ -23,6 +23,7 @@ do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
 do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR} ${OTA_OSS}"
 do_ubuntu_install[postfuncs] = "restore_sourcelist fix_symlink ubuntu_post_install"
+do_ubuntu_install[network] = "1"
 
 ## In chroot environment, when creates a link pointing to a absolute path, the chroot
 ## directory is prepended to it.
