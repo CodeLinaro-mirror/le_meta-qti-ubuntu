@@ -74,6 +74,7 @@ UBUN_MULTIMEDIA_PACKAGES = " \
 	libspeex1 \
 	libspeex-dev \
 	linux-libc-dev \
+	libopencv-dev \
 "
 
 # gcc-runtime-ubuntu
