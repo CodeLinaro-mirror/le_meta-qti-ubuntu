@@ -387,3 +387,9 @@ UBUN_DEPENDENCES +=  " \
 UBUN_DEPENDENCES +=  " \
     python3-zipp \ 
 "
+
+#Package Required by libbsd-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbsd-dev \
+libbsd0 \
+"
