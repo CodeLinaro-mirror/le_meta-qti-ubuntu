@@ -20,6 +20,7 @@ do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
 do_ubuntu_install[dirs] += "${TMP_WKDIR}"
 do_ubuntu_install[postfuncs] = "fix_symlink ubuntu_post_install"
+do_ubuntu_install[network] = "1"
 
 ## In chroot environment, when creates a link pointing to a absolute path, the chroot
 ## directory is prepended to it.
