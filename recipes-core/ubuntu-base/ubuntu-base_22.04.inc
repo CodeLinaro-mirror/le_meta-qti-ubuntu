@@ -422,3 +422,9 @@ libgstreamer-plugins-bad1.0-0 \
 libgstreamer-plugins-bad1.0-dev \
 libgstrtspserver-1.0-dev \
 "
+
+# libgpiod-ubuntu
+UBUN_DEPENDENCES += " \
+	libgpiod2 \
+	libgpiod-dev \
+"

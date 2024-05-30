@@ -346,3 +346,4 @@ PREFERRED_PROVIDER_python3-importlib-metadata = "python3-importlib-metadata-ubun
 PREFERRED_PROVIDER_python3-zipp = "python3-zipp-ubuntu"
 PREFERRED_PROVIDER_libbsd = "libbsd-ubuntu"
 PREFERRED_PROVIDER_yaml-cpp = "yaml-cpp-ubuntu"
+PREFERRED_PROVIDER_libgpiod = "libgpiod-ubuntu"
