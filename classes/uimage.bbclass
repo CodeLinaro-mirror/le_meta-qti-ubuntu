@@ -366,34 +366,12 @@ do_enable_adb_root() {
 ########### after do_rootfs: do_deb ############
 ######### generate kernel module deb ###########
 ################################################
-MODULE_DEB = "${DEPLOY_DIR_IMAGE}/${MACHINE}-module-deb"
 QTI_DEB = "${DEPLOY_DIR_IMAGE}/${MACHINE}-qti-deb"
 OSS_DEB = "${DEPLOY_DIR_IMAGE}/OSS"
 ALL_DEB = "${DEPLOY_DIR_IMAGE}/../../deb"
 
+
 do_deb() {
-   #Copy the ko module
-   cd ${IMAGE_ROOTFS}/
-   if [ -d "${IMAGE_ROOTFS}/lib/modules/5.4.161/extra" ];then
-      cp --parents -vr lib/modules/5.4*/extra ${MODULE_DEB}/
-   fi
-
-   #Generate the control file which is used for DEBIAN
-   touch ${MODULE_DEB}/DEBIAN/control
-   chmod 0755 ${MODULE_DEB}/DEBIAN/control  
-   echo Package: ${MACHINE}-module-deb.deb >> ${MODULE_DEB}/DEBIAN/control
-   echo Version: 4.20-r0 >> ${MODULE_DEB}/DEBIAN/control
-   echo Section: Software >> ${MODULE_DEB}/DEBIAN/control
-   echo Priority: optional >> ${MODULE_DEB}/DEBIAN/control
-   echo Architecture: arm64 >> ${MODULE_DEB}/DEBIAN/control
-   echo Maintainer: OE-Core >> ${MODULE_DEB}/DEBIAN/control
-   echo Description: ubuntu_module_debs >> ${MODULE_DEB}/DEBIAN/control
-   echo  >> ${MODULE_DEB}/DEBIAN/control
-
-   dpkg -b ${MODULE_DEB} ${QTI_DEB}/MODULE/${MACHINE}-module-deb.deb
-
-   #Filter the QTI packages and copy to qti-deb
-
    cd ${QTI_DEB}/
    cp ${IMAGE_ROOTFS}/var/lib/dpkg/status status
 
@@ -419,13 +397,9 @@ do_deb() {
    do
     find ${ALL_DEB} -type f -name ${name}_* | xargs cp -t ${QTI_DEB}/QTI
    done
-
-   rm -rf ${QTI_DEB}/QTI/*-dbg_*.deb
 }
 
 #Create directory for module deb packages.
-do_deb[cleandirs] += "${MODULE_DEB}"
-do_deb[cleandirs] += "${MODULE_DEB}/DEBIAN"
 do_deb[cleandirs] += "${QTI_DEB}"
 do_deb[cleandirs] += "${OSS_DEB}"
 do_deb[cleandirs] += "${QTI_DEB}/QTI"
