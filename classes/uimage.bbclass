@@ -477,6 +477,9 @@ EOF
     cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/dma_heap.rules << EOF
 SUBSYSTEM=="dma_heap", KERNEL=="qcom,system", GROUP="system", MODE="0640"
 EOF
+    cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/render.rules << EOF
+SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="render", MODE="0666"
+EOF
     # fix issue that fails to reboot due to tty driver hangs
     rm -rf ${IMAGE_ROOTFS}/sbin/reboot
     cat > ${IMAGE_ROOTFS}/sbin/reboot << EOF
