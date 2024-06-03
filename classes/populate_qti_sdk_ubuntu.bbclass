@@ -36,6 +36,10 @@
 
 inherit populate_sdk_ext
 
+# limit scope of TOOLCHAIN_HOST_TASK&TOOLCHAIN_TARGET_TASK for ESDK/ESDK
+# fix the compilation issues of buildtools-tarball install TOOLCHAIN_TARGET_TASK
+require ${COREBASE}/meta-qti-ubuntu/conf/distro/include/qti-robotics-sdk.inc
+
 COPY_DIRECTORY_TREE = "${COREBASE}/meta-qti-bsp/files/copy_directory_tree.sh"
 
 python copy_buildsystem:append() {
