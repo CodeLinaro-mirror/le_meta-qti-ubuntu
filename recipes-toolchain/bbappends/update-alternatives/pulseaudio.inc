@@ -53,7 +53,7 @@ ALTERNATIVE_LINK_NAME[parecord] = "/usr/bin/parecord"
 ALTERNATIVE_PRIORITY:pulseaudio-module-alsa-card = "100"
 
 # set update-alternatives register name for "pulseaudio-module-alsa-card" package
-ALTERNATIVE:pulseaudio-module-alsa-card = "hdmi-output-0.conf native-instruments-traktor-audio2.conf analog-input-tvtuner.conf default.conf hdmi-output-7.conf force-speaker.conf sb-omni-surround-5.1.conf hdmi-output-5.conf analog-output-headphones-2.conf analog-input-internal-mic.conf native-instruments-traktor-audio6.conf native-instruments-traktorkontrol-s4.conf analog-input-headphone-mic.conf hdmi-output-2.conf analog-output-mono.conf hdmi-output-4.conf analog-input-internal-mic-always.conf analog-input-linein.conf native-instruments-korecontroller.conf native-instruments-traktor-audio10.conf analog-input-mic.conf analog-input-mic-line.conf iec958-stereo-output.conf analog-input-video.conf maudio-fasttrack-pro.conf hdmi-output-1.conf force-speaker-and-int-mic.conf analog-output-headphones.conf analog-output-speaker-always.conf analog-input-dock-mic.conf analog-input-headset-mic.conf native-instruments-audio8dj.conf analog-input-aux.conf analog-input-front-mic.conf dell-dock-tb16-usb-audio.conf analog-input-mic.conf.common hdmi-output-3.conf analog-output-lineout.conf iec958-stereo-input.conf analog-input-rear-mic.conf analog-output.conf.common kinect-audio.conf native-instruments-audio4dj.conf analog-output-speaker.conf analog-input.conf analog-input.conf.common analog-input-fm.conf cmedia-high-speed-true-hdaudio.conf analog-output.conf hdmi-output-6.conf"
+ALTERNATIVE:pulseaudio-module-alsa-card = "hdmi-output-0.conf native-instruments-traktor-audio2.conf analog-input-tvtuner.conf default.conf hdmi-output-7.conf force-speaker.conf sb-omni-surround-5.1.conf hdmi-output-5.conf analog-output-headphones-2.conf analog-input-internal-mic.conf native-instruments-traktor-audio6.conf native-instruments-traktorkontrol-s4.conf analog-input-headphone-mic.conf hdmi-output-2.conf analog-output-mono.conf hdmi-output-4.conf analog-input-internal-mic-always.conf analog-input-linein.conf native-instruments-korecontroller.conf native-instruments-traktor-audio10.conf analog-input-mic.conf analog-input-mic-line.conf iec958-stereo-output.conf analog-input-video.conf maudio-fasttrack-pro.conf hdmi-output-1.conf force-speaker-and-int-mic.conf analog-output-headphones.conf analog-output-speaker-always.conf analog-input-dock-mic.conf analog-input-headset-mic.conf native-instruments-audio8dj.conf analog-input-aux.conf analog-input-front-mic.conf dell-dock-tb16-usb-audio.conf analog-input-mic.conf.common hdmi-output-3.conf analog-output-lineout.conf iec958-stereo-input.conf analog-input-rear-mic.conf analog-output.conf.common kinect-audio.conf native-instruments-audio4dj.conf analog-output-speaker.conf analog-input.conf analog-input.conf.common analog-input-fm.conf cmedia-high-speed-true-hdaudio.conf analog-output.conf hdmi-output-6.conf analog-output-chat.conf hdmi-output-10.conf hdmi-output-8.conf hdmi-output-9.conf steelseries-arctis-output-chat-common.conf steelseries-arctis-output-game-common.conf usb-gaming-headset-input.conf usb-gaming-headset-output-mono.conf usb-gaming-headset-output-stereo.conf virtual-surround-7.1.conf audigy.conf hp-tbt-dock-120w-g2.conf hp-tbt-dock-audio-module.conf native-instruments-komplete-audio6.conf sennheiser-gsx.conf simple-headphones-mic.conf steelseries-arctis-common-usb-audio.conf usb-gaming-headset.conf"
 
 # set update-alternatives symbolic link path or real target path for "pulseaudio-module-alsa-card" package
 
@@ -156,6 +156,42 @@ ALTERNATIVE_LINK_NAME[analog-input-dock-mic.conf] = "/usr/share/pulseaudio/alsa-
 ALTERNATIVE_LINK_NAME[analog-input-mic-line.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/analog-input-mic-line.conf"
 
 ALTERNATIVE_LINK_NAME[analog-output-speaker-always.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/analog-output-speaker-always.conf"
+
+ALTERNATIVE_LINK_NAME[analog-output-chat.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/analog-output-chat.conf"
+
+ALTERNATIVE_LINK_NAME[hdmi-output-10.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/hdmi-output-10.conf"
+
+ALTERNATIVE_LINK_NAME[hdmi-output-8.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/hdmi-output-8.conf"
+
+ALTERNATIVE_LINK_NAME[hdmi-output-9.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/hdmi-output-9.conf"
+
+ALTERNATIVE_LINK_NAME[steelseries-arctis-output-chat-common.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/steelseries-arctis-output-chat-common.conf"
+
+ALTERNATIVE_LINK_NAME[steelseries-arctis-output-game-common.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/steelseries-arctis-output-game-common.conf"
+
+ALTERNATIVE_LINK_NAME[usb-gaming-headset-input.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/usb-gaming-headset-input.conf"
+
+ALTERNATIVE_LINK_NAME[usb-gaming-headset-output-mono.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/usb-gaming-headset-output-mono.conf"
+
+ALTERNATIVE_LINK_NAME[usb-gaming-headset-output-stereo.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/usb-gaming-headset-output-stereo.conf"
+
+ALTERNATIVE_LINK_NAME[virtual-surround-7.1.conf] = "/usr/share/pulseaudio/alsa-mixer/paths/virtual-surround-7.1.conf"
+
+ALTERNATIVE_LINK_NAME[audigy.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/audigy.conf"
+
+ALTERNATIVE_LINK_NAME[hp-tbt-dock-120w-g2.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/hp-tbt-dock-120w-g2.conf"
+
+ALTERNATIVE_LINK_NAME[hp-tbt-dock-audio-module.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/hp-tbt-dock-audio-module.conf"
+
+ALTERNATIVE_LINK_NAME[native-instruments-komplete-audio6.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/native-instruments-komplete-audio6.conf"
+
+ALTERNATIVE_LINK_NAME[sennheiser-gsx.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/sennheiser-gsx.conf"
+
+ALTERNATIVE_LINK_NAME[simple-headphones-mic.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/simple-headphones-mic.conf"
+
+ALTERNATIVE_LINK_NAME[steelseries-arctis-common-usb-audio.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/steelseries-arctis-common-usb-audio.conf"
+
+ALTERNATIVE_LINK_NAME[usb-gaming-headset.conf] = "/usr/share/pulseaudio/alsa-mixer/profile-sets/usb-gaming-headset.conf"
 
 # set update-alternatives priority for "pulseaudio-server" package
 ALTERNATIVE_PRIORITY:pulseaudio-server = "100"

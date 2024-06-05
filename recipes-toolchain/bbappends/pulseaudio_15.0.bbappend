@@ -16,6 +16,10 @@ INSANE_SKIP:${PN} += "installed-vs-shipped"
 
 EXTRA_OECONF += "--disable-effect-trumpet"
 
+PACKAGES:prepend = " \
+	      pulseaudio-module-alsa-card \
+	      "
+
 # PACKAGES:prepend = " \
 #             pulseaudio-lib-alsa-util pulseaudio-lib-cli pulseaudio-lib-protocol-cli pulseaudio-lib-protocol-native \
 #             pulseaudio-module-alsa-card pulseaudio-module-role-ducking pulseaudio-module-detect pulseaudio-module-augment-properties \
