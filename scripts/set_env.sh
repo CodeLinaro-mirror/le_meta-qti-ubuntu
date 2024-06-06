@@ -56,11 +56,13 @@
 #apply patches
 cd ${WS}/poky
 
-for patchfile in $(cat meta-qti-ubuntu/scripts/patches/series); do
+if [[ "${DISTRO}" == *"ubuntu"* ]]; then
+    for patchfile in $(cat meta-qti-ubuntu/scripts/patches/series); do
         patch -p1 -N --dry-run --silent < ${WS}/poky/meta-qti-ubuntu/scripts/patches/$patchfile > /dev/null 2>&1
         # sucessful dryrun sets exit status of last command ($?) to 0
         if [ $? -eq 0 ]; then
             #apply the patch
             patch -p1 -N --silent < ${WS}/poky/meta-qti-ubuntu/scripts/patches/$patchfile > /dev/null 2>&1
         fi
-done
+    done
+fi
