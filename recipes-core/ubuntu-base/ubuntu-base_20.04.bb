@@ -144,7 +144,7 @@ ubuntu_post_install() {
 	fakeroot tar -cpzf ${UBUNTU_BASE_TAR} --exclude=./${UBUNTU_BASE_TAR} --one-file-system ./
 	popd
 	mkdir -p ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done
-	cp -n ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
+	cp ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
 
 	# cache deb files fetched from apt to DL_DIR
 	mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
