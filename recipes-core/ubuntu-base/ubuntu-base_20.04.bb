@@ -144,7 +144,11 @@ ubuntu_post_install() {
 	fakeroot tar -cpzf ${UBUNTU_BASE_TAR} --exclude=./${UBUNTU_BASE_TAR} --one-file-system ./
 	popd
 	mkdir -p ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done
-	cp ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
+	cp -n ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
+
+	# cache deb files fetched from apt to DL_DIR
+	mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
+	cp -n ${TMP_WKDIR}/var/cache/apt/archives/*.deb ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/
 }
 
 restore_sourcelist() {
@@ -255,6 +259,15 @@ do_ubuntu_unpack() {
         fakeroot tar xz --no-same-owner -f ${DL_DIR}/${UBUNTU_BASE_TAR} -C ${TMP_WKDIR}
         if [ ${cache_avaliable} -eq 1 ]; then
                 find ${DEB_CACHE_DIR} -maxdepth 1 -name "*.deb" | xargs -n10 -i cp {} ${TMP_WKDIR}/var/cache/apt/archives/
+        fi
+
+        ## copy oe_filer debs cache if exists to enhance build stability on server
+        if [ -n "$(echo ${SOURCE_MIRROR_URL} | grep file:/// | grep oe_filer)" ] && [ ${cache_avaliable} -eq 0 ]; then
+                LOCAL_SOURCE_MIRROR_PATH="$(echo ${SOURCE_MIRROR_URL} | sed 's/^file:\/\///')"
+                if [ -e "${LOCAL_SOURCE_MIRROR_PATH}/cache_apt_archives" ]; then
+                        cp -n ${LOCAL_SOURCE_MIRROR_PATH}/cache_apt_archives/*.deb ${TMP_WKDIR}/var/cache/apt/archives/
+                        bbnote "copied deb files from oe_filer:$(ls -l ${TMP_WKDIR}/var/cache/apt/archives/)"
+                fi
         fi
 
         get_rootfs_packages
