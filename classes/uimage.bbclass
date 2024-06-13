@@ -336,9 +336,6 @@ do_ubuntu_rootfs(){
     # Disable hostapd by default
     ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/hostapd.service
 
-    # Disable init-mss
-    ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/init_sys_mss.service
-
     install -d 0644 ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires
     ln -sf /usr/lib/systemd/system/bt_firmware-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/bt_firmware-mount.service
     ln -sf /usr/lib/systemd/system/dsp-mount.service ${IMAGE_ROOTFS}/usr/lib/systemd/system/local-fs.target.requires/dsp-mount.service
