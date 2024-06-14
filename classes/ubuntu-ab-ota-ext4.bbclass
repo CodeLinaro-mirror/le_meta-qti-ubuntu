@@ -5,6 +5,7 @@
 # add the MACHINE name to this list.
 # This is the "only" list that will control whether
 # OTA upgrade will be supported on a target.
+inherit linux-kernel-base
 
 IS_OTA_SUPPORTED = "${@bb.utils.contains('COMBINED_FEATURES', 'qti-ab-boot', 'True', 'False', d)}"
 CORE_IMAGE_EXTRA_INSTALL += "${@bb.utils.contains('COMBINED_FEATURES', 'qti-ab-boot', 'recovery-ab', '', d)}"
@@ -26,6 +27,8 @@ OTA_INCREMENTAL_UPDATE_EXT4_PATH = "${DEPLOY_DIR_IMAGE}/${IMAGE_BASENAME}/${OTA_
 MACHINE_FILESMAP_SEARCH_PATH = "${COREBASE}/meta-qti-ubuntu/conf/machine/filesmap"
 MACHINE_FILESMAP_FULL_PATH = "${MACHINE_FILESMAP_SEARCH_PATH}/${MACHINE_FILESMAP_CONF}"
 
+KERNEL_VERSION = "${@get_kernelversion_file("${STAGING_KERNEL_BUILDDIR}")}"
+
 #Create directory structure for targetfiles.zip
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/BOOTABLE_IMAGES"
@@ -40,10 +43,14 @@ do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DTBO"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/OSS"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI"
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DEBIAN"
+do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/KMD_INFO"
+do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/KMD_INFO/DEBIAN"
+do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/"
 
 # Create this folder just for saving file_contexts(SElinux security context file),
 # It will be used to generate OTA packages when selinux_fc is set.
 do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/BOOT/RAMDISK"
+MODULE_DEB = "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/KMD_INFO"
 
 # recovery rootfs is required for generating OTA files.
 # Wait till all tasks of machine-recovery-image complete.
@@ -51,9 +58,40 @@ do_recovery_ext4[cleandirs] += "${OTA_TARGET_IMAGE_ROOTFS_EXT4}/BOOT/RAMDISK"
 do_recovery_ext4() {
     echo "base image rootfs: ${IMAGE_ROOTFS}"
 
-    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DEBIAN
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/BOOTABLE_IMAGES
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DATA
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/META
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/OTA
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/RECOVERY
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/SYSTEM
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/RADIO
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/IMAGES
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DTBO
     mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI
     mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/OSS
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/DEBIAN
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/KMD_INFO
+    mkdir -p ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/KMD_INFO/DEBIAN
+
+    #Copy the kmd info
+    if [ -d "${IMAGE_ROOTFS}/usr/lib/modules/${KERNEL_VERSION}" ];then
+        mkdir -p ${MODULE_DEB}/lib/modules/${KERNEL_VERSION}
+        cp -rf ${IMAGE_ROOTFS}/usr/lib/modules/${KERNEL_VERSION}/modules.* ${MODULE_DEB}/lib/modules/${KERNEL_VERSION}/
+    fi
+
+    #Generate the control file which is used for DEBIAN
+    touch ${MODULE_DEB}/DEBIAN/control
+    chmod 0755 ${MODULE_DEB}/DEBIAN/control
+    echo Package: ${MACHINE}-module-deb.deb >> ${MODULE_DEB}/DEBIAN/control
+    echo Version: 5.15-r0 >> ${MODULE_DEB}/DEBIAN/control
+    echo Section: Software >> ${MODULE_DEB}/DEBIAN/control
+    echo Priority: optional >> ${MODULE_DEB}/DEBIAN/control
+    echo Architecture: arm64 >> ${MODULE_DEB}/DEBIAN/control
+    echo Maintainer: OE-Core >> ${MODULE_DEB}/DEBIAN/control
+    echo Description: ubuntu_module_debs >> ${MODULE_DEB}/DEBIAN/control
+    echo >> ${MODULE_DEB}/DEBIAN/control
+
+    dpkg -b ${MODULE_DEB} ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI/${MACHINE}-module-deb.deb
 
     #Gain the QTI debs list
     cat ${IMAGE_ROOTFS}/var/lib/dpkg/status | grep -E "Package:|Maintainer:"  > ${OTA_TARGET_IMAGE_ROOTFS_EXT4}/QTI/qti_deb
