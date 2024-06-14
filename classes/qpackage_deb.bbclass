@@ -256,7 +256,7 @@ def deb_write_pkg(pkg, d):
         # For example: Depends: adsprpc (>= git)  --->  Depends: adsprpc (>= 0)
         if rdepends:
             qrdepends = bb.utils.join_deps(rdepends)
-            qrdepends = qrdepends.replace('git', '0')
+            qrdepends = qrdepends.replace(' git', ' 0')
             ctrlfile.write("Depends: %s\n" % qrdepends)
         if rsuggests:
             ctrlfile.write("Suggests: %s\n" % bb.utils.join_deps(rsuggests))
@@ -352,3 +352,15 @@ PACKAGEINDEXDEPS += "dpkg-native:do_populate_sysroot"
 PACKAGEINDEXDEPS += "apt-native:do_populate_sysroot"
 
 do_build[recrdeptask] += "do_package_write_deb"
+
+PACKAGE_ARCH_UBUNTU = "${@contains_substr('DISTRO','ubuntu','arm64','',d)}"
+
+def contains_substr(variable, checkvalues, truevalue, falsevalue, d):
+    distro_var = d.getVar(variable)
+    if not distro_var:
+        return falsevalue
+    distro = distro_var.split()[0]
+    if checkvalues not in distro:
+        return falsevalue
+    else:
+        return truevalue

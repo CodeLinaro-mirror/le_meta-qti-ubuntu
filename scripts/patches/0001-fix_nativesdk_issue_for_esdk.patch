@@ -1,0 +1,27 @@
+From 1099b5811adffbee324c5b80105c5ba673ef5b16 Mon Sep 17 00:00:00 2001
+From: jiafwu <quic_jiafwu@quicinc.com>
+Date: Sat, 20 Apr 2024 12:21:19 +0800
+Subject: [PATCH] fix_nativesdk_issue_for_esdk
+
+Change-Id: Idc59cd478aeabdd98b4744dd82d798a070951454
+Signed-off-by: jiafwu <quic_jiafwu@quicinc.com>
+---
+ meta/classes/update-alternatives.bbclass | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/meta/classes/update-alternatives.bbclass b/meta/classes/update-alternatives.bbclass
+index 2804299fc4..f0bb3642c0 100644
+--- a/meta/classes/update-alternatives.bbclass
++++ b/meta/classes/update-alternatives.bbclass
+@@ -93,7 +93,7 @@ def update_alternatives_enabled(d):
+     # Update Alternatives only works on target packages...
+     if bb.data.inherits_class('native', d) or \
+        bb.data.inherits_class('cross', d) or bb.data.inherits_class('crosssdk', d) or \
+-       bb.data.inherits_class('cross-canadian', d):
++       bb.data.inherits_class('cross-canadian', d) or bb.data.inherits_class('nativesdk', d):
+         return False
+ 
+     # Disable when targeting mingw32 (no target support)
+-- 
+2.34.1
+

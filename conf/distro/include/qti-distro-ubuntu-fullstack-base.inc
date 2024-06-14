@@ -49,7 +49,7 @@ GROUPADD_PARAM:${PN} += " \
 USERADD_PARAM:${PN}:append =  " -g diag -G root diag ;"
 # Sizes for EXT4 (in bytes)
 SYSTEM_SIZE_EXT4 = "102005473280"
-KERNEL_CMD_PARAMS += "apparmor=1 security=apparmor"
+KERNEL_CMD_PARAMS += "net.ifnames=0 apparmor=1 security=apparmor"
 
 ##################################################################
 # list of distro features
@@ -92,6 +92,9 @@ DISTRO_FEATURES:append = " \
 # qti-qmmf:          Support QMMF
 # qti-security:      Support QTI security solution
 # qti-mmframeworks:  Support QTI mmframeworks (synx) driver
+# ros2:              Support ROS2
+# ros2-humble:       Support ROS2-humble
+# qti-uvc:           Support QTI UVC solution
 
 DISTRO_FEATURES:append = " \
     qti-audio \
@@ -111,6 +114,9 @@ DISTRO_FEATURES:append = " \
     qti-mmframeworks \
     qti-sensors \
     qti-ab-boot \
+    ros2 \
+    ros2-humble \
+    qti-uvc \
     "
 
 ## bootfs parameter ##

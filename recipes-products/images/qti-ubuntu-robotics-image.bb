@@ -1,7 +1,4 @@
-inherit uimage extrausers
-
-#require include/mdm-ota-target-image-ubi.inc
-require include/ubuntu-ota-target-image-ext4.inc
+inherit uimage extrausers ubuntu-ab-ota-ext4 populate_qti_sdk_ubuntu
 
 #EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
@@ -17,6 +14,9 @@ CORE_IMAGE_EXTRA_INSTALL += " \
         packagegroup-android-utils \
         packagegroup-startup-scripts \
         packagegroup-support-utils \
+        depends-update \
+        update-alternatives-recovery \
+        ota-upgrade \
 "
 
 CORE_IMAGE_EXTRA_INSTALL += " \
@@ -58,6 +58,13 @@ PACKAGE_EXCLUDE += " \
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         dataipa \
         diag-reboot-app \
+        atrace \
+        perf \
+        procrank \
+"
+
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        qirp-sdk \
 "
 
 CORE_IMAGE_EXTRA_INSTALL:remove:kalama = " \
@@ -69,4 +76,14 @@ CORE_IMAGE_BASE_INSTALL:remove:kalama = " \
         shadow \
         packagegroup-core-boot \
         packagegroup-base-extended \
+"
+
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        packagegroup-qti-gst \
+        packagegroup-qti-ml \
+"
+
+# Long range Wi-Fi via M.2 PCIe interface
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        packagegroup-qti-qcawifi \
 "

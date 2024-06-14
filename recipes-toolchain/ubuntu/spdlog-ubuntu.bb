@@ -7,3 +7,5 @@ LICENSE = "Expat"
 
 
 # other configs to feed compilation
+
+DEPENDS += " fmt "

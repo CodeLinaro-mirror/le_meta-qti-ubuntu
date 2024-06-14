@@ -52,7 +52,9 @@ FILES:${UPN} = "${bindir}/* ${sbindir} ${sbindir}/* ${libexecdir}/* ${libdir}/li
             ${libdir}/cmake ${datadir}/cmake ${libdir}/* \
             ${libdir}/*.a ${base_libdir}/*.a ${libdir}/${BPN}/*.a \
             ${libdir}/${UBUNTU_TARGET_ARCH}/*.a ${base_libdir}/${UBUNTU_TARGET_ARCH}/*.a \
-            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so* /usr/${UBUNTU_TARGET_ARCH}/lib/* \"
+            ${libdir}/${UBUNTU_TARGET_ARCH}/*.so* /usr/${UBUNTU_TARGET_ARCH}/lib/* \
+            ${base_libdir}/systemd/* \
+            "
 
 FILES:${UPN}-doc = "${docdir} ${datadir}  ${mandir} ${infodir} ${datadir}/gtk-doc \
             ${datadir}/gnome/help"
@@ -132,4 +134,3 @@ python do_fix_symlink(){
             os.symlink(rel_symlink, src_abs_path)
 }
 addtask fix_symlink after do_compile before do_install
-

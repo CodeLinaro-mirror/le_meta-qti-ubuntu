@@ -43,6 +43,13 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	libxtables12 \
 	tzdata \
 	chrony \
+	libpci3 \
+	pciutils \
+	iperf \
+	iperf3 \
+	rfkill \
+	libterm-readkey-perl \
+	perl \
 "
 
 UBUN_DEBUG_PACKAGES = " \
@@ -214,7 +221,204 @@ UBUN_DEPENDENCES += " \
 	libxkbcommon-x11-0 \
 "
 
+#Package Required by libtheora-ubuntu
+UBUN_DEPENDENCES +=  " \
+	libtheora0 \
+	libtheora-dev \
+"
+
+#Package Required by ffmpeg-ubuntu
+UBUN_DEPENDENCES +=  " \
+	ffmpeg \
+	libavfilter7 \
+	libavfilter-dev \
+	libpostproc-dev \
+	libpostproc55 \
+	libavutil-dev \
+	libavutil56 \
+	libavformat-dev \
+	libavformat58 \
+	libavdevice-dev \
+	libavdevice58 \
+	libavcodec-dev \
+	libavcodec58 \
+	libswresample3 \
+	libswresample-dev \
+"
+
+#Package Required by gdk-pixbuf-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	gir1.2-gdkpixbuf-2.0 \
+	libgdk-pixbuf-2.0-0 \
+	libgdk-pixbuf2.0-bin \
+"
+
+#Package Required by orc-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	liborc-0.4.0 \
+"
+
+#Package Required by liba52-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	liba52-0.7.4 \
+"
+
+#Package Required by libdaemon-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libdaemon0 \
+"
+
+#Package Required by json-glib-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libjson-glib-1.0-0 \
+"
+
+#Package Required by taglib-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libtagc0 \
+	libtag1v5 \
+	libtag1v5-vanilla \
+"
+
+#Package Required by sbc-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libsbc1 \
+"
+
+#Package Required by libsoup-2.4-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libsoup2.4-1 \
+	gir1.2-soup-2.4 \
+	libsoup-gnome2.4-1 \
+"
+
+#Package Required by lame-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libmp3lame0 \
+"
+
+#Package Required by mpg123-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libmpg123-0 \
+"
+
+#Package Required by slang-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	libslang2 \
+"
+
+#Package Required by audit-ubuntu.bb
+UBUN_DEPENDENCES +=  " \
+	python3-audit \
+	libauparse0 \
+	libaudit1 \
+"
+
 UBUN_BASIC_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES}"
 UBUN_BASIC_PERF_PACKAGES = "${UBUN_BASIC_PACKAGES}"
 UBUN_FULLSTACK_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES} ${UBUN_PLATFORM_EXTRA_PACKAGES} ${UBUN_MULTIMEDIA_PACKAGES} ${UBUN_DEPENDENCES} ${UBUN_DEBUG_PACKAGES}"
 UBUN_FULLSTACK_PERF_PACKAGES = "${UBUN_BASIC_PACKAGES} ${UBUN_MULTIMEDIA_BASIC_PACKAFES} ${UBUN_PLATFORM_EXTRA_PACKAGES} ${UBUN_MULTIMEDIA_PACKAGES} ${UBUN_DEPENDENCES}"
+
+#Package Required by python3-setuptools-ubuntu
+UBUN_DEPENDENCES +=  " \
+	python3-setuptools \
+"
+
+#Package Required by libyaml-ubuntu
+UBUN_DEPENDENCES +=  " \
+	libyaml-dev \
+"
+
+#Package Required by python3-six-ubuntu
+UBUN_DEPENDENCES +=  " \
+	python3-six \
+"
+
+#Package Required by python3-docutils-ubuntu
+UBUN_DEPENDENCES +=  " \
+	python3-docutils \
+"
+
+#Package Required by libflann-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libflann-dev \
+    libflann1.9 \
+"
+#Package Required by libxslt-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libxslt1-dev \
+    libxslt1.1 \
+"
+
+#Package Required by libxslt-ubuntu
+UBUN_DEPENDENCES +=  " \
+    libopenblas-dev \
+    libopenblas-pthread-dev \
+    libopenblas0-pthread \
+    libopenblas0 \
+"
+
+#Package Required by python3-empy-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-empy \ 
+"
+
+#Package Required by python3-argcomplete-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-argcomplete \ 
+"
+
+#Package Required by python3-lark-parser-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-lark \ 
+"
+
+#Package Required by python3-more-itertools-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-more-itertools \ 
+"
+
+#Package Required by python3-importlib-metadata-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-importlib-metadata \ 
+"
+
+#Package Required by python3-zipp-ubuntu
+UBUN_DEPENDENCES +=  " \
+    python3-zipp \ 
+"
+
+#Package Required by libbsd-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbsd-dev \
+libbsd0 \
+"
+
+#Package Required by yaml-cpp-ubuntu
+UBUN_DEPENDENCES +=  " \
+libyaml-cpp-dev \
+libyaml-cpp0.7 \
+"
+
+#Package Required by GStreamer
+UBUN_DEPENDENCES += " \
+gstreamer1.0-plugins-base \
+gstreamer1.0-plugins-good \
+gstreamer1.0-plugins-bad \
+gstreamer1.0-plugins-ugly \
+gstreamer1.0-libav \
+gstreamer1.0-tools \
+gstreamer1.0-rtsp \
+gstreamer1.0-gtk3 \
+gstreamer1.0-alsa \
+gstreamer1.0-gl \
+libgstreamer-gl1.0-0 \
+libgstreamer1.0-dev \
+libgstreamer-plugins-base1.0-0 \
+libgstreamer-plugins-base1.0-dev \
+libgstreamer-plugins-good1.0 \
+libgstreamer-plugins-good1.0-dev \
+libgstreamer-plugins-bad1.0-0 \
+libgstreamer-plugins-bad1.0-dev \
+libgstrtspserver-1.0-dev \
+"

@@ -24,6 +24,10 @@
 #WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
 #OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 #IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+#Changes from Qualcomm Innovation Center, Inc. are provided under the following license:
+#Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+#SPDX-License-Identifier: BSD-3-Clause-Clear
 
 # Use the following to extend qimage with custom functions like signing
 QIMGEXTENSION ?= ""
@@ -62,6 +66,8 @@ IMAGE_INSTALL_ATTEMPTONLY[type] = "list"
 # Original definition is in image.bbclass. Overloading it with internal list of packages
 # to ensure dependencies are not messed up in case package is absent.
 PACKAGE_INSTALL_ATTEMPTONLY = "${IMAGE_INSTALL_ATTEMPTONLY} ${FEATURE_INSTALL_OPTIONAL}"
+
+MACHINE_FSCONFIG_SEARCH_PATH = "${COREBASE}/meta-qti-ubuntu/conf/machine/fsconfig/${MACHINE}"
 
 IMAGE_LINGUAS = ""
 
@@ -242,8 +248,9 @@ do_unpack_ubuntu_base(){
     fi
 }
 addtask do_unpack_ubuntu_base after do_prepare_recipe_sysroot before do_rootfs
-MACHINE_PARTITION_CONF_SEARCH_PATH ?= "${@':'.join('%s/conf/machine/partition' % p for p in '${BBPATH}'.split(':'))}}"
-MACHINE_PARTITION_CONF_FULL_PATH = "${@machine_search(d.getVar('MACHINE_PARTITION_CONF'), d.getVar('MACHINE_PARTITION_CONF_SEARCH_PATH')) or ''}"
+
+MACHINE_PARTITION_CONF_SEARCH_PATH = "${COREBASE}/meta-qti-ubuntu/conf/machine/partition"
+MACHINE_PARTITION_CONF_FULL_PATH = "${MACHINE_PARTITION_CONF_SEARCH_PATH}/${MACHINE_PARTITION_CONF}"
 
 # generate partitions artifact in an image-specific folder since they include
 # image specific data such as file name and parition size
@@ -252,7 +259,7 @@ PYTHON="python3"
 do_gen_partition_bin () {
     # Generate partition.xml using gen_partition utility
     python ${STAGING_BINDIR_NATIVE}/gen_partition.py \
-        -i ${THISDIR}/partition/${MACHINE_PARTITION_CONF} \
+        -i ${MACHINE_PARTITION_CONF_FULL_PATH} \
         -o ${WORKDIR}/partition.xml \
         -m boot="${BOOTIMAGE_TARGET}",system="${SYSTEMIMAGE_TARGET}",userdata="${OVERLAYIMAGE_TARGET}"
 
@@ -444,12 +451,12 @@ do_fix_oe_depends() {
     cat ${IMAGE_ROOTFS}/var/lib/dpkg/status | while read line
     do
       let i+=1
-      if [[ "$line" == Depends:* && "$line" != "Depends: libc6 (>= 2.27)" ]];then
+      if [[ "$line" == Depends:* && "$line" != "Depends: libc6 (>= 2.35)" ]];then
           j=$i
       elif [[ "$line" == Package:* ]];then
           j=0
       elif [[ "$line" == OE:* && "$j" != 0 ]];then
-         sed -in "${j}c Depends: libc6 (>= 2.27)" ${IMAGE_ROOTFS}/var/lib/dpkg/status
+         sed -in "${j}c Depends: libc6 (>= 2.35)" ${IMAGE_ROOTFS}/var/lib/dpkg/status
       fi
     done
 }
@@ -466,6 +473,12 @@ ACTION=="add" SUBSYSTEM=="misc", KERNEL=="ion", OWNER="system", GROUP="system", 
 EOF
     cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/kgsl.rules << EOF
 KERNEL=="kgsl-3d0", MODE="0666"
+EOF
+    cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/dma_heap.rules << EOF
+SUBSYSTEM=="dma_heap", KERNEL=="qcom,system", GROUP="system", MODE="0640"
+EOF
+    cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/render.rules << EOF
+SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="render", MODE="0666"
 EOF
     # fix issue that fails to reboot due to tty driver hangs
     rm -rf ${IMAGE_ROOTFS}/sbin/reboot
@@ -511,8 +524,9 @@ do_makesystem[prefuncs]  += " ${@bb.utils.contains('DISTRO_FEATURES', 'boot_with
 do_makesystem[postfuncs] += " ${@bb.utils.contains('DISTRO_FEATURES', 'dm-verity', 'make_verity_enabled_system_image', '', d)}"
 do_makesystem[dirs]       = "${IMGDEPLOYDIR}"
 
+
 do_makesystem() {
-    cp ${THISDIR}/${BASEMACHINE}/${BASEMACHINE}-fsconfig.conf ${WORKDIR}/rootfs-fsconfig.conf
+    cp ${MACHINE_FSCONFIG_SEARCH_PATH}/${BASEMACHINE}-fsconfig.conf ${WORKDIR}/rootfs-fsconfig.conf
     make_ext4fs -s -l ${SYSTEM_SIZE_EXT4} -C ${WORKDIR}/rootfs-fsconfig.conf -B ${IMGDEPLOYDIR}/${IMAGE_BASENAME}/system.map ${IMAGE_EXT4_SELINUX_OPTIONS} -a / -b 4096 ${IMGDEPLOYDIR}/${IMAGE_BASENAME}/${SYSTEMIMAGE_TARGET} ${IMAGE_ROOTFS}
 }
 
@@ -535,7 +549,7 @@ do_make_bootfs() {
     fi
     mkdir ${WORKDIR}/boot
     cp ${DEPLOY_DIR_IMAGE}/${BOOTIMAGE_TARGET} ${WORKDIR}/boot/${BOOTIMAGE_DATETIME}
-    cp ${THISDIR}/${BASEMACHINE}/${BASEMACHINE}-menu.cfg ${WORKDIR}/boot/menu.cfg
+    cp ${MACHINE_FSCONFIG_SEARCH_PATH}/${BASEMACHINE}-menu.cfg ${WORKDIR}/boot/menu.cfg
     echo "boot=${BOOTIMAGE_DATETIME}" >> ${WORKDIR}/boot/menu.cfg
     /sbin/mke2fs -b ${BOOTFS_BLOCK_SIZE} -t ${BOOTFS_TYPE} -d ${WORKDIR}/boot/ ${DEPLOY_DIR_IMAGE}/${BOOTFS_TARGET} ${BOOTFS_SIZE_EXT3}
 }

@@ -22,8 +22,6 @@
 # License applies to this recipe code, not the toolchain itself
 LICENSE = "BSD-3-Clause & MIT"
 
-#DEPENDS += "download-manager-native"
-
 INHIBIT_SYSROOT_STRIP = "1"
 INHIBIT_DEFAULT_DEPS = "1"
 INHIBIT_PACKAGE_STRIP = "1"
@@ -109,7 +107,6 @@ PROVIDES += "\
             nativesdk-qemu \
             nativesdk-qemu-helper \
             nativesdk-qemuwrapper-cross \
-            nativesdk-packagegroup-sdk-host \
             qemuwrapper-cross \
             qemu-helper-native \
             qemu-native \
