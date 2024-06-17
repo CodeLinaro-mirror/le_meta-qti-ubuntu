@@ -733,3 +733,4 @@ SKIP_RECIPE[python3-importlib-metadata] = "Using python3-importlib-metadata-ubun
 SKIP_RECIPE[python3-zipp] = "Using python3-zipp-ubuntu"
 SKIP_RECIPE[libbsd] = "Using libbsd-ubuntu"
 SKIP_RECIPE[yaml-cpp] = "Using yaml-cpp-ubuntu"
+SKIP_RECIPE[libgpiod] = "Using libgpiod-ubuntu"
