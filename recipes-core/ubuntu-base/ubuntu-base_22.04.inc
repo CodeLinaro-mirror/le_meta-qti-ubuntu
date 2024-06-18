@@ -466,3 +466,9 @@ libceres2 \
 UBUN_DEPENDENCES +=  " \
 nginx \
 "
+
+#Package Required by aom-ubuntu
+UBUN_DEPENDENCES +=  " \
+libaom-dev \
+libaom3 \
+"
