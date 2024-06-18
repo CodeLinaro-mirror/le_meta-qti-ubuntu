@@ -194,9 +194,9 @@ echo ''
 echo '###############apt update###################'
 apt update
 
-apt install /data/QTI/*
+dpkg -i /data/QTI/*.deb
 if [[ $? = 0 ]]; then
-	echo "APT install successfully"
+	echo "Packages are installed successfully"
 	echo ''
 else
 	font_color Y
