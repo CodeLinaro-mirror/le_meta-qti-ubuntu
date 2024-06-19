@@ -117,7 +117,8 @@ def update_alternatives_enabled(d):
     # Update Alternatives only works on target packages...
     if bb.data.inherits_class('native', d) or \
        bb.data.inherits_class('cross', d) or bb.data.inherits_class('crosssdk', d) or \
-       bb.data.inherits_class('cross-canadian', d):
+       bb.data.inherits_class('cross-canadian', d) or \
+       bb.data.inherits_class('nativesdk', d):
         return False
 
     # Disable when targeting mingw32 (no target support)

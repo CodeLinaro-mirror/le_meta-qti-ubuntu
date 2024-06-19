@@ -218,9 +218,6 @@ PKGR:cppunit = "0"
 PKGV:cppunit = "0"
 
 PROVIDES += "\
-            nativesdk-qemu \
-            nativesdk-qemu-helper \
-            nativesdk-qemuwrapper-cross \
             qemuwrapper-cross \
             qemu-helper-native \
             qemu-native \

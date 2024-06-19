@@ -14,3 +14,4 @@ FILES:${PN} += "/usr/* /opt/* "
 # config update-alternatives for weston
 #require  update-alternatives/weston.inc
 FILESEXTRAPATHS:append := "${THISDIR}:${THISDIR}/weston:"
+RRECOMMENDS:${PN}:remove = "liberation-fonts"

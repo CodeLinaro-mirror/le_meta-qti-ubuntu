@@ -199,6 +199,10 @@ do_deb_pre() {
     do_ubuntu_rootfs
 }
 
+do_populate_sdk_pre() {
+    mkdir -p ${SDK_OUTPUT}/${SDKTARGETSYSROOT}/etc/alternatives
+}
+
 do_fix_oe_depends() {
     i=0,j=0
     cat ${IMAGE_ROOTFS}/var/lib/dpkg/status | while read -r line
@@ -240,10 +244,11 @@ EOF
     chmod +x ${IMAGE_ROOTFS}/sbin/reboot.sh
 
     #recover package postinsts
-    #mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst/*.postinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
-    #rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst
-    #mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
-    #rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
+    mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst/*.postinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst
+    mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/libc-bin.postinst
 
 # Align with LV fstab
     cat > ${IMAGE_ROOTFS}/etc/fstab << EOF
@@ -324,6 +329,7 @@ ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_enable_adb_root; "
 ROOTFS_POSTPROCESS_COMMAND += "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'do_enable_coredump; ', '', d)} \
 "
+POPULATE_SDK_PRE_TARGET_COMMAND = "do_populate_sdk_pre"
 
 def check_packages(d) :
     import re, json, os

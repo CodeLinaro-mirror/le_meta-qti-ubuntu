@@ -740,5 +740,4 @@ SKIP_RECIPE[sysfsutils] = "Using sysfsutils-ubuntu"
 SKIP_RECIPE[bridge-utils] = "Using sysfsutils-ubuntu"
 SKIP_RECIPE[pciutils] = "Using pciutils-ubuntu"
 #remove warnning from build sdk
-SKIP_RECIPE[nativesdk-qemuwrapper-cross] = "Using ubuntu-toolchain"
 SKIP_RECIPE[python3] = "Using python3-ubuntu"
