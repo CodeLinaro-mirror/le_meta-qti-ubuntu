@@ -87,3 +87,7 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         packagegroup-qti-qcawifi \
 "
+
+CORE_IMAGE_EXTRA_INSTALL += " \
+        udev-rules \
+"
