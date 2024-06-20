@@ -180,7 +180,7 @@ def generate_packages_bb(pkgs):
         package_names.append(re.findall('<kbd>(.*?)_', html))
     bb_headerformat()
     for deb,fulldeb,link in zip(package_names,fulldeb_names,pool_addrs):
-        os.system("echo 'LICENSE_%s = \" \" ' >> %s" %(deb[0],recipe_inc_path))
+        os.system("echo 'LICENSE_%s = \" \"' >> %s" %(deb[0],recipe_inc_path))
         os.system("echo 'SRC_URI += \"http://ports.ubuntu.com/ubuntu-ports/%s%s;name=%s\"' >> %s" %(link[0],fulldeb[0],deb[0],recipe_inc_path))
         os.system("echo 'SRC_URI[%s.md5sum] = \"%s\"' >> %s" %(deb[0],link[1],recipe_inc_path))
         os.system("echo '' >> %s" %recipe_inc_path)
