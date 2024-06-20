@@ -455,3 +455,9 @@ UBUN_DEPENDENCES += " \
 libomp-14-dev \
 libomp5-14 \
 "
+
+#Package Required by ceres-solver-ubuntu
+UBUN_DEPENDENCES +=  " \
+libceres-dev \
+libceres2 \
+"
