@@ -450,8 +450,3 @@ liblua5.2-0 \
 liblua5.2-dev \
 lua5.2 \
 "
-
-#Package Required by libeigen-ubuntu
-UBUN_DEPENDENCES +=  " \
-libeigen3-dev \
-"
