@@ -429,3 +429,29 @@ UBUN_DEPENDENCES += " \
 	libgpiod2 \
 	libgpiod-dev \
 "
+
+#Package Required by googletest-ubuntu
+UBUN_DEPENDENCES +=  " \
+googletest \
+google-mock \
+libgmock-dev \
+libgtest-dev \
+"
+
+#Package Required by glog-ubuntu
+UBUN_DEPENDENCES +=  " \
+libgoogle-glog-dev \
+libgoogle-glog0v5 \
+"
+
+#Package Required by lua-ubuntu
+UBUN_DEPENDENCES +=  " \
+liblua5.2-0 \
+liblua5.2-dev \
+lua5.2 \
+"
+
+#Package Required by libeigen-ubuntu
+UBUN_DEPENDENCES +=  " \
+libeigen3-dev \
+"
