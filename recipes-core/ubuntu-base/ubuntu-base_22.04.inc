@@ -461,3 +461,8 @@ UBUN_DEPENDENCES +=  " \
 libceres-dev \
 libceres2 \
 "
+
+#Package Required by nginx-ubuntu
+UBUN_DEPENDENCES +=  " \
+nginx \
+"
