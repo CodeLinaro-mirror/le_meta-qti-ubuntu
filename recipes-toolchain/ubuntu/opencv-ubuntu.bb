@@ -6,9 +6,15 @@ LICENSE = "Apache-2.0 & BSD-3-Clause & MIT"
 # the information of ubuntu package(s)
 
 
-
-
-
+DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc \
+    gdcm openexr gtk+3 gdal \
+    libtool bzip2 zlib glib-2.0 \
+    libwebp python3 \
+    libeigen gflags glog ade \
+    libgphoto2 gstreamer1.0 gstreamer1.0-plugins-base \
+    jpeg v4l-utils libpng \
+    python3-numpy tbb tiff \
+"
 
 
 
