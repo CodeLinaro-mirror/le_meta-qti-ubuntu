@@ -291,6 +291,13 @@ rm -rf /data/OSS/
 # echo ''
 #fi
 
+# restore owner and permission
+chown nobody:system /sbin/rmt_storage
+chown leprop:leprop /build.prop
+chown leprop:leprop /etc/build.prop
+chown root:system /usr/bin/getslotsuffix
+set cap_net_bind_service,cap_net_broadcast,cap_net_admin,cap_net_raw=ep /sbin/rmt_storage
+
 #rm -rf /data/MODULE/*
 
 ##upgrade the NON-HLOS and boot.img
