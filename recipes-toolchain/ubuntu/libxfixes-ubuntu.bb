@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT-Style"
 LICENSE:libxfixes-dev = "MIT-Style"
 LICENSE:libxfixes3 = "MIT-Style"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxfixes/libxfixes3_5.0.3-2_arm64.deb;name=libxfixes3"
-SRC_URI[libxfixes3.md5sum] = "3ce2c8c27a7a38572e334bdbee00cb19"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxfixes/libxfixes-dev_5.0.3-2_arm64.deb;name=libxfixes-dev"
-SRC_URI[libxfixes-dev.md5sum] = "f7d9e771b26c3893e1f5196c0606cefe"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libxfixes3 libxfixes-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libxfixes3"
 
 # other configs to feed compilation
 PKG:${UPN} = "libxfixes3"

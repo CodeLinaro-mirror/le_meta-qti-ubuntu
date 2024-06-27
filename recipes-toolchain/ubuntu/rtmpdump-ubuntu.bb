@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-or-later & LGPL-2.1-or-later"
 LICENSE:librtmp1 = "GPL-2.0-or-later & LGPL-2.1-or-later"
 LICENSE:librtmp-dev = "GPL-2.0-or-later & LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/r/rtmpdump/librtmp-dev_2.4+20151223.gitfa8646d.1-2build1_arm64.deb;name=librtmp-dev"
-SRC_URI[librtmp-dev.md5sum] = "536410250f9cc8bd2880a65385211ba5"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/r/rtmpdump/librtmp1_2.4+20151223.gitfa8646d.1-2build1_arm64.deb;name=librtmp1"
-SRC_URI[librtmp1.md5sum] = "1ae2894844d248d2b808b4e7c9489c7c"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "librtmp-dev librtmp1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " librtmp1"
 
 # other configs to feed compilation
 PKG:${UPN} = "librtmp1"

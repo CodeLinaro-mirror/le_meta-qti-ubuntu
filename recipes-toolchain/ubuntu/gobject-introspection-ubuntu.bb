@@ -1,4 +1,5 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
+
 
 LICENSE = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
 LICENSE:gobject-introspection = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
@@ -6,18 +7,8 @@ LICENSE:gir1.2-glib-2.0 = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-cl
 LICENSE:libgirepository-1.0-1 = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
 LICENSE:libgirepository1.0-dev = "GPL-2.0-or-later & LGPL-2.0-or-later & MIT & BSD-2-clause"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspection/libgirepository1.0-dev_1.64.0-2_arm64.deb;name=libgirepository1.0-dev"
-SRC_URI[libgirepository1.0-dev.md5sum] = "272f31c4e4b8558452fb61bfd60d316a"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspection/libgirepository-1.0-1_1.64.0-2_arm64.deb;name=libgirepository-1.0-1"
-SRC_URI[libgirepository-1.0-1.md5sum] = "8e22eb90913d64731d2f7b2e99abd707"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspection/gir1.2-glib-2.0_1.64.0-2_arm64.deb;name=gir1.2-glib-2.0"
-SRC_URI[gir1.2-glib-2.0.md5sum] = "1aebac356857bda071564eb514e60e66"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gobject-introspection/gobject-introspection_1.64.0-2_arm64.deb;name=gobject-introspection"
-SRC_URI[gobject-introspection.md5sum] = "6acf1c7bd8d37f79bf5fe44e6f3eaee2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgirepository1.0-dev libgirepository-1.0-1 gir1.2-glib-2.0 gobject-introspection"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libgirepository-1.0-1 gir1.2-glib-2.0 gobject-introspection"
 
 # other configs to feed compilation
 PKG:${UPN} = "gobject-introspection"

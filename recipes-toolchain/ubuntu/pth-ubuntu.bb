@@ -1,15 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later"
 LICENSE:libpth20 = "LGPL-2.1-or-later"
 LICENSE:libpth-dev = "LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pth/libpth-dev_2.0.7-22_arm64.deb;name=libpth-dev"
-SRC_URI[libpth-dev.md5sum] = "bf35e718a312c12bdde605d38ca97118"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pth/libpth20_2.0.7-22_arm64.deb;name=libpth20"
-SRC_URI[libpth20.md5sum] = "ea6daa9647da7c0fe6b3ccb2ec084b4d"
-
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libpth-dev libpth20"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libpth20"
 # other configs to feed compilation
 PKG:${UPN} = "libpth20"

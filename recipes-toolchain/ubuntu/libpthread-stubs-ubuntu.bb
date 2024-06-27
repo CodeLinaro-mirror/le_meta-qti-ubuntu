@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT"
 LICENSE:libpthread-stubs0-dev = "MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpthread-stubs/libpthread-stubs0-dev_0.4-1_arm64.deb;name=libpthread-stubs0-dev"
-SRC_URI[libpthread-stubs0-dev.md5sum] = "93dbd5c581ed753f34c2cc84253d3069"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libpthread-stubs0-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libpthread-stubs0-dev"
 
 # other configs to feed compilation
 PKG:${UPN} = "libpthread-stubs0-dev"

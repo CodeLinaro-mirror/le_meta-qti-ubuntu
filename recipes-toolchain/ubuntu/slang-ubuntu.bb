@@ -1,21 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-or-later"
 LICENSE:libslang2 = "GPL-2.0-or-later"
 LICENSE:libslang2-dev = "GPL-2.0-or-later"
 LICENSE:libslang2-modules = "GPL-2.0-or-later"
 
-
-
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/slang2/libslang2-modules_2.3.2-4_arm64.deb;name=libslang2-modules"
-SRC_URI[libslang2-modules.md5sum] = "23586aae1c29b3e0929f01a58410a9ff"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/slang2/libslang2-dev_2.3.2-4_arm64.deb;name=libslang2-dev"
-SRC_URI[libslang2-dev.md5sum] = "f5612ded623b499fd1cdb965c6ee9e3b"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/slang2/libslang2_2.3.2-4_arm64.deb;name=libslang2"
-SRC_URI[libslang2.md5sum] = "a2e683bebb84ae0e27b1ae1e78c177d3"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libslang2-modules libslang2-dev libslang2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libslang2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libslang2"
@@ -23,4 +14,3 @@ DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gn
 PROVIDES += "slang libslang2"
 
 RPROVIDES:slang += "slang libslang2"
-

@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT-Style & GPL-2.0-or-later"
 LICENSE:libatomic-ops-dev = "MIT-Style & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/liba/libatomic-ops/libatomic-ops-dev_7.6.10-1ubuntu2_arm64.deb;name=libatomic-ops-dev"
-SRC_URI[libatomic-ops-dev.md5sum] = "f3734131dbae295d2bd5258340485763"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libatomic-ops-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libatomic-ops-dev"
 
 # other configs to feed compilation
 PKG:${UPN} = "libatomic-ops-dev"

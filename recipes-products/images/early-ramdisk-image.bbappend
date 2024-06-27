@@ -1,7 +1,7 @@
 # Workaround to disable util-linux-libblkid explictly
 # Add openssl/xz explictly as ubuntu libkmod depends.
 IMAGE_INSTALL:remove = " util-linux-libblkid"
-IMAGE_INSTALL:append = " util-linux openssl xz"
+IMAGE_INSTALL:append = " util-linux openssl xz kmod"
 
 do_rootfs:append() {
     bb.build.exec_func('do_ubuntu_ramdisk_create',d)

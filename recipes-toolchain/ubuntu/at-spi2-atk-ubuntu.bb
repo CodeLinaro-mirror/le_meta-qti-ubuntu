@@ -1,19 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.0-or-later"
 LICENSE:libatk-bridge2.0-0 = "LGPL-2.0-or-later"
 LICENSE:libatk-adaptor = "LGPL-2.0-or-later"
 LICENSE:libatk-bridge2.0-dev = "LGPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-bridge2.0-dev_2.34.1-3_arm64.deb;name=libatk-bridge2.0-dev"
-SRC_URI[libatk-bridge2.0-dev.md5sum] = "91eb621f2bc439ab98e7f9b106e7ffbd"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-adaptor_2.34.1-3_arm64.deb;name=libatk-adaptor"
-SRC_URI[libatk-adaptor.md5sum] = "4c669ed995b3cd367fd834fb67e972d8"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/at-spi2-atk/libatk-bridge2.0-0_2.34.1-3_arm64.deb;name=libatk-bridge2.0-0"
-SRC_URI[libatk-bridge2.0-0.md5sum] = "93962938bd66ff391a72dd3fda2e95da"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libatk-bridge2.0-dev libatk-adaptor libatk-bridge2.0-0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libatk-adaptor libatk-bridge2.0-0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libatk-bridge2.0-0"

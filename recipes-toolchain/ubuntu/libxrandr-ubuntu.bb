@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT-Style"
 LICENSE:libxrandr2 = "MIT-Style"
 LICENSE:libxrandr-dev = "MIT-Style"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrandr/libxrandr-dev_1.5.2-0ubuntu1_arm64.deb;name=libxrandr-dev"
-SRC_URI[libxrandr-dev.md5sum] = "bde6c0784f08dfc93463868e1607d92d"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrandr/libxrandr2_1.5.2-0ubuntu1_arm64.deb;name=libxrandr2"
-SRC_URI[libxrandr2.md5sum] = "1854cb48de76e2f3d82c7e0a5c9c012b"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libxrandr-dev libxrandr2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libxrandr2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libxrandr2"

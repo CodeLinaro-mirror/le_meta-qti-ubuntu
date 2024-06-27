@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-or-later"
 LICENSE:libpci-dev = "GPL-2.0-or-later"
 LICENSE:libpci3 = "GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pciutils/libpci3_3.6.4-1_arm64.deb;name=libpci3"
-SRC_URI[libpci3.md5sum] = "ff6527e9ce231419bdb4de47b1a3856c"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/pciutils/libpci-dev_3.6.4-1_arm64.deb;name=libpci-dev"
-SRC_URI[libpci-dev.md5sum] = "7af3aa6ef96919e2e84684fc9b6822e7"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libpci-dev libpci3"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libpci3"
 
 # other configs to feed compilation
 PKG:${UPN} = "libpci-dev"

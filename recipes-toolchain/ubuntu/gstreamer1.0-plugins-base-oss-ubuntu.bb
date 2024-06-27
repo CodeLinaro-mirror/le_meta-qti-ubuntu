@@ -1,4 +1,4 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 require ${PN}.inc
 
 LICENSE = "LGPL-2.0-or-later & BSD & MIT"
@@ -8,21 +8,8 @@ LICENSE:libgstreamer-plugins-base1.0-dev = "LGPL-2.0-or-later & BSD & MIT"
 LICENSE:libgstreamer-gl1.0-0 = "LGPL-2.0-or-later & BSD & MIT"
 LICENSE:gstreamer1.0-gl = "LGPL-2.0-or-later & BSD & MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/gstreamer1.0-gl_1.16.2-4_arm64.deb;name=gstreamer1.0-gl"
-SRC_URI[gstreamer1.0-gl.md5sum] = "395337baaa4bf7cfae5d2214aacd0c57"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-gl1.0-0_1.16.2-4_arm64.deb;name=libgstreamer-gl1.0-0"
-SRC_URI[libgstreamer-gl1.0-0.md5sum] = "903d29116e5de74a967dad79599f68f0"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-dev_1.16.2-4_arm64.deb;name=libgstreamer-plugins-base1.0-dev"
-SRC_URI[libgstreamer-plugins-base1.0-dev.md5sum] = "fde850702e766c9dd1f7242ab0eef221"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/libgstreamer-plugins-base1.0-0_1.16.2-4_arm64.deb;name=libgstreamer-plugins-base1.0-0"
-SRC_URI[libgstreamer-plugins-base1.0-0.md5sum] = "534e65575545c722951d6929ed5be09f"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-base1.0/gstreamer1.0-plugins-base_1.16.2-4_arm64.deb;name=gstreamer1.0-plugins-base"
-SRC_URI[gstreamer1.0-plugins-base.md5sum] = "33bd21920eb5aeb484afc0f5b29f26b8"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "gstreamer1.0-gl libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-dev libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-base"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " gstreamer1.0-gl libgstreamer-gl1.0-0 libgstreamer-plugins-base1.0-0 gstreamer1.0-plugins-base gstreamer1.0-plugins-base-apps"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgstreamer-plugins-base1.0-0"

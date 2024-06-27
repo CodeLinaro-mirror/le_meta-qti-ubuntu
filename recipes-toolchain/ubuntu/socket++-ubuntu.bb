@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT Variant"
 LICENSE:libsocket++1 = "MIT Variant"
 LICENSE:libsocket++-dev = "MIT Variant"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/socket++/libsocket++-dev_1.12.13-10build1_arm64.deb;name=libsocket++-dev"
-SRC_URI[libsocket++-dev.md5sum] = "41e211d77a84fd4895ddc119423a9766"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/s/socket++/libsocket++1_1.12.13-10build1_arm64.deb;name=libsocket++1"
-SRC_URI[libsocket++1.md5sum] = "93bc72b153cc7845bffe69b741db077f"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libsocket++-dev libsocket++1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libsocket++1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libsocket++1"

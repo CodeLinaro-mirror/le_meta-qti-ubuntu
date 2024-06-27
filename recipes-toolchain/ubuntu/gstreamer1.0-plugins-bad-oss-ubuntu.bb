@@ -1,19 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.0-or-later & MIT & BSD & GPL-2.0-or-later & MPL-1.1 & GPL-3.0-or-later & LGPL-2.1-or-later"
 LICENSE:libgstreamer-plugins-bad1.0-dev = "LGPL-2.0-or-later & MIT & BSD & GPL-2.0-or-later & MPL-1.1 & GPL-3.0-or-later & LGPL-2.1-or-later"
 LICENSE:libgstreamer-plugins-bad1.0-dev = "LGPL-2.0-or-later & MIT & BSD & GPL-2.0-or-later & MPL-1.1 & GPL-3.0-or-later & LGPL-2.1-or-later"
 LICENSE:gstreamer1.0-plugins-bad = "LGPL-2.0-or-later & MIT & BSD & GPL-2.0-or-later & MPL-1.1 & GPL-3.0-or-later & LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gst-plugins-bad1.0/gstreamer1.0-plugins-bad_1.16.2-2.1ubuntu1_arm64.deb;name=gstreamer1.0-plugins-bad"
-SRC_URI[gstreamer1.0-plugins-bad.md5sum] = "db9c8b0125a3aeaf95a13e650e154d4d"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gst-plugins-bad1.0/libgstreamer-plugins-bad1.0-0_1.16.2-2.1ubuntu1_arm64.deb;name=libgstreamer-plugins-bad1.0-0"
-SRC_URI[libgstreamer-plugins-bad1.0-0.md5sum] = "a16d4afe528f4ba9088bff772a14bfeb"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gst-plugins-bad1.0/libgstreamer-plugins-bad1.0-dev_1.16.2-2.1ubuntu1_arm64.deb;name=libgstreamer-plugins-bad1.0-dev"
-SRC_URI[libgstreamer-plugins-bad1.0-dev.md5sum] = "9277d196584b52b453f216db366d8b1b"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0 libgstreamer-plugins-bad1.0-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " gstreamer1.0-plugins-bad libgstreamer-plugins-bad1.0-0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgstreamer-plugins-bad1.0-0"

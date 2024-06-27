@@ -1,15 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
+
 
 LICENSE = "MIT & ISC"
 LICENSE:libpciaccess0 = "MIT & ISC"
 LICENSE:libpciaccess-dev = "MIT & ISC"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpciaccess/libpciaccess-dev_0.16-0ubuntu1_arm64.deb;name=libpciaccess-dev"
-SRC_URI[libpciaccess-dev.md5sum] = "399f5583f9dea97e96511402e5f99f96"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpciaccess/libpciaccess0_0.16-0ubuntu1_arm64.deb;name=libpciaccess0"
-SRC_URI[libpciaccess0.md5sum] = "04829f610086417a8f80c664d36254db"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libpciaccess-dev libpciaccess0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libpciaccess0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libpciaccess0"

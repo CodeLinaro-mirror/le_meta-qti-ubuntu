@@ -1,18 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later & LGPL-2.0-or-later & BSD-3-Clause & GPL-2.0-or-later"
 LICENSE:libnettle7 = "LGPL-2.1-or-later & LGPL-2.0-or-later & BSD-3-Clause & GPL-2.0-or-later"
 LICENSE:nettle-dev = "LGPL-2.1-or-later & LGPL-2.0-or-later & BSD-3-Clause & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/nettle-dev_3.5.1+really3.5.1-2_arm64.deb;name=nettle-dev"
-SRC_URI[nettle-dev.md5sum] = "675ec740bd86ac44223cae222371bbaa"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/libnettle7_3.5.1+really3.5.1-2_arm64.deb;name=libnettle7"
-SRC_URI[libnettle7.md5sum] = "7bfb9cc57bc7c3cd1d4f7ba220d40bfa"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/nettle/libhogweed5_3.5.1+really3.5.1-2_arm64.deb;name=libhogweed5"
-SRC_URI[libhogweed5.md5sum] = "462c9c0f20619873239e03059a5e9d5d"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "nettle-dev libnettle7 libhogweed5"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libnettle7 libhogweed5"
 
 # other configs to feed compilation
 PKG:${UPN} = "libnettle7"

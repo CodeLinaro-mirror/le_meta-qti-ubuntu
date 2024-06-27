@@ -1,12 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-only"
 LICENSE:linux-libc-dev = "GPL-2.0-only"
 
-# the information of ubuntu package(s)
-SRC_URI = "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/linux/linux-libc-dev_5.4.0-26.30_arm64.deb;name=linux-libc-dev"
-SRC_URI[linux-libc-dev.md5sum] = "60c39647497d89ffefd602faade68988"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "linux-libc-dev"
 
+# other configs to feed compilation
 #DEPENDS += "linux-libc-dev-arm64-cross"
 # other configs to feed compilation
 #PROVIDES += "virtual/aarch64-linux-gnu-compilerlibs"
