@@ -429,3 +429,8 @@ UBUN_DEPENDENCES += " \
 	libgpiod2 \
 	libgpiod-dev \
 "
+
+UBUN_DEPENDENCES += " \
+	weston \
+	libweston-9-0 \
+"
