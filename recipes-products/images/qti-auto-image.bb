@@ -270,6 +270,7 @@ EOF
 # Align with LV systemd config
 echo "DefaultLimitNOFILE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "DefaultLimitMSGQUEUE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "RuntimeWatchdogSec=10" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "root - msgqueue unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
 echo "root - nofile unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
 echo "ExecStartPost=/bin/loginctl enable-linger root" >> ${IMAGE_ROOTFS}/lib/systemd/system/systemd-user-sessions.service
