@@ -8,3 +8,4 @@ LICENSE = "GPL-V2"
 # other configs to feed compilation
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "bash-completion "
+RDEPENDS:${UPN} += "perl"

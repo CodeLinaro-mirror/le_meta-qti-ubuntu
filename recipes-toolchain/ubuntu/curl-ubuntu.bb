@@ -14,4 +14,4 @@ DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-g
 PROVIDES += "curl "
 
 #dependency for ubuntu
-DEPENDS += "openldap rtmpdump krb5 nghttp2 libssh libpsl"
+DEPENDS += "openldap rtmpdump krb5 nghttp2 libssh libpsl nss zstd nspr"

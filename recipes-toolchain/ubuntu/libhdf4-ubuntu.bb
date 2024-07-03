@@ -5,9 +5,6 @@ LICENSE = "BSD-5-Clause  & NetCDF"
 
 # the information of ubuntu package(s)
 
-
-
-
 # other configs to feed compilation
 
-DEPENDS += "libaec libjpeg8-empty zlib"
+DEPENDS += "libaec libjpeg-turbo libtirpc zlib"

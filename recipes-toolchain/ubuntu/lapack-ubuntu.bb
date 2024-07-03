@@ -7,7 +7,7 @@ LICENSE = "BSD-3-clause"
 
 # other configs to feed compilation
 
-DEPENDS += "gcc-runtime libgcc "
+DEPENDS += "gcc-runtime libgcc openblas"
 
 # openblas would provide by openblas-ubuntu
 #PROVIDES += "openblas"

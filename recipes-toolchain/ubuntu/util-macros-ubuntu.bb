@@ -9,3 +9,7 @@ LICENSE = "MIT-Style"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "util-macros "
 #RDEPENDS:${UPN} += "util-macros "
+
+do_install:append(){
+    rm -rf ${D}/${bindir}/*
+}

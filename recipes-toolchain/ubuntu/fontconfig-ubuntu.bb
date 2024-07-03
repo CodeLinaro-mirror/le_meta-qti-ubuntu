@@ -9,6 +9,6 @@ LICENSE = "MIT-Style"
 
 # other configs to feed compilation
 
-DEPENDS += "expat freetype"
+DEPENDS += "expat freetype util-linux "
 PROVIDES += "fontconfig-utils"
 RPROVIDES:fontconfig += "fontconfig-utils kbd"

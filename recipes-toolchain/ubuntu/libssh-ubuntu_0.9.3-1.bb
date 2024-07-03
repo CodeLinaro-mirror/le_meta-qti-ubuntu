@@ -9,5 +9,5 @@ LICENSE = "LGPL-2.1+-with-openssl-exception"
 
 
 # other configs to feed compilation
-DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib openssl libgcrypt"
+DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc krb5 zlib openssl libgcrypt"
 PROVIDES += "libssh "

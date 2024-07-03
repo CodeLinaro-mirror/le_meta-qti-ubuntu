@@ -5,19 +5,12 @@ LICENSE = "LGPL-2+ & GPL-3.0-with-GCC-exception-3.1 & BSD-3-Clause & MIT"
 
 # the information of ubuntu package(s)
 
-
-
-
-
-
-
-
-
-
 # other configs to feed compilation
 DEPENDS += "   virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-g++ libgcc virtual/libc"
 PROVIDES += "libgfortran gcc-runtime virtual/aarch64-linux-gnu-compilerlibs libstdc++ libstdc++-dev"
 RPROVIDES:{UPN} = "libstdc++ libstdc++-dev"
+DEPENDS:remove = "${BASEDEPENDS}"
+
 PKG:libstdc++ = "libstdc++6"
 
 do_install:append(){
@@ -71,3 +64,5 @@ ALLOW_EMPTY:libatomic = "1"
 ALLOW_EMPTY:libatomic-dev = "1"
 ALLOW_EMPTY:libstdc++ = "1"
 ALLOW_EMPTY:libstdc++-dev = "1"
+
+RDEPENDS:${UPN} += " glibc "

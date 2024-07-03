@@ -8,3 +8,5 @@ LICENSE = "GPL-2.0"
 #DEPENDS += "linux-libc-dev-arm64-cross"
 # other configs to feed compilation
 #PROVIDES += "virtual/aarch64-linux-gnu-compilerlibs"
+
+DEPENDS:remove = "${BASEDEPENDS}"

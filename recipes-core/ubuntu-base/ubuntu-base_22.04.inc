@@ -2247,16 +2247,19 @@ libabsl-dev \
 #Package Required by zbar-ubuntu
 UBUN_DEPENDENCES +=  " \
 libbarcode-zbar-perl \
-libzbar-dev \
-libzbargtk-dev \
 libzbargtk0 \
-libzbarqt-dev \
 libzbarqt0 \
 python3-zbar \
 zbar-tools \
 zbarcam-gtk \
 zbarcam-qt \
 libzbar0 \
+"
+
+UBUN_DEV_DEPENDENCES +=  " \
+libzbar-dev \
+libzbargtk-dev \
+libzbarqt-dev \
 "
 
 #Package Required by weston
@@ -2273,8 +2276,38 @@ libeigen3-dev \
 #Package Required by tesseract
 UBUN_DEPENDENCES += " \
 tesseract-ocr \
-libtesseract-dev \
 libtesseract4 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libtesseract-dev \
+"
+
+#Package Required by db-ubuntu
+UBUN_DEPENDENCES +=  " \
+db5.3-util \
+db5.3-sql-util \
+libdb5.3++ \
+libdb5.3-tcl \
+libdb5.3-java-jni \
+libdb5.3-java \
+libdb5.3-sql \
+libdb5.3-stl \
+libdb5.3 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdb5.3-dev \
+libdb5.3++-dev \
+libdb5.3-java-dev \
+libdb5.3-sql-dev \
+libdb5.3-stl-dev \
+"
+
+#Package Required by mpich-ubuntu
+UBUN_DEPENDENCES +=  " \
+libmpich12 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libmpich-dev \
 "
 
 

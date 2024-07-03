@@ -8,4 +8,4 @@ LICENSE = "BSD-3-Clause"
 
 # other configs to feed compilation
 
-DEPENDS += "hdf5"
+DEPENDS += "hdf5 curl"

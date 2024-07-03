@@ -11,7 +11,10 @@ LICENSE = "MIT & BSD-3-Clause & more"
 
 
 # other configs to feed compilation
-DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses util-linux e2fsprogs openssl"
+DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc ncurses e2fsprogs openssl"
+
+# it will cause loop dependency
+DEPENDS_PENDING += " util-linux"
 
 #Dependcy for ubuntu
 DEPENDS += "keyutils"
