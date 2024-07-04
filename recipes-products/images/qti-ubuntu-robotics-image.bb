@@ -2,7 +2,11 @@ inherit uimage extrausers ubuntu-ab-ota-ext4 populate_qti_sdk_ubuntu
 
 #EXTRA_USERS_PARAMS = "usermod -P oelinux123 root;"
 EXTRA_USERS_PARAMS += "usermod -g 3003 _apt;"
-EXTRA_USERS_PARAMS += "usermod --gid pulse --append --groups audio,input,plugdev,diag pulse"
+EXTRA_USERS_PARAMS += "usermod --gid pulse --append --groups audio,input,plugdev,diag pulse;"
+
+## user/group for robotics
+EXTRA_USERS_PARAMS += "useradd -u 2048 -m -s /bin/bash -G radio,render,video,system,camera,gpio -U qrobot;"
+EXTRA_USERS_PARAMS += "usermod -p '\$5\$14wnt7dBB\$WRKCgiaZTPbwuxf0y/vmD0uigpuHdrFcqLJYph4GUN1' qrobot;"
 
 do_populate_lic_deploy[noexec] = "1"
 
