@@ -450,3 +450,8 @@ liblua5.2-0 \
 liblua5.2-dev \
 lua5.2 \
 "
+
+UBUN_DEPENDENCES += " \
+libomp-14-dev \
+libomp5-14 \
+"
