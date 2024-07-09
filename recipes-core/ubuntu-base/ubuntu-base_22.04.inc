@@ -585,3 +585,18 @@ UBUN_DEPENDENCES +=  " \
 libx265-dev \
 libx265-199 \
 "
+
+#Package Required by zbar-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbarcode-zbar-perl \
+libzbar-dev \
+libzbargtk-dev \
+libzbargtk0 \
+libzbarqt-dev \
+libzbarqt0 \
+python3-zbar \
+zbar-tools \
+zbarcam-gtk \
+zbarcam-qt \
+libzbar0 \
+"
