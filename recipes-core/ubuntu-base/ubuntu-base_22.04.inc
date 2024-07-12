@@ -2229,117 +2229,12 @@ UBUN_DEPENDENCES +=  " \
 UBUN_DEV_DEPENDENCES +=  " \
 "
 
-#Package Required by c-blosc-ubuntu
+#Package Required by abseil-cpp-ubuntu
 UBUN_DEPENDENCES +=  " \
-libblosc1 \
-libblosc-dev \
+libabsl20210324 \
 "
-
-#Package Required by dav1d-ubuntu
-UBUN_DEPENDENCES +=  " \
-libdav1d5 \
-libdav1d-dev \
-"
-
-#Package Required by gdk-pixbuf-xlib-ubuntu
-UBUN_DEPENDENCES +=  " \
-libgdk-pixbuf-xlib-2.0-0 \
-libgdk-pixbuf2.0-0 \
-libgdk-pixbuf-xlib-2.0-dev \
-libgdk-pixbuf2.0-dev \
-"
-
-#Package Required by geos-ubuntu
-UBUN_DEPENDENCES +=  " \
-libgeos3.10.2 \
-libgeos++-dev \
-libgeos-dev \
-libgeos-c1v5 \
-"
-
-#Package Required by hdf5-ubuntu
-UBUN_DEPENDENCES +=  " \
-libhdf5-103-1 \
-libhdf5-fortran-102 \
-libhdf5-hl-100 \
-libhdf5-hl-fortran-100 \
-libhdf5-103 \
-libhdf5-cpp-103-1 \
-libhdf5-hl-cpp-100 \
-libhdf5-cpp-103 \
-libhdf5-dev \
-libhdf5-openmpi-103-1 \
-libhdf5-openmpi-fortran-102 \
-libhdf5-openmpi-hl-100 \
-libhdf5-openmpi-hl-fortran-100 \
-libhdf5-openmpi-103 \
-libhdf5-openmpi-cpp-103-1 \
-libhdf5-openmpi-hl-cpp-100 \
-libhdf5-openmpi-dev \
-libhdf5-mpich-103-1 \
-libhdf5-mpich-fortran-102 \
-libhdf5-mpich-hl-100 \
-libhdf5-mpich-hl-fortran-100 \
-libhdf5-mpich-103 \
-libhdf5-mpich-cpp-103-1 \
-libhdf5-mpich-hl-cpp-100 \
-libhdf5-mpich-dev \
-libhdf5-mpi-dev \
-"
-
-#Package Required by libde265-ubuntu
-UBUN_DEPENDENCES +=  " \
-libde265-dev \
-libde265-examples \
-libde265-0 \
-"
-
-#Package Required by libheif-ubuntu
-UBUN_DEPENDENCES +=  " \
-libheif-dev \
-libheif-examples \
-heif-thumbnailer \
-heif-gdk-pixbuf \
-libheif1 \
-"
-
-#Package Required by librttopo-ubuntu
-UBUN_DEPENDENCES +=  " \
-librttopo-dev \
-librttopo1 \
-"
-
-#Package Required by numactl-ubuntu
-UBUN_DEPENDENCES +=  " \
-libnuma-dev \
-libnuma1 \
-"
-
-#Package Required by qhull-ubuntu
-UBUN_DEPENDENCES +=  " \
-libqhull8.0 \
-libqhull-dev \
-libqhull-r8.0 \
-libqhullcpp8.0 \
-"
-
-#Package Required by unixodbc-ubuntu
-UBUN_DEPENDENCES +=  " \
-unixodbc \
-libodbc1 \
-libodbc2 \
-libodbccr2 \
-libodbcinst2 \
-odbcinst \
-odbcinst1debian2 \
-unixodbc-common \
-unixodbc-dev \
-"
-
-#Package Required by x265-ubuntu
-UBUN_DEPENDENCES +=  " \
-libx265-dev \
-libx265-199 \
+UBUN_DEV_DEPENDENCES +=  " \
+libabsl-dev \
 "
 
 #Package Required by zbar-ubuntu
