@@ -76,7 +76,7 @@ UBUN_MULTIMEDIA_PACKAGES = " \
 	linux-libc-dev \
 	libopencv-dev \
 "
-UBUN_DEPENDENCES = ""
+UBUN_DEPENDENCES += " libboost-dev libatomic-ops-dev libcrypto++-dev libpthread-stubs0-dev xutils-dev x11proto-dev xtrans-dev libgpiod-dev"
 UBUN_DEV_DEPENDENCES = ""
 #Package Required by GStreamer
 UBUN_DEPENDENCES += " \
@@ -100,6 +100,7 @@ libgstreamer-plugins-bad1.0-0 \
 libgstreamer-plugins-bad1.0-dev \
 libgstrtspserver-1.0-dev \
 "
+
 UBUN_BASIC_DEBUG_PACKAGES = "${UBUN_BASIC_PACKAGES}"
 UBUN_BASIC_PERF_PACKAGES = "${UBUN_BASIC_PACKAGES}"
 
