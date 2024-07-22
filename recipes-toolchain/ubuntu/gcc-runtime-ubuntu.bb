@@ -24,6 +24,7 @@ do_install:append(){
 #	cp -rf -H ${D}${includedir}/c++/aarch64-linux-gnu/bits/* ${D}${includedir}/c++/bits
 
 }
+FILES:libstdc++ = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libstdc++*"
 
 PACKAGES += "\
             libstdc++ \

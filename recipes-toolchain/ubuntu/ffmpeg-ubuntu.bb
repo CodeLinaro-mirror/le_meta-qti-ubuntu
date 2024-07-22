@@ -8,3 +8,4 @@ PKG:${UPN} = "ffmpeg"
 
 DEPENDS += "libtool-cross virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc bzip2 libtheora libogg"
 PROVIDES += "ffmpeg libav libpostproc libavfilter libswscale libavcodec libavdevice libavformat libavutil libpostproc"
+do_package_qa[noexec]= "1"

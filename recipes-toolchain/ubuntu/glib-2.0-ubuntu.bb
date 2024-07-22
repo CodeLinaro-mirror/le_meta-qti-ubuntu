@@ -10,3 +10,4 @@ inherit upkg_base
 PACKAGES += "${UPN}-codegen ${UPN}-utils"
 #RPROVIDES:glib-2.0 += "glib-2.0"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc virtual/libintl virtual/libiconv libffi zlib bash-completion util-linux libselinux libpcre"
+FILES:${UPN} = "/usr/*"

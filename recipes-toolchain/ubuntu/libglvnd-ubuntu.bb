@@ -7,3 +7,7 @@ LICENSE = "MIT & Apache-2.0 & PD & GPL-3.0+ & BSD-1-Clause"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  virtual/egl libx11"
 
 PROVIDES += "virtual/libgl libglvnd"
+# libglvnd and adreno both install egl inc files
+do_install:prepend() {
+   rm -rf ${DEBOUT}/usr/include/*
+}

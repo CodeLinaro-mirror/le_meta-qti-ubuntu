@@ -2276,6 +2276,7 @@ libeigen3-dev \
 #Package Required by tesseract
 UBUN_DEPENDENCES += " \
 tesseract-ocr \
+tesseract-ocr-all \
 libtesseract4 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
@@ -2310,7 +2311,6 @@ UBUN_DEV_DEPENDENCES +=  " \
 libmpich-dev \
 "
 
-
 #Package Required by assimp-ubuntu
 UBUN_DEPENDENCES +=  " \
 libassimp5 \
@@ -2327,4 +2327,46 @@ libmagic1 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libmagic-dev \
+#Package Required by libvtk9-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvtk9.1 \
+vtk9 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvtk9-dev \
+"
+
+#Package Required by openssl-ubuntu
+UBUN_DEPENDENCES +=  " \
+openssl \
+libssl3 \
+libssl3t64 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libssl-dev \
+"
+
+#Package Required by lzo-ubuntu
+UBUN_DEPENDENCES +=  " \
+liblzo2-2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+liblzo2-dev \
+"
+
+#Package Required by iniparser-ubuntu
+UBUN_DEPENDENCES +=  " \
+libiniparser1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiniparser-dev \
+"
+
+#Package Required by leptonica-ubuntu
+UBUN_DEPENDENCES +=  " \
+leptonica-progs \
+liblept5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libleptonica-dev \
 "
