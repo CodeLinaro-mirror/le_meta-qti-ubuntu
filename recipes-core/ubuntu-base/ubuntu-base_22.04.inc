@@ -1747,6 +1747,12 @@ UBUN_DEPENDENCES +=  " \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 "
+#pkgs added by ./python3-poetry-core-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+    python3-poetry-core \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+"
 #pkgs added by ./python3-more-itertools-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
     python3-more-itertools \
