@@ -193,6 +193,8 @@ def generate_packages_bb(pkgs):
 
 
 def add_conf(pkgs):
+    pkg_runtime = []
+    pkg_dev = []
     # add into tcmode-external-ubuntu.inc
     os.system("sed -i '/PROVIDER:%s /d' %s" %(RN,tcmode_path))
     os.system("sed -i '/PROVIDER:%s-/d' %s" %(RN,tcmode_path))
@@ -203,12 +205,20 @@ def add_conf(pkgs):
     os.system("echo 'SKIP_RECIPE[%s] = \"Using %s-ubuntu\"' >> %s" %(RN,RN,blacklist_path))
 
     # add into ubuntu-base.inc 
-    os.system("sed -i '$a \\\\n#Package Required by %s-ubuntu' %s" %(RN,ubuntubase_path))
-    os.system("sed -i '$a UBUN_DEPENDENCES +=  \" \\\\' %s" %(ubuntubase_path))
+    os.system("sed -i '$a \\\\n#pkgs added by %s-ubuntu.inc' %s" %(RN,ubuntubase_path))
     for pkg in pkgs:
+        if pkg.endswith('-dev') :
+            pkg_dev.append(pkg)
+        else :
+            pkg_runtime.append(pkg)
+    os.system("sed -i '$a UBUN_DEPENDENCES +=  \" \\\\' %s" %(ubuntubase_path))
+    for pkg in pkg_runtime:
         os.system("sed -i '$a %s \\\\' %s" %(pkg,ubuntubase_path))
     os.system("sed -i '$a \"' %s" %ubuntubase_path)
-
+    os.system("sed -i '$a UBUN_DEV_DEPENDENCES +=  \" \\\\' %s" %(ubuntubase_path))
+    for pkg in pkg_dev:
+        os.system("sed -i '$a %s \\\\' %s" %(pkg,ubuntubase_path))
+    os.system("sed -i '$a \"' %s" %ubuntubase_path)
 
 def get_url(ele):
     global pkg_list

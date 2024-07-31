@@ -6,5 +6,9 @@ LICENSE = "BSD-3-Clause"
 # the information of ubuntu package(s)
 
 # other configs to feed compilation
-# close QA for ffmpeg stage2 depends
-do_package_qa[noexec]= "1"
+DEPENDS += "zlib mpg123 libvorbis"
+
+do_install:append() {
+    # remove bin
+    rm -rf ${D}/usr/bin
+}

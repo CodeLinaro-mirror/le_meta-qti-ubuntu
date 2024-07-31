@@ -8,4 +8,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/l/lzo2/liblzo2-dev_2.
 SRC_URI[liblzo2-dev.md5sum] = "14d923c911aba054d8f8405c3672b528"
 
 
-PKG:${UPN} = "liblzo2-dev"
+PKG:${UPN} = "liblzo2-2"

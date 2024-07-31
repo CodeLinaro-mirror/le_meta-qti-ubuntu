@@ -8,7 +8,5 @@ LICENSE = "BSD-3-Clause"
 # other configs to feed compilation
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc python3"
 PROVIDES += "python3-numpy "
-
-do_install:append() {
-    rm -rf ${D}/usr/bin/
-}
+# QA issues check /usr/bin/python missing,but sdk need /usr/bin/python3-numpy for pkg install
+do_package_qa[noexec] = "1"

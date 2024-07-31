@@ -6,6 +6,8 @@ LICENSE = "MIT"
 # the information of ubuntu package(s)
 
 # other configs to feed compilatio
-DEPENDS = "libdrm"
-# close QA for ffmpeg stage2 depends
-do_package_qa[noexec]= "1"
+DEPENDS = "libdrm libglvnd libx11 mpg123 libvorbis libxext libxfixes"
+do_install:append() {
+    # remove bin
+    rm -rf ${D}/usr/bin
+}

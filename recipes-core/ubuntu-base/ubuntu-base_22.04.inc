@@ -2244,7 +2244,7 @@ UBUN_DEV_DEPENDENCES +=  " \
 libabsl-dev \
 "
 
-#Package Required by zbar-ubuntu
+#pkgs added by zbar-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libbarcode-zbar-perl \
 libzbargtk0 \
@@ -2327,6 +2327,8 @@ libmagic1 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libmagic-dev \
+"
+
 #Package Required by libvtk9-ubuntu
 UBUN_DEPENDENCES +=  " \
 libvtk9.1 \
@@ -2353,7 +2355,7 @@ UBUN_DEV_DEPENDENCES +=  " \
 liblzo2-dev \
 "
 
-#Package Required by iniparser-ubuntu
+#pkgs added by iniparser-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libiniparser1 \
 "
@@ -2369,8 +2371,10 @@ liblept5 \
 UBUN_DEV_DEPENDENCES +=  " \
 libleptonica-dev \
 "
-
-#Package Required by zvbi-ubuntu
+UBUN_DEV_DEPENDENCES +=  " \
+libtesseract-dev \
+"
+#pkgs added by zvbi-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libzvbi-common \
 libzvbi0 \
@@ -2522,8 +2526,7 @@ libsdl2-2.0-0 \
 UBUN_DEV_DEPENDENCES +=  " \
 libsdl2-dev \
 "
-
-#Package Required by libvpx-ubuntu
+#pkgs added by libvpx-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libvpx7 \
 vpx-tools \
@@ -2576,13 +2579,10 @@ libcdio-paranoia-dev \
 #Package Required by libcdio-ubuntu
 UBUN_DEPENDENCES +=  " \
 libcdio++1 \
-libcdio-dev \
 libcdio-utils \
 libcdio19 \
 libiso9660++0 \
 libiso9660-11 \
-libiso9660-dev \
-libudf-dev \
 libudf0 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
@@ -2615,8 +2615,7 @@ libiec61883-0 \
 UBUN_DEV_DEPENDENCES +=  " \
 libiec61883-dev \
 "
-
-#Package Required by readline-ubuntu
+#pkgs added by readline-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libreadline8 \
 readline-common \
@@ -2653,8 +2652,7 @@ UBUN_DEV_DEPENDENCES +=  " \
 ocl-icd-dev \
 ocl-icd-opencl-dev \
 "
-
-#Package Required by libass-ubuntu
+#pkgs added by libass-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libass9 \
 "
@@ -2694,8 +2692,7 @@ libsrt1.4-gnutls \
 libsrt1.4-openssl \
 srt-tools \
 "
-
-#Package Required by libvdpau-ubuntu
+#pkgs added by libvdpau-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libvdpau1 \
 vdpau-driver-all \
@@ -2711,8 +2708,7 @@ libiec61883-0 \
 UBUN_DEV_DEPENDENCES +=  " \
 libiec61883-dev \
 "
-
-#Package Required by libbpf-ubuntu
+#pkgs added by libbpf-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libbpf0 \
 "
@@ -2727,16 +2723,14 @@ libxss1 \
 UBUN_DEV_DEPENDENCES +=  " \
 libxss-dev \
 "
-
-#Package Required by libxxf86vm-ubuntu
+#pkgs added by libxxf86vm-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libxxf86vm1 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libxxf86vm-dev \
 "
-
-#Package Required by libdecor-0-ubuntu
+#pkgs added by libdecor-0-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libdecor-0-0 \
 libdecor-0-plugin-1-cairo \
@@ -2779,8 +2773,7 @@ libpgm-5.3-0 \
 UBUN_DEV_DEPENDENCES +=  " \
 libpgm-dev \
 "
-
-#Package Required by libudfread-ubuntu
+#pkgs added by libudfread-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libudfread0 \
 "
@@ -2794,4 +2787,45 @@ libsodium23 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libsodium-dev \
+"
+
+#pkgs added by libcodec2-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+codec2 \
+codec2-examples \
+libcodec2-1.0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcodec2-dev \
+"
+
+#pkgs added by serd-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libserd-0-0 \
+serdi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libserd-dev \
+"
+
+#pkgs added by sord-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libsord-0-0 \
+sordi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsord-dev \
+"
+
+#pkgs added by sratom-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libsratom-0-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsratom-dev \
+"
+
+#Package Required by python3-poetry-core-ubuntu
+UBUN_DEPENDENCES +=  " \
+python3-poetry-core \
 "

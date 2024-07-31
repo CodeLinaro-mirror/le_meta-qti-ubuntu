@@ -133,3 +133,5 @@ python () {
 RPROVDIES:apt += "apt"
 PACKAGES += "apt"
 ALLOW_EMPTY:apt = "1"
+
+ALLOW_EMPTY:ubuntu-toolchain = "1"

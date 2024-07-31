@@ -5,15 +5,6 @@ LICENSE = "GPL-2.0 | GPL-3.0 & Apache-2.0"
 
 # the information of ubuntu package(s)
 
-
-
-
-
-
-
-
-
-
 # other configs to feed compilation
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc fontconfig zlib cairo lcms glib-2.0  gobject-introspection jpeg nss openjpeg2 libpng boost tiff"
 PROVIDES += "poppler "
