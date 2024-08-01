@@ -72,5 +72,4 @@ LICENSE_x11proto-xinerama-dev = "MIT & SGI-B-2.0"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/main/x/xorgproto/x11proto-xinerama-dev_2021.5-1_all.deb;name=x11proto-xinerama-dev'
 SRC_URI[x11proto-xinerama-dev.md5sum] = "4c07d16334b06861c41467557d6965d2"
 
-# only have -dev package
 PKG:${UPN} = "x11proto-dev"
