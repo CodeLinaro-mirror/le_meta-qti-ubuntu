@@ -1,0 +1,31 @@
+# This patch file is from Qualcomm Innovation Center, Inc. and is provided under the following license:
+
+# Copyright (c) 2024 Qualcomm Innovation Center, Inc. All rights reserved.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+From cefe9ef7b95a74680f59861727ed9d29d6090935 Mon Sep 17 00:00:00 2001
+From: Zhang Jun <quic_juzha@quicinc.com>
+Date: Fri, 2 Aug 2024 17:28:33 +0800
+Subject: [PATCH] meta: remove chown step from hdcpcd
+
+Change-Id: If8eb9b68fb49f483b4eaab06d69a3bdeeff27830
+Signed-off-by: Zhang Jun <quic_juzha@quicinc.com>
+---
+ meta/recipes-connectivity/dhcpcd/dhcpcd_9.4.1.bb | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/meta/recipes-connectivity/dhcpcd/dhcpcd_9.4.1.bb b/meta/recipes-connectivity/dhcpcd/dhcpcd_9.4.1.bb
+index 21b2eebbd8..c765d3fb4a 100644
+--- a/meta/recipes-connectivity/dhcpcd/dhcpcd_9.4.1.bb
++++ b/meta/recipes-connectivity/dhcpcd/dhcpcd_9.4.1.bb
+@@ -58,7 +58,6 @@ do_install:append () {
+     install -m 0644 ${WORKDIR}/dhcpcd*.service ${D}${systemd_system_unitdir}
+ 
+     chmod 700 ${D}${DBDIR}
+-    chown dhcpcd:dhcpcd ${D}${DBDIR}
+ }
+ 
+ FILES:${PN}-dbg += "${libdir}/dhcpcd/dev/.debug"
+-- 
+2.34.1
+

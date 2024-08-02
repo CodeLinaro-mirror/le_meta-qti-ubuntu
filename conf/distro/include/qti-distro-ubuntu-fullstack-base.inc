@@ -125,6 +125,9 @@ BOOTFS_TYPE = "ext3"
 BOOTFS_BLOCK_SIZE = "4096"
 BOOTFS_SIZE_EXT3 = "96M"
 
+## dhcpcd configuration
+PREFERRED_VERSION_dhcpcd = "9.4.1"
+
 ## kernel configuration
 PREFERRED_VERSION_linux-msm = "5.15"
 PREFERRED_VERSION_linux-msm-headers = "5.15"

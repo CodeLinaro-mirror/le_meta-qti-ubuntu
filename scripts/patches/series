@@ -1,3 +1,4 @@
 0001-fix_nativesdk_issue_for_esdk.patch
 0002-fix_update_font_cache_fail_for_sdk.patch
 0001-modify_PYTHON_SYSCONFIGDATA_NAME_to_adapt_ubuntu.patch
+0001-meta-remove-chown-step-from-hdcpcd.patch
