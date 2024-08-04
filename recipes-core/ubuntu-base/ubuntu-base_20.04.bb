@@ -16,8 +16,9 @@ SRC_URI[sha256sum] = "e54a49b3f5bc1a4242167a3270d0648cabfb9c02b9a59b7a28a860a9b7
 
 INSANE_SKIP:${PN} += "already-stripped"
 INSANE_SKIP:${PN} += "installed-vs-shipped"
-DEPENDS += "fakechroot \
-            fakeroot "
+DEPENDS += "libfakechroot \
+            libfakeroot "
+DEPENDS:remove = "virtual/aarch64-linux-gnu-compilerlibs virtual/aarch64-linux-gnu-gcc virtual/libc"
 
 PACKAGE_NO_LOCALE = "1"
 PACKAGES = "${PN}"
@@ -144,13 +145,17 @@ ubuntu_post_install() {
 	popd
 	mkdir -p ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done
 	cp ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
+
+	# cache deb files fetched from apt to DL_DIR
+	mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
+	cp -n ${TMP_WKDIR}/var/cache/apt/archives/*.deb ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/
 }
 
 restore_sourcelist() {
-	if [ -e "${TMP_WKDIR}/etc/apt/sources.list_backup" ];then
-	    mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
-#	    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
-	fi
+    if [ -e "${TMP_WKDIR}/etc/apt/sources.list_backup" ];then
+        mv ${TMP_WKDIR}/etc/apt/sources.list_backup ${TMP_WKDIR}/etc/apt/sources.list
+        bbwarn "Restore ${TMP_WKDIR}/etc/apt/sources.list to default"
+    fi
 }
 
 get_rootfs_packages () {
@@ -196,20 +201,19 @@ do_create_the_links() {
 
 
 humanity_theme_install() {
-	set +e
-	fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
-	exitcode=$?
-	flag=0
-	while [[ "$exitcode" != "0" && "${flag}" -le "3" ]]; do
-		echo "humanity-icon-theme package install failed"
-		echo "re-try count: ${flag}"
-		((flag++));
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get clean"
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get update"
-		fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
-		exitcode=$?
-	done
-	set -e
+    set +e
+    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
+    exitcode=$?
+    flag=0
+    while [[ "$exitcode" != "0" && "${flag}" -le "3" ]]; do
+        echo "humanity-icon-theme package install failed"
+        echo "re-try count: ${flag}"
+        ((flag++));
+        recover_dpkg_interrupt
+        exitcode=$?
+        bbwarn "Detect dpkg interrupt and recover ret=${exitcode}"
+    done
+    set -e
 }
 
 apt_update() {
@@ -257,6 +261,15 @@ do_ubuntu_unpack() {
                 find ${DEB_CACHE_DIR} -maxdepth 1 -name "*.deb" | xargs -n10 -i cp {} ${TMP_WKDIR}/var/cache/apt/archives/
         fi
 
+        ## copy oe_filer debs cache if exists to enhance build stability on server
+        if [ -n "$(echo ${SOURCE_MIRROR_URL} | grep file:/// | grep oe_filer)" ] && [ ${cache_avaliable} -eq 0 ]; then
+                LOCAL_SOURCE_MIRROR_PATH="$(echo ${SOURCE_MIRROR_URL} | sed 's/^file:\/\///')"
+                if [ -e "${LOCAL_SOURCE_MIRROR_PATH}/cache_apt_archives" ]; then
+                        cp -n ${LOCAL_SOURCE_MIRROR_PATH}/cache_apt_archives/*.deb ${TMP_WKDIR}/var/cache/apt/archives/
+                        bbnote "copied deb files from oe_filer:$(ls -l ${TMP_WKDIR}/var/cache/apt/archives/)"
+                fi
+        fi
+
         get_rootfs_packages
 }
 
@@ -265,10 +278,11 @@ addtask do_ubuntu_unpack before do_ubuntu_basic_configure after do_unpack
 do_ubuntu_basic_configure[network] = "1"
 do_ubuntu_install[network] = "1"
 
+
 do_ubuntu_basic_configure(){
         bbnote "copy fakeroot and fakechroot lib to ubuntu-base"
-        cp  ${RECIPE_SYSROOT}/usr/lib/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
-        cp  ${RECIPE_SYSROOT}/usr/lib/libfakeroot-0.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
+        cp  ${RECIPE_SYSROOT}/usr/lib/aarch64-linux-gnu/fakechroot/libfakechroot.so ${TMP_WKDIR}/usr/lib/libfakechroot.so
+        cp  ${RECIPE_SYSROOT}/usr/lib/aarch64-linux-gnu/libfakeroot/libfakeroot-sysv.so ${TMP_WKDIR}/usr/lib/libfakeroot-sysv.so
         chmod 777 -R ${TMP_WKDIR}/var/cache/apt/archives/partial
         chmod 777 -R ${TMP_WKDIR}/var/lib/dpkg/
         sed -i '1i /usr/lib' ${TMP_WKDIR}/etc/ld.so.conf.d/aarch64-linux-gnu.conf
@@ -332,4 +346,12 @@ addtask do_ubuntu_install after do_compile before do_install
 do_install() {
 	install -d ${D}${datadir}
 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
+}
+
+recover_dpkg_interrupt() {
+    rm -rf ${TMP_WKDIR}/*
+    fakeroot tar xz --no-same-owner -f ${DL_DIR}/${UBUNTU_BASE_TAR} -C ${TMP_WKDIR}
+    get_rootfs_packages
+    do_ubuntu_basic_configure
+    fakechroot fakeroot  chroot ${TMP_WKDIR} /bin/bash -c "apt-get install humanity-icon-theme -y"
 }

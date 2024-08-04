@@ -51,7 +51,9 @@ MACHINE_FEATURES:remove = "\
     qti-vmm \
 "
 
-UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
+#UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
+#Get ubuntu rootfs provided by ubuntu-base, skip get from sysroot to decrease the overall sysroot size.
+UBUNTU_TAR_FILE="${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
 #fix for fakeroot do_rootfs chmod the dir permission to 700
 do_unpack_ubuntu_base(){
@@ -197,6 +199,10 @@ do_deb_pre() {
     do_ubuntu_rootfs
 }
 
+do_populate_sdk_pre() {
+    mkdir -p ${SDK_OUTPUT}/${SDKTARGETSYSROOT}/etc/alternatives
+}
+
 do_fix_oe_depends() {
     i=0,j=0
     cat ${IMAGE_ROOTFS}/var/lib/dpkg/status | while read -r line
@@ -238,10 +244,11 @@ EOF
     chmod +x ${IMAGE_ROOTFS}/sbin/reboot.sh
 
     #recover package postinsts
-    #mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst/*.postinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
-    #rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst
-    #mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
-    #rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
+    mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst/*.postinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst
+    mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
+    rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/libc-bin.postinst
 
 # Align with LV fstab
     cat > ${IMAGE_ROOTFS}/etc/fstab << EOF
@@ -263,6 +270,7 @@ EOF
 # Align with LV systemd config
 echo "DefaultLimitNOFILE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "DefaultLimitMSGQUEUE=infinity" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
+echo "RuntimeWatchdogSec=10" >> ${IMAGE_ROOTFS}/etc/systemd/system.conf
 echo "root - msgqueue unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
 echo "root - nofile unlimited" >> ${IMAGE_ROOTFS}/etc/security/limits.conf
 echo "ExecStartPost=/bin/loginctl enable-linger root" >> ${IMAGE_ROOTFS}/lib/systemd/system/systemd-user-sessions.service
@@ -322,6 +330,7 @@ ROOTFS_POSTINSTALL_COMMAND += "do_post_install; do_enable_adb_root; "
 ROOTFS_POSTPROCESS_COMMAND += "\
             ${@bb.utils.contains('DISTRO', 'qti-distro-ubuntu-fullstack-debug', 'do_enable_coredump; ', '', d)} \
 "
+POPULATE_SDK_PRE_TARGET_COMMAND = "do_populate_sdk_pre"
 
 def check_packages(d) :
     import re, json, os
