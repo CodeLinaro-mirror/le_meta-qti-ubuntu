@@ -463,13 +463,14 @@ EOF
     chmod +x ${IMAGE_ROOTFS}/sbin/reboot
     chmod +x ${IMAGE_ROOTFS}/sbin/reboot.sh
     #recover package postinsts
+    bbwarn "recovery pre-postinstall file"
     mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst/*.postinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
     rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/postinst
     mv ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst/*.preinst ${IMAGE_ROOTFS}/var/lib/dpkg/info/
     rm -rf ${IMAGE_ROOTFS}/var/lib/dpkg/info/preinst
 }
 
-ROOTFS_POSTPROCESS_COMMAND += "do_fs_post; "
+ROOTFS_POSTUNINSTALL_COMMAND += "do_fs_post; "
 
 ################################################
 ##### after do_rootfs: do_enable_coredump ######
