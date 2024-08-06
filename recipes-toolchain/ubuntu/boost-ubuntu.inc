@@ -260,4 +260,4 @@ LICENSE_libboost-tools-dev = "MIT"
 SRC_URI += 'http://ports.ubuntu.com/ubuntu-ports/pool/universe/b/boost-defaults/libboost-tools-dev_1.74.0.3ubuntu7_arm64.deb;name=libboost-tools-dev'
 SRC_URI[libboost-tools-dev.md5sum] = "b910b61c156e6eab57dc72ed2d01667a"
 
-PKG:${UPN} = "libboost-dev"
+PKG:${UPN} = "libboost-wave1.74.0"
