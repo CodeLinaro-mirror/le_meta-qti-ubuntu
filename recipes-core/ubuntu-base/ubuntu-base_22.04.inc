@@ -2257,3 +2257,9 @@ zbarcam-gtk \
 zbarcam-qt \
 libzbar0 \
 "
+
+#Package Required by weston
+UBUN_DEPENDENCES += " \
+weston \
+libweston-9-0 \
+"
