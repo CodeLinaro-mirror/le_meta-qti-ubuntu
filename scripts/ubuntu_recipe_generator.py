@@ -89,7 +89,7 @@ script_path = os.path.realpath(sys.argv[0])
 project_path = script_path[:script_path.rfind("/")] + "/../"
 tcmode_path = project_path + "conf/distro/include/tcmode-external-ubuntu.inc"
 blacklist_path = project_path + "conf/distro/include/recipes-pn-block.inc"
-ubuntubase_path = project_path + "recipes-core/ubuntu-base/ubuntu-base_20.04.inc"
+ubuntubase_path = project_path + "recipes-core/ubuntu-base/ubuntu-base_22.04.inc"
 
 
 def grep(filename, arg, option):
@@ -99,11 +99,14 @@ def grep(filename, arg, option):
 
 
 def bb_headerformat():
+    os.system("echo 'require %s-ubuntu.inc' >> %s-ubuntu.bb" %(RN,RN))
     os.system("echo 'inherit upkg_base' >> %s-ubuntu.bb" %RN)
     os.system("echo '' >> %s-ubuntu.bb" %RN)
     os.system("echo 'LICENSE = \"\"' >> %s-ubuntu.bb" %RN)
     os.system("echo '' >> %s-ubuntu.bb" %RN)
     os.system("echo '# the information of ubuntu package(s)' >> %s-ubuntu.bb" %RN)
+    os.system("echo '' >> %s-ubuntu.bb" %RN)
+    os.system("echo 'UBUNTU_PACKAGE_LIST = \"%s\"' >> %s" %(RN,recipe_inc_path))
 
 
 def generate_bb(pkgs,info_list):
@@ -134,12 +137,14 @@ def generate_bb(pkgs,info_list):
     # start filling bb file
     bb_headerformat()
     for deb,fulldeb,link in zip(package_names,fulldeb_names,pool_addrs):
-        os.system("echo 'SRC_URI += \"http://ports.ubuntu.com/ubuntu-ports/%s%s;name=%s\"' >> %s" %(link[0],fulldeb[0],deb[0],recipe_path))
-        os.system("echo 'SRC_URI[%s.md5sum] = \"%s\"' >> %s" %(deb[0],link[1],recipe_path))
-        os.system("echo '' >> %s" %recipe_path)
-        os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.bb" %(deb[0],RN))
+        os.system("echo 'LICENSE_%s = \" \" ' >> %s" %(deb[0],recipe_inc_path))
+        os.system("echo 'SRC_URI += \"http://ports.ubuntu.com/ubuntu-ports/%s%s;name=%s\"' >> %s" %(link[0],fulldeb[0],deb[0],recipe_inc_path))
+        os.system("echo 'SRC_URI[%s.md5sum] = \"%s\"' >> %s" %(deb[0],link[1],recipe_inc_path))
+        os.system("echo '' >> %s" %recipe_inc_path)
+        #os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.inc" %(deb[0],RN))
+    os.system("echo '' >> %s" %recipe_inc_path)
+    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_inc_path))
     os.system("echo '# other configs to feed compilation' >> %s" %recipe_path)
-    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
     os.system("echo 'DEPENDS += \"%s\"' >> %s" %(info_list[0],recipe_path))
     os.system("echo 'PROVIDES += \"%s\"' >> %s" %(info_list[1],recipe_path))
     # os.system("echo 'RDEPENDS += \"%s\"' >> %s" %(info_list[1],recipe_path))
@@ -175,12 +180,14 @@ def generate_packages_bb(pkgs):
         package_names.append(re.findall('<kbd>(.*?)_', html))
     bb_headerformat()
     for deb,fulldeb,link in zip(package_names,fulldeb_names,pool_addrs):
-        os.system("echo 'SRC_URI += \"http://ports.ubuntu.com/ubuntu-ports/%s%s;name=%s\"' >> %s" %(link[0],fulldeb[0],deb[0],recipe_path))
-        os.system("echo 'SRC_URI[%s.md5sum] = \"%s\"' >> %s" %(deb[0],link[1],recipe_path))
-        os.system("echo '' >> %s" %recipe_path)
-        os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.bb" %(deb[0],RN))
+        os.system("echo 'LICENSE_%s = \" \"' >> %s" %(deb[0],recipe_inc_path))
+        os.system("echo 'SRC_URI += \"http://ports.ubuntu.com/ubuntu-ports/%s%s;name=%s\"' >> %s" %(link[0],fulldeb[0],deb[0],recipe_inc_path))
+        os.system("echo 'SRC_URI[%s.md5sum] = \"%s\"' >> %s" %(deb[0],link[1],recipe_inc_path))
+        os.system("echo '' >> %s" %recipe_inc_path)
+        #os.system("sed -i -e '/LICENSE =/a\LICENSE_%s = \"\"' %s-ubuntu.inc" %(deb[0],RN))
     os.system("echo '# other configs to feed compilation' >> %s" %recipe_path)
-    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_path))
+    os.system("echo '' >> %s" %recipe_inc_path)
+    os.system("echo 'PKG:${UPN} = \"%s\"' >> %s" %(deb[0],recipe_inc_path))
     print("The recipe has generated:\n")
     print("    %s\n" %recipe_path)
 
@@ -189,7 +196,7 @@ def add_conf(pkgs):
     # add into tcmode-external-ubuntu.inc
     os.system("sed -i '/PROVIDER:%s /d' %s" %(RN,tcmode_path))
     os.system("sed -i '/PROVIDER:%s-/d' %s" %(RN,tcmode_path))
-    os.system("echo 'PREFERRED_PROVIDER:%s = \"%s-ubuntu\"' >> %s" %(RN,RN,tcmode_path))
+    os.system("echo 'PREFERRED_PROVIDER_%s = \"%s-ubuntu\"' >> %s" %(RN,RN,tcmode_path))
 
     # add into recipe-pn-blacklist
     os.system("sed -i '/\[%s\]/d' %s" %(RN,blacklist_path))
@@ -197,9 +204,9 @@ def add_conf(pkgs):
 
     # add into ubuntu-base.inc 
     os.system("sed -i '$a \\\\n#Package Required by %s-ubuntu' %s" %(RN,ubuntubase_path))
-    os.system("sed -i '$a UBUN_DEPENDENCES +=  \"\\\\' %s" %(ubuntubase_path))
+    os.system("sed -i '$a UBUN_DEPENDENCES +=  \" \\\\' %s" %(ubuntubase_path))
     for pkg in pkgs:
-        os.system("sed -i '$a %s\\\\' %s" %(pkg,ubuntubase_path))
+        os.system("sed -i '$a %s \\\\' %s" %(pkg,ubuntubase_path))
     os.system("sed -i '$a \"' %s" %ubuntubase_path)
 
 
@@ -358,6 +365,7 @@ if options.recipe:
     #print ("RN = %s" %RN)
 
     recipe_path = project_path + "scripts/%s-ubuntu.bb" %RN
+    recipe_inc_path = project_path + "scripts/%s-ubuntu.inc" %RN
     env_path = project_path + "../../" + "%s_env" %RN
     #env_path = "/workdir/build_dir/../glibc_env"
     sysroots_path = get_sysroots_path(env_path)
@@ -388,6 +396,7 @@ if options.recipe:
 if options.package:
     RN= options.package
     recipe_path = project_path + "scripts/%s-ubuntu.bb" %RN
+    recipe_inc_path = project_path + "scripts/%s-ubuntu.inc" %RN
     if (os.path.exists(recipe_path)):
         print ("%s-ubuntu.bb file exists, please check if need remove firstly"%RN)
         sys.exit()

@@ -27,9 +27,8 @@ BUILD_IMAGES_FROM_FEEDS = "1"
 USERADDEXTENSION = "qpermissions"
 #USERADD_PACKAGES = "${PN}"
 GROUPADD_PARAM:${PN} += " \
-                        -g 53 diag; \
-                        -g 3003 inet; \
                         -g 19 input; \
+                        -g 53 diag; \
                         -g 70 shutdown; \
                         --system systemd-journal; \
                         --system sshd; \
@@ -40,11 +39,13 @@ GROUPADD_PARAM:${PN} += " \
                         -g 1015 sdcard; \
                         -g 1301 rebooters; \
                         -g 2901 kmsg; \
+                        -g 3003 inet; \
                         -g 3004 net_raw; \
                         -g 3005 net_admin; \
                         -g 3009 readproc; \
                         -g 3010 wakelock; \
                         -g 3013 qwes; \
+                        -g 3018 gpio; \
                         "
 USERADD_PARAM:${PN}:append =  " -g diag -G root diag ;"
 # Sizes for EXT4 (in bytes)

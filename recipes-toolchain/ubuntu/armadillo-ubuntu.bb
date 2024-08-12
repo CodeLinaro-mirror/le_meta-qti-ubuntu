@@ -8,4 +8,4 @@ LICENSE = "Apache-2.0"
 
 # other configs to feed compilation
 
-DEPENDS += "lapack arpack superlu"
+DEPENDS += "lapack arpack superlu openblas"
