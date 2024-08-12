@@ -30,7 +30,7 @@ EOF
         bbwarn "Ubuntu apt-get update"
         fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "apt-get update"
     else 
-        note "Ubuntu apt-get update skip"
+        bbnote "Ubuntu apt-get update skip"
     fi
 }
 
