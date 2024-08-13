@@ -50,6 +50,7 @@ UBUN_PLATFORM_EXTRA_PACKAGES = " \
 	rfkill \
 	libterm-readkey-perl \
 	perl \
+	python-is-python3 \
 "
 
 UBUN_DEBUG_PACKAGES = " \
@@ -2268,3 +2269,11 @@ libweston-9-0 \
 UBUN_DEPENDENCES += " \
 libeigen3-dev \
 "
+
+#Package Required by tesseract
+UBUN_DEPENDENCES += " \
+tesseract-ocr \
+libtesseract-dev \
+libtesseract4 \
+"
+
