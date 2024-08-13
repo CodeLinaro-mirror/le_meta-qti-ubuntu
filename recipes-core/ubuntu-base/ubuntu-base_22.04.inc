@@ -2263,3 +2263,8 @@ UBUN_DEPENDENCES += " \
 weston \
 libweston-9-0 \
 "
+
+#Package Required by libeigen3
+UBUN_DEPENDENCES += " \
+libeigen3-dev \
+"
