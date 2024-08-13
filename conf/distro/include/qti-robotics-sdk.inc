@@ -43,6 +43,7 @@ TOOLCHAIN_TARGET_TASK:append = "${@bb.utils.contains('DISTRO_FEATURES', 'ros2-hu
     ament-lint-auto \
     foonathan-memory-staticdev \
     rclcpp \
+    rclcpp-lifecycle \
     sensor-msgs \
     nav-msgs \
     std-msgs \
