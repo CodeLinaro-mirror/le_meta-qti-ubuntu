@@ -52,6 +52,7 @@ CORE_IMAGE_EXTRA_INSTALL += " \
         qti-ib2c \
         qti-umd-gadget \
         qti-auto-framing-stabilization \
+        qti-c2-module \
 "
 
 PACKAGE_EXCLUDE += " \
