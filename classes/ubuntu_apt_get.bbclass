@@ -76,6 +76,10 @@ install_qc_dependencies_packages() {
     local qc_install_packages="$(cat ${QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL_FILE} | tr '\n' ' ')"
     bbwarn "*** Install QC Ubuntu dependencies: $qc_install_packages ***"
     if [ -n "$qc_install_packages" ]; then
+        if [ -n "${PREFERRED_UBUNTU_SOURCELIST}" ]; then
+            fakechroot fakeroot chroot ${rootfs} /bin/bash -c "sed -i '3,$ d' /etc/apt/sources.list"
+            fakechroot fakeroot chroot ${rootfs} /bin/bash -c "sed -i '2a${PREFERRED_UBUNTU_SOURCELIST}' /etc/apt/sources.list"
+        fi
         fakechroot fakeroot chroot ${rootfs} /bin/bash -c "apt-get update"
         bbnote "apt-get update done"
         fakechroot fakeroot chroot ${rootfs} /bin/bash -c "apt-get install -y ${qc_install_packages}"
