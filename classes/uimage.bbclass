@@ -324,6 +324,7 @@ do_ubuntu_rootfs(){
     mkdir -p ${IMAGE_ROOTFS}/bt_firmware
     #Create persist for qwesd
     mkdir -p ${IMAGE_ROOTFS}/persist
+    mkdir -p ${IMAGE_ROOTFS}/persist/data
     ln -sf /bin/bash   ${IMAGE_ROOTFS}/bin/sh
     # replace the cpufreq governor ondemand with schedutil
     ln -sf /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/ondemand.service
