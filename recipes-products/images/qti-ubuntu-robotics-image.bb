@@ -67,6 +67,7 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         perf \
         procrank \
         dhcpcd \
+        qrb-ros-startup \
 "
 
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
