@@ -133,7 +133,6 @@ SKIP_RECIPE[expect] = "Using ubuntu toolchain"
 SKIP_RECIPE[fakeroot] = "Using fakeroot-ubuntu"
 #SKIP_RECIPE[fakechroot] = "Using fakechroot-ubuntu"
 SKIP_RECIPE[ffmpeg] = "Using ubuntu toolchain"
-SKIP_RECIPE[file] = "Using ubuntu toolchain"
 #SKIP_RECIPE[findutils] = "Using ubuntu toolchain"
 SKIP_RECIPE[flac] = "Using flac-ubuntu"
 SKIP_RECIPE[font-alias] = "Using ubuntu toolchain"
@@ -748,3 +747,5 @@ SKIP_RECIPE[zbar] = "Using zbar-ubuntu"
 SKIP_RECIPE[abseil-cpp] = "Using abseil-cpp-ubuntu"
 
 SKIP_RECIPE[assimp] = "Using assimp-ubuntu"
+
+SKIP_RECIPE[file] = "Using file-ubuntu"
