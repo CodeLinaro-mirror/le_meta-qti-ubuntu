@@ -66,7 +66,6 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         atrace \
         perf \
         procrank \
-        dhcpcd \
 "
 
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
