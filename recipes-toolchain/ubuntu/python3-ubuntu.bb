@@ -37,8 +37,8 @@ SRC_URI[libpython3.8-stdlib.md5sum] = "663a4a5f8c1fc19684da2512c70b8c41"
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-minimal_3.8.2-1ubuntu1_arm64.deb;name=python3.8-minimal"
 SRC_URI[python3.8-minimal.md5sum] = "be8239e6243369ac02468408768debf5"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-full_3.8.10-0ubuntu1~20.04.10_arm64.deb;name=python3.8-full"
-SRC_URI[python3.8-full.md5sum] = "4b6f1cfe87199630d0e8af1fe58cee24"
+SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-full_3.8.10-0ubuntu1~20.04.11_arm64.deb;name=python3.8-full"
+SRC_URI[python3.8-full.md5sum] = "6b14a34bd688277c683f4851bd6397b4"
 
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-venv_3.8.2-1ubuntu1_arm64.deb;name=python3.8-venv"
 SRC_URI[python3.8-venv.md5sum] = "5bd74a5e05f011f3a233b7d5350f5135"
