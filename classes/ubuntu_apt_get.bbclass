@@ -43,7 +43,10 @@ download_and_extract() {
         for package in ${packages}; do
             fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "cd /var/cache/apt/archives && apt-get download  ${package}"
             bbnote "Ubuntu apt-get download ${package}"
-            dpkg -x ${APT_ROOTFS}/var/cache/apt/archives/"${package}"_*.deb "${dest_dir}"
+            for p in ${APT_ROOTFS}/var/cache/apt/archives/"${package}"_*.deb; do
+                bbnote "Ubuntu extract ${package}"
+                dpkg -x "${p}" "${dest_dir}"
+            done
         done
     else
         bbwarn "apt-get download noting!"
