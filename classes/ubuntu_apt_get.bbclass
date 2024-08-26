@@ -8,7 +8,8 @@ APT_WORKDIR="${UBUNTU_BASE_DIR}/apt-workdir"
 APT_ROOTFS="${UBUNTU_BASE_DIR}/rootfs"
 QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL_FILE="${APT_ROOTFS}/qc_ubuntu_dependencies"
 LOCK_FILE_PATH = "${APT_WORKDIR}/shared_file.lock"
-APT_LOCKFILE="${APT_WORKDIR}/apt-configure.lock"
+APT_UPDATE_LOCKFILE = "${APT_WORKDIR}/apt-update.lock"
+APT_UPDATE_EXECUTE_FLAG = "${APT_WORKDIR}/apt-update-execute.flag"
 LOCK_TIMEOUT = "8000"
 
 # Ensure that the custom apt configuration is used in fetch tasks
@@ -17,10 +18,9 @@ do_fetch[dirs] += "${APT_ROOTFS}"
 do_clean[cleandirs] += "${APT_WORKDIR}"
 
 # Function to run once apt-get update
-apt_get_update_once() {
-    if [ ! -e "${APT_LOCKFILE}" ];then
-        mkdir -p ${APT_WORKDIR}
-        touch ${APT_LOCKFILE}
+apt_get_update() {
+    if [ ! -e "${APT_UPDATE_EXECUTE_FLAG}" ];then
+        touch ${APT_UPDATE_EXECUTE_FLAG}
         touch ${LOCK_FILE_PATH}
         touch ${QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL_FILE}
         cat <<EOF > ${APT_ROOTFS}/etc/apt/apt.conf.d/99custom
@@ -34,6 +34,13 @@ EOF
     fi
 }
 
+apt_get_update_once() {
+    mkdir -p ${APT_WORKDIR}
+    if flock -x "${APT_UPDATE_LOCKFILE}"
+    then
+        apt_get_update
+    fi
+}
 
 # Function to download and extract a package to dest_directory
 download_and_extract() {
