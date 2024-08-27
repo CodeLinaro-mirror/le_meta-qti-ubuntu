@@ -14,11 +14,11 @@ LOCK_TIMEOUT = "8000"
 
 # Ensure that the custom apt configuration is used in fetch tasks
 
-do_fetch[dirs] += "${APT_ROOTFS}"
+do_fetch[dirs] += "${APT_WORKDIR} ${APT_ROOTFS}"
 do_clean[cleandirs] += "${APT_WORKDIR}"
 
 # Function to run once apt-get update
-apt_get_update() {
+apt_get_update_once() {
     if [ ! -e "${APT_UPDATE_EXECUTE_FLAG}" ];then
         touch ${APT_UPDATE_EXECUTE_FLAG}
         touch ${LOCK_FILE_PATH}
@@ -31,14 +31,6 @@ EOF
         fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "apt-get update"
     else 
         bbnote "Ubuntu apt-get update skip"
-    fi
-}
-
-apt_get_update_once() {
-    mkdir -p ${APT_WORKDIR}
-    if flock -x "${APT_UPDATE_LOCKFILE}"
-    then
-        apt_get_update
     fi
 }
 
