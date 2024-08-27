@@ -38,7 +38,7 @@ do_install[noexec] = "1"
 do_ubuntu_unpack[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[postfuncs] = "fix_symlink ubuntu_post_install"
-do_cleanup[dirs] += "${UBUNTU_BASE_DIR}"
+do_clean[cleandirs] += "${UBUNTU_BASE_DIR}"
 
 UBUNTU_KEY_LINK := ""
 UBUNTU_SOURCE_LIST := ""

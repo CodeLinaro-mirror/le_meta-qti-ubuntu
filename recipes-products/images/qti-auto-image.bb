@@ -82,6 +82,9 @@ do_unpack_ubuntu_base(){
 
         rm -f ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives/*.deb
         bbnote "Cleanup ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives"
+
+        # clear apt tmp files used by ubuntu_dependencies_agent
+        rm -rf ${UBUNTU_BASE_DIR}/apt-workdir
     fi
 
 }

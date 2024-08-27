@@ -28,6 +28,11 @@ APT::Get::AllowUnauthenticated "true";
 APT::Get::Lock-Timeout "${LOCK_TIMEOUT}";
 EOF
         bbwarn "Ubuntu apt-get update"
+        if [ -n "${PREFERRED_UBUNTU_SOURCELIST}" ]; then
+            bbnote "use PREFERRED_UBUNTU_SOURCELIST for apt_get_update_once"
+            fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "sed -i '3,$ d' /etc/apt/sources.list"
+            fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "sed -i '2a${PREFERRED_UBUNTU_SOURCELIST}' /etc/apt/sources.list"
+        fi
         fakechroot fakeroot chroot ${APT_ROOTFS} /bin/bash -c "apt-get update"
     else 
         bbnote "Ubuntu apt-get update skip"
