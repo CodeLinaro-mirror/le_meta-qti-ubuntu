@@ -10,5 +10,5 @@ LICENSE = "LGPL-2.1 | MPL-1.1 & BSD-2-clause"
 
 
 # other configs to feed compilation
-DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib"
+DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc zlib icu"
 PROVIDES += "taglib "

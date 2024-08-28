@@ -2340,7 +2340,6 @@ libvtk9-dev \
 UBUN_DEPENDENCES +=  " \
 openssl \
 libssl3 \
-libssl3t64 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libssl-dev \
@@ -2369,4 +2368,430 @@ liblept5 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libleptonica-dev \
+"
+
+#Package Required by zvbi-ubuntu
+UBUN_DEPENDENCES +=  " \
+libzvbi-common \
+libzvbi0 \
+zvbi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzvbi-dev \
+"
+
+#Package Required by shine-ubuntu
+UBUN_DEPENDENCES +=  " \
+libshine3 \
+shineenc \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libshine-dev \
+"
+
+#Package Required by twolame-ubuntu
+UBUN_DEPENDENCES +=  " \
+libtwolame0 \
+twolame \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libtwolame-dev \
+"
+
+#Package Required by xvidcore-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxvidcore4 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxvidcore-dev \
+"
+#Package Required by sndio-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsndio7.0 \
+sndio-tools \
+sndiod \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsndio-dev \
+"
+
+#Package Required by pocketsphinx-ubuntu
+UBUN_DEPENDENCES +=  " \
+gstreamer1.0-pocketsphinx \
+libpocketsphinx3 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libpocketsphinx-dev \
+"
+
+#Package Required by sphinxbase-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsphinxbase3 \
+sphinxbase-utils \
+swig-sphinxbase \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsphinxbase-dev \
+"
+
+#Package Required by libbs2b-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbs2b0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbs2b-dev \
+"
+
+#Package Required by lilv-ubuntu
+UBUN_DEPENDENCES +=  " \
+liblilv-0-0 \
+lilv-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+liblilv-dev \
+"
+
+#Package Required by rubberband-ubuntu
+UBUN_DEPENDENCES +=  " \
+librubberband2 \
+rubberband-cli \
+rubberband-ladspa \
+rubberband-vamp \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+librubberband-dev \
+"
+
+#Package Required by libvidstab-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvidstab1.1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvidstab-dev \
+"
+
+#Package Required by game-music-emu-ubuntu
+UBUN_DEPENDENCES +=  " \
+libgme0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libgme-dev \
+"
+
+#Package Required by chromaprint-ubuntu
+UBUN_DEPENDENCES +=  " \
+libchromaprint-tools \
+libchromaprint1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libchromaprint-dev \
+"
+
+#Package Required by libbluray-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbluray-bdj \
+libbluray-bin \
+libbluray2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbluray-dev \
+"
+
+#Package Required by librabbitmq-ubuntu
+UBUN_DEPENDENCES +=  " \
+amqp-tools \
+librabbitmq4 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+librabbitmq-dev \
+"
+
+#Package Required by libsoxr-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsoxr-lsr0 \
+libsoxr0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsoxr-dev \
+"
+
+#Package Required by libsdl2-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsdl2-2.0-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsdl2-dev \
+"
+
+#Package Required by libvpx-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvpx7 \
+vpx-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvpx-dev \
+"
+
+#Package Required by snappy-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsnappy1v5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsnappy-dev \
+"
+
+#Package Required by x264-ubuntu
+UBUN_DEPENDENCES +=  " \
+libx264-163 \
+x264 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libx264-dev \
+"
+
+#Package Required by libva-ubuntu
+UBUN_DEPENDENCES +=  " \
+libva-drm2 \
+libva-glx2 \
+libva-wayland2 \
+libva-x11-2 \
+libva2 \
+va-driver-all \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libva-dev \
+"
+
+#Package Required by libcdio-paranoia-ubuntu
+UBUN_DEPENDENCES +=  " \
+cd-paranoia \
+libcdio-cdda2 \
+libcdio-paranoia2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcdio-cdda-dev \
+libcdio-paranoia-dev \
+"
+
+#Package Required by libcdio-ubuntu
+UBUN_DEPENDENCES +=  " \
+libcdio++1 \
+libcdio-dev \
+libcdio-utils \
+libcdio19 \
+libiso9660++0 \
+libiso9660-11 \
+libiso9660-dev \
+libudf-dev \
+libudf0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcdio++-dev \
+libiso9660++-dev \
+"
+
+#Package Required by libraw1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libraw1394-11 \
+libraw1394-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libraw1394-dev \
+"
+
+#Package Required by libavc1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libavc1394-0 \
+libavc1394-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libavc1394-dev \
+"
+
+#Package Required by libiec61883-ubuntu
+UBUN_DEPENDENCES +=  " \
+libiec61883-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiec61883-dev \
+"
+
+#Package Required by readline-ubuntu
+UBUN_DEPENDENCES +=  " \
+libreadline8 \
+readline-common \
+rlfe \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libreadline-dev \
+"
+
+#Package Required by openal-soft-ubuntu
+UBUN_DEPENDENCES +=  " \
+libopenal-data \
+libopenal1 \
+makehrtf \
+openal-info \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libopenal-dev \
+"
+
+#Package Required by libxv-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxv1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxv-dev \
+"
+
+#Package Required by ocl-icd-ubuntu
+UBUN_DEPENDENCES +=  " \
+ocl-icd-libopencl1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+ocl-icd-dev \
+ocl-icd-opencl-dev \
+"
+
+#Package Required by libass-ubuntu
+UBUN_DEPENDENCES +=  " \
+libass9 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libass-dev \
+"
+
+#Package Required by enca-ubuntu
+UBUN_DEPENDENCES +=  " \
+enca \
+libenca0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libenca-dev \
+"
+
+#Package Required by zeromq-ubuntu
+UBUN_DEPENDENCES +=  " \
+libzmq5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzmq3-dev \
+"
+
+#Package Required by libopenmpt-ubuntu
+UBUN_DEPENDENCES +=  " \
+libopenmpt0 \
+openmpt123 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libopenmpt-dev \
+"
+
+#Package Required by srt-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsrt1.4-gnutls \
+libsrt1.4-openssl \
+srt-tools \
+"
+
+#Package Required by libvdpau-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvdpau1 \
+vdpau-driver-all \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvdpau-dev \
+"
+
+#Package Required by libiec61850-ubuntu
+UBUN_DEPENDENCES +=  " \
+libiec61883-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiec61883-dev \
+"
+
+#Package Required by libbpf-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbpf0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbpf-dev \
+"
+
+#Package Required by libxscrnsaver-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxss1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxss-dev \
+"
+
+#Package Required by libxxf86vm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxxf86vm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxxf86vm-dev \
+"
+
+#Package Required by libdecor-0-ubuntu
+UBUN_DEPENDENCES +=  " \
+libdecor-0-0 \
+libdecor-0-plugin-1-cairo \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdecor-0-dev \
+"
+
+#Package Required by jack-ubuntu
+UBUN_DEPENDENCES +=  " \
+libjack-jackd2-0 \
+jackd2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libjack-jackd2-dev \
+"
+
+#Package Required by libcaca-ubuntu
+UBUN_DEPENDENCES +=  " \
+caca-utils \
+libcaca0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcaca-dev \
+"
+
+#Package Required by libdc1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libdc1394-25 \
+libdc1394-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdc1394-dev \
+"
+
+#Package Required by libpgm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libpgm-5.3-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libpgm-dev \
+"
+
+#Package Required by libudfread-ubuntu
+UBUN_DEPENDENCES +=  " \
+libudfread0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libudfread-dev \
+"
+
+#Package Required by libsodium-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsodium23 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsodium-dev \
 "

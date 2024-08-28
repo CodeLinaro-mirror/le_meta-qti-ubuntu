@@ -11,3 +11,8 @@ LICENSE = "LGPL-2.1"
 # other configs to feed compilation
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  pulseaudio"
 PROVIDES += "mpg123 "
+
+do_install:append() {
+    # remove bin
+    rm -rf ${D}/usr/bin
+}

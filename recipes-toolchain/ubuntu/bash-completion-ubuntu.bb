@@ -9,3 +9,8 @@ LICENSE = "GPL-V2"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "bash-completion "
 RDEPENDS:${UPN} += "perl"
+# /usr/bin/dh_bash-completion requires /usr/bin/perl
+do_install:append() {
+    # remove bin
+    rm -rf ${D}/usr/bin
+}

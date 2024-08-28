@@ -7,3 +7,4 @@ LICENSE = "MIT Variant"
 
 
 # other configs to feed compilation
+DEPENDS +="zlib libtirpc expat"

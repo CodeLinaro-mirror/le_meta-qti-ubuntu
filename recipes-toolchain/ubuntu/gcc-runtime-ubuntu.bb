@@ -25,6 +25,7 @@ do_install:append(){
 
 }
 FILES:libstdc++ = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libstdc++*"
+FILES:libgomp = "${exec_prefix}/${UBUNTU_TARGET_ARCH}/lib/libgomp*"
 
 PACKAGES += "\
             libstdc++ \

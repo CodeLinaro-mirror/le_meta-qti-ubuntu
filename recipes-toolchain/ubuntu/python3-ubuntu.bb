@@ -29,7 +29,7 @@ FILES:python3-core = " /usr/bin /usr/bin/python3 /usr/bin/python3.10"
 PKG:python3-core = "python3-minimal"
 do_package_qa[noexec] = "1"
 
-#FILES:${UPN}:remove = " /usr/bin /usr/bin/* "
+FILES:${UPN}:remove = " /usr/bin /usr/bin/* "
 
 do_install:append() {
         mkdir -p ${D}${libdir}/python-sysconfigdata
@@ -45,10 +45,10 @@ do_install:append() {
                 ${D}${libdir}/python-sysconfigdata/_sysconfigdata.py
 
         # rename python3.10 to python3 for QA check in yocto
-        if [ -f "${D}/usr/bin/python3" ]; then
-            rm ${D}/usr/bin/python3 -f
-            cp ${D}/usr/bin/python3.10 ${D}/usr/bin/python3
-        fi
+        #if [ -f "${D}/usr/bin/python3" ]; then
+        #    rm ${D}/usr/bin/python3 -f
+        #    cp ${D}/usr/bin/python3.10 ${D}/usr/bin/python3
+        #fi
 }
 
 PACKAGES += "python3-core python3-dbg python3-tests python3-2to3 python3-asyncio python3-audio python3-codecs \

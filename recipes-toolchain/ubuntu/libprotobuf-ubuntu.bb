@@ -7,3 +7,5 @@ LICENSE = "BSD-3-Clause"
 
 # other configs to feed compilation
 PROVIDES += "libprotobuf-native"
+DEPENDS += "zlib"
+PROVIDES += "libprotobuf-native nativesdk-libprotobuf"
