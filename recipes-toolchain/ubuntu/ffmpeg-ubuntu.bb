@@ -14,7 +14,7 @@ libsoxr xz zlib libwebp dav1d librsvg glib-2.0 cairo aom lame openjpeg2 speex li
 fribidi fontconfig freetype libssh gnutls libxml2 libcaca libdc1394 mpg123 libudfread libsodium libpgm \
 "
 # remove for osg review
-#DEPENDS += "libgsm norm flite zimg libmysofa libglu imlib2"
+DEPENDS += "libgsm norm flite zimg libmysofa libglu imlib2"
 
 PROVIDES += "ffmpeg libav libpostproc libavfilter libswscale libavcodec libavdevice libavformat libavutil libpostproc"
 # close QA for ffmpeg stage 2 recipes

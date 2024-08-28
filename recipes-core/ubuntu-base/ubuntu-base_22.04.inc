@@ -2829,3 +2829,61 @@ libsratom-dev \
 UBUN_DEPENDENCES +=  " \
 python3-poetry-core \
 "
+#Package Required by flite-ubuntu
+UBUN_DEPENDENCES +=  " \
+flite \
+libflite1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+flite1-dev \
+"
+
+#Package Required by libglu-ubuntu
+UBUN_DEPENDENCES +=  " \
+libglu1-mesa \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libglu1-mesa-dev \
+"
+
+#Package Required by imlib2-ubuntu
+UBUN_DEPENDENCES +=  " \
+libimlib2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libimlib2-dev \
+"
+
+#Package Required by norm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libnorm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libnorm-dev \
+"
+
+#Package Required by libgsm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libgsm-tools \
+libgsm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libgsm1-dev \
+"
+
+#Package Required by zimg-ubuntu
+UBUN_DEPENDENCES +=  " \
+libzimg2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzimg-dev \
+"
+
+#Package Required by libmysofa-ubuntu
+UBUN_DEPENDENCES +=  " \
+libmysofa-utils \
+libmysofa1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libmysofa-dev \
+"
