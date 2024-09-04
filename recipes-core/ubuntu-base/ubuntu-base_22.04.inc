@@ -2277,3 +2277,12 @@ libtesseract-dev \
 libtesseract4 \
 "
 
+
+#Package Required by assimp-ubuntu
+UBUN_DEPENDENCES +=  " \
+libassimp5 \
+assimp-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libassimp-dev \
+"
