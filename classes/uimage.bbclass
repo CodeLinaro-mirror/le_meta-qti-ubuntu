@@ -452,7 +452,7 @@ EOF
 KERNEL=="kgsl-3d0", MODE="0666"
 EOF
     cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/dma_heap.rules << EOF
-SUBSYSTEM=="dma_heap", KERNEL=="qcom,system", GROUP="system", MODE="0640"
+SUBSYSTEM=="dma_heap", KERNEL=="qcom,system", GROUP="system", MODE="0660"
 EOF
     cat > ${IMAGE_ROOTFS}/etc/udev/rules.d/render.rules << EOF
 SUBSYSTEM=="drm", KERNEL=="renderD*", GROUP="render", MODE="0666"

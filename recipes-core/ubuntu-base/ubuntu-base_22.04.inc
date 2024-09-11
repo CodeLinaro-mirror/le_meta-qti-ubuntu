@@ -2277,3 +2277,21 @@ libtesseract-dev \
 libtesseract4 \
 "
 
+
+#Package Required by assimp-ubuntu
+UBUN_DEPENDENCES +=  " \
+libassimp5 \
+assimp-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libassimp-dev \
+"
+
+#Package Required by file-ubuntu
+UBUN_DEPENDENCES +=  " \
+file \
+libmagic1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libmagic-dev \
+"
