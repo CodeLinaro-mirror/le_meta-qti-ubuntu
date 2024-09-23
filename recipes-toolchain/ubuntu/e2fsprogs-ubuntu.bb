@@ -1,4 +1,4 @@
-# inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.0-only & GPL-2.0-only & MIT-Style"
 LICENSE:e2fsprogs = "GPL-2.0-only"

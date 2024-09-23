@@ -34,10 +34,11 @@ DEB_CACHE_TARBALL_DIR  = "${TOPDIR}/../deb_cache"
 do_unpack[noexec] = "1"
 do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
+do_install[noexec] = "1"
 do_ubuntu_unpack[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[postfuncs] = "fix_symlink ubuntu_post_install"
-do_cleanup[dirs] += "${UBUNTU_BASE_DIR}"
+do_clean[cleandirs] += "${UBUNTU_BASE_DIR}"
 
 UBUNTU_KEY_LINK := ""
 UBUNTU_SOURCE_LIST := ""
@@ -345,12 +346,12 @@ do_ubuntu_install() {
     # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0
     # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0
 }
-addtask do_ubuntu_install after do_compile before do_install
+addtask do_ubuntu_install after do_compile
 
-do_install() {
-	install -d ${D}${datadir}
-	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
-}
+# do_install() {
+# 	install -d ${D}${datadir}
+# 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
+# }
 
 recover_dpkg_interrupt() {
     rm -rf ${TMP_WKDIR}/*
