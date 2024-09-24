@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "X11 & MIT & GPL-2.0-or-later & Apache-2.0 & BSD-3-Clause"
 LICENSE:libevdev2 = "X11 & MIT & GPL-2.0-or-later & Apache-2.0 & BSD-3-Clause"
 LICENSE:libevdev-dev = "X11 & MIT & GPL-2.0-or-later & Apache-2.0 & BSD-3-Clause"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libevdev/libevdev-dev_1.9.0+dfsg-1_arm64.deb;name=libevdev-dev"
-SRC_URI[libevdev-dev.md5sum] = "1db02ed1b82d6008170ba0e1de13cd1b"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libevdev/libevdev2_1.9.0+dfsg-1_arm64.deb;name=libevdev2"
-SRC_URI[libevdev2.md5sum] = "3405d5ab302ef8ea58ca7b1ed50a4098"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libevdev-dev libevdev2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libevdev2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libevdev2"

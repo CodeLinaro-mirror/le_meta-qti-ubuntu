@@ -9,8 +9,7 @@ TOOLCHAIN_TARGET_TASK:remove = " libgomp-dev libgomp-staticdev"
 
 inherit extrausers
 inherit core-image
-#require include/mdm-ota-target-image-ubi.inc
-#require include/ubuntu-ota-target-image-ext4.inc
+inherit ubuntu_apt_get
 
 #MULTILIBRE_ALLOW_REP =. "/usr/include/python2.7/*|${base_bindir}|${base_sbindir}|${bindir}|${sbindir}|${libexecdir}|${sysconfdir}|${nonarch_base_libdir}/udev|/lib/modules/[^/]*/modules.*|"
 
@@ -51,24 +50,51 @@ MACHINE_FEATURES:remove = "\
     qti-vmm \
 "
 
-#UBUNTU_TAR_FILE="${STAGING_DIR_HOST}/usr/share/ubuntu-base-20.04.3-base-arm64.tar.gz"
-#Get ubuntu rootfs provided by ubuntu-base, skip get from sysroot to decrease the overall sysroot size.
-UBUNTU_TAR_FILE="${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/ubuntu-base-20.04.3-base-arm64.tar.gz"
 
 #fix for fakeroot do_rootfs chmod the dir permission to 700
 do_unpack_ubuntu_base(){
     bbwarn "*****************do_unpack_ubuntu_base****************************"
-    if [ ! -d "${APTCONF_TARGET}/rootfs_base" ];then
-        mkdir ${APTCONF_TARGET}/rootfs_base
-        tar -xf ${UBUNTU_TAR_FILE} --exclude=dev -C ${APTCONF_TARGET}/rootfs_base
+
+    # cp -r ${UBUNTU_BASE_DIR}/rootfs ${APTCONF_TARGET}/rootfs
+    bbwarn "***********Install QC dependencies packages in ${UBUNTU_BASE_DIR}/rootfs**************"
+
+    install_qc_dependencies_packages "${UBUNTU_BASE_DIR}/rootfs"
+    exitcode=$?
+    if [ "$exitcode" != "0" ]; then
+        bberror "QC dependencies packages install failed, please check!"
+    else
+        #fix pre_postinsts
+        mkdir -p ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/postinst
+        mv ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/*.postinst ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/postinst || true
+        mkdir -p ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/preinst
+        mv ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/*.preinst ${UBUNTU_BASE_DIR}/rootfs/var/lib/dpkg/info/preinst || true
+        bbnote "Update dpkg database for Yocto to install all packages"
+        
+        if [ -e "${UBUNTU_BASE_DIR}/rootfs/etc/apt/sources.list_backup" ];then
+            mv ${UBUNTU_BASE_DIR}/rootfs/etc/apt/sources.list_backup ${UBUNTU_BASE_DIR}/rootfs/etc/apt/sources.list
+            bbnote "Restore ${UBUNTU_BASE_DIR}/rootfs/etc/apt/sources.list to default"
+        fi
+
+        # cache deb files fetched from apt to DL_DIR
+        mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
+        cp -n ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives/*.deb ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/
+        bbnote "Cache ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives in ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/"
+
+        rm -f ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives/*.deb
+        bbnote "Cleanup ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives"
+
+        # clear apt tmp files used by ubuntu_dependencies_agent
+        rm -rf ${UBUNTU_BASE_DIR}/apt-workdir
     fi
+
 }
 addtask do_unpack_ubuntu_base after do_prepare_recipe_sysroot before do_rootfs
 
 do_ubuntu_rootfs(){
     bbwarn "*****************do_ubuntu_rootfs BEGIN****************************"
     rm ${IMAGE_ROOTFS} -rf
-    cp -r ${APTCONF_TARGET}/rootfs_base ${APTCONF_TARGET}/rootfs
+    cp -r ${UBUNTU_BASE_DIR}/rootfs ${IMAGE_ROOTFS}
+
     install -m 0751 -d ${IMAGE_ROOTFS}/dev
     install -m 0777 -d ${IMAGE_ROOTFS}/tmp
     chown -R root:root ${IMAGE_ROOTFS}/bin/su
@@ -548,3 +574,4 @@ do_makesystem[depends] += "${PN}:do_flush_pseudodb"
 # do_image_complete[depends] += "${PN}:do_image"
 do_check_packages[depends] += "${PN}:do_rootfs"
 #do_unpack_ubuntu_base[depends] += "${PN}:do_makeboot"
+do_unpack_ubuntu_base[depends] += "ubuntu-base:do_ubuntu_install"

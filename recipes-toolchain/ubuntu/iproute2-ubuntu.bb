@@ -1,11 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2"
 LICENSE_iproute2 = "GPL-2"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/i/iproute2/iproute2_5.5.0-1ubuntu1_arm64.deb;name=iproute2"
-SRC_URI[iproute2.md5sum] = "263b17093c6885b58512c4e150bd8c01"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "iproute2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " iproute2"
 
 # other configs to feed compilation
 PKG_${UPN} = "iproute2"
+

@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-or-later & LGPL-2.0-or-later"
 LICENSE:libsbc1 = "GPL-2.0-or-later & LGPL-2.0-or-later"
 LICENSE:libsbc-dev = "GPL-2.0-or-later & LGPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/sbc/libsbc-dev_1.4-1_arm64.deb;name=libsbc-dev"
-SRC_URI[libsbc-dev.md5sum] = "db18e08f0d60234761e93df24e35263a"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/s/sbc/libsbc1_1.4-1_arm64.deb;name=libsbc1"
-SRC_URI[libsbc1.md5sum] = "949bc6771eea8a98adf662babee774b1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libsbc-dev libsbc1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libsbc1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libsbc1"

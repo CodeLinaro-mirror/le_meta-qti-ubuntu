@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "BSD-3-Clause"
 LICENSE:python3-numpy = "BSD-3-Clause"
 LICENSE:python-numpy = "BSD-3-Clause"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python-numpy/python-numpy_1.16.5-2ubuntu7_arm64.deb;name=python-numpy"
-SRC_URI[python-numpy.md5sum] = "0345a612e8e7ffcb80bb04a7a439f967"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/numpy/python3-numpy_1.17.4-5ubuntu3_arm64.deb;name=python3-numpy"
-SRC_URI[python3-numpy.md5sum] = "4230382094222fe5454fdd92ac3b6fa4"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "python-numpy python3-numpy"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " python-numpy python3-nump"
 
 # other configs to feed compilation
 PKG:${UPN} = "python3-numpy"

@@ -1,17 +1,14 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-3.0-or-later & GPL-2.0-or-later"
 LICENSE:libgmp10 = "LGPL-3.0-or-later & GPL-2.0-or-later"
 LICENSE:libgmp-dev = "LGPL-3.0-or-later & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gmp/libgmp-dev_6.2.0+dfsg-4_arm64.deb;name=libgmp-dev"
-SRC_URI[libgmp-dev.md5sum] = "0cb75605d1a0475124f2becfd92e59ba"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gmp/libgmp10_6.2.0+dfsg-4_arm64.deb;name=libgmp10"
-SRC_URI[libgmp10.md5sum] = "58f7fae1af1a46074d0f429bbfec57ab"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgmp-dev libgmp10"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libgmp10"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgmp10"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc "
 PROVIDES += "gmp "
+

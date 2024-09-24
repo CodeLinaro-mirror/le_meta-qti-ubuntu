@@ -101,3 +101,6 @@ PACKAGES += " \
             libasan-dev libubsan-dev liblsan-dev libtsan-dev \
             libasan-staticdev libubsan-staticdev liblsan-staticdev libtsan-staticdev \
             "
+
+# QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgfortran-10-dev libgfortran5 libiberty-dev libatomic1 libgomp1 libitm1 liblsan0 libstdc++-10-dev libstdc++6 libtsan0"
+# QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libgfortran5 libatomic1 libgomp1 libitm1 liblsan0 libstdc++6 libstdc++-10-dev libtsan0"

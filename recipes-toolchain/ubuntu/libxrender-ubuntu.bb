@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT"
 LICENSE:libxrender1 = "MIT"
 LICENSE:libxrender-dev = "MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrender/libxrender-dev_0.9.10-1_arm64.deb;name=libxrender-dev"
-SRC_URI[libxrender-dev.md5sum] = "2d09206560e001bcb9b455ea92504bb8"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libx/libxrender/libxrender1_0.9.10-1_arm64.deb;name=libxrender1"
-SRC_URI[libxrender1.md5sum] = "bc735af99800cf2014aa58b2ec4c1c44"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libxrender-dev libxrender1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libxrender1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libxrender1"

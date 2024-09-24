@@ -1,19 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "BSD-4-clause & GPL-3.0-or-later"
 LICENSE:libsasl2-2 = "BSD-4-clause & GPL-3.0-or-later"
 LICENSE:libsasl2-modules = "BSD-4-clause & GPL-3.0-or-later"
 LICENSE:libsasl2-dev = "BSD-4-clause & GPL-3.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl2-dev_2.1.27+dfsg-2_arm64.deb;name=libsasl2-dev"
-SRC_URI[libsasl2-dev.md5sum] = "d3f2396ab22188c299d991591bf90952"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl2-modules_2.1.27+dfsg-2_arm64.deb;name=libsasl2-modules"
-SRC_URI[libsasl2-modules.md5sum] = "7fa9f417c0c9ceca7e1bacb5c887a465"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/c/cyrus-sasl2/libsasl2-2_2.1.27+dfsg-2_arm64.deb;name=libsasl2-2"
-SRC_URI[libsasl2-2.md5sum] = "9b1c5813544e614d2c1fb01bcbd4e5e6"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libsasl2-dev libsasl2-modules libsasl2-2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libsasl2-modules libsasl2-2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libsasl2-2"

@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT"
 LICENSE:libmtdev-dev = "MIT"
 LICENSE:libmtdev1 = "MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mtdev/libmtdev1_1.1.5-1.1_arm64.deb;name=libmtdev1"
-SRC_URI[libmtdev1.md5sum] = "20e25721223a2fe03203a83bc881853e"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/m/mtdev/libmtdev-dev_1.1.5-1.1_arm64.deb;name=libmtdev-dev"
-SRC_URI[libmtdev-dev.md5sum] = "c595b8d042359e3c3cd737c31f2e031a"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libmtdev1 libmtdev-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libmtdev1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libmtdev1"

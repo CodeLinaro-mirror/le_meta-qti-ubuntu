@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.0-or-later & GPL-2.0-or-later"
 LICENSE:gstreamer1.0-plugins-ugly = "LGPL-2.0-or-later & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/g/gst-plugins-ugly1.0/gstreamer1.0-plugins-ugly_1.16.2-2build1_arm64.deb;name=gstreamer1.0-plugins-ugly"
-SRC_URI[gstreamer1.0-plugins-ugly.md5sum] = "02a4ea019bd8ce82acee00a314803257"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "gstreamer1.0-plugins-ugly"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " gstreamer1.0-plugins-ugly"
 
 # other configs to feed compilation
 PKG:${UPN} = "gstreamer1.0-plugins-ugly"

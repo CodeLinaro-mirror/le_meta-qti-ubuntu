@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-only"
 LICENSE:bridge-utils = "GPL-2.0-only"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/b/bridge-utils/bridge-utils_1.6-2ubuntu1_arm64.deb;name=bridge-utils"
-SRC_URI[bridge-utils.md5sum] = "6b7147583c6ae6b45adb00b056200781"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "bridge-utils"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " bridge-utils"
 
 # other configs to feed compilation
 PKG:${UPN} = "bridge-utils"

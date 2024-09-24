@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later & GPL-2.0-or-later"
 LICENSE:libgcrypt20 = "LGPL-2.1-or-later & GPL-2.0-or-later"
 LICENSE:libgcrypt20-dev = "LGPL-2.1-or-later & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libgcrypt20-dev_1.8.5-5ubuntu1_arm64.deb;name=libgcrypt20-dev"
-SRC_URI[libgcrypt20-dev.md5sum] = "210044bb48a6629b772c1ba4a71c8b4a"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libg/libgcrypt20/libgcrypt20_1.8.5-5ubuntu1_arm64.deb;name=libgcrypt20"
-SRC_URI[libgcrypt20.md5sum] = "61217026493caca5224939cc99e8b17a"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgcrypt20-dev libgcrypt20"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libgcrypt20"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgcrypt20"

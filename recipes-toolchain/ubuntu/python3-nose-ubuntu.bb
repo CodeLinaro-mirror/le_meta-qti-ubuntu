@@ -1,16 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "BSD-3-Clause"
 LICENSE:python3-nose = "BSD-3-Clause"
 LICENSE:python-nose = "BSD-3-Clause"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/n/nose/python-nose_1.3.7-5_all.deb;name=python-nose"
-SRC_URI[python-nose.md5sum] = "cf4eab99af834f6084ac6a75fbf838e2"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/n/nose/python3-nose_1.3.7-5_all.deb;name=python3-nose"
-SRC_URI[python3-nose.md5sum] = "5088c03a3f046acafc23189077af64ba"
-
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "python-nose python3-nose"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " python-nose python3-nose"
 # other configs to feed compilation
 PKG:${UPN} = "python3-nose"
 DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  python3  python3"

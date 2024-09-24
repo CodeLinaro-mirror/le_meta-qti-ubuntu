@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-3.0-or-later | GPL-2.0-or-later & GPL-3.0-or-later | GFDL-1.2+ & MIT"
 LICENSE:libunistring2 = "LGPL-3.0-or-later | GPL-2.0-or-later & GPL-3.0-or-later | GFDL-1.2+ & MIT"
 LICENSE:libunistring-dev = "LGPL-3.0-or-later | GPL-2.0-or-later & GPL-3.0-or-later | GFDL-1.2+ & MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libu/libunistring/libunistring-dev_0.9.10-2_arm64.deb;name=libunistring-dev"
-SRC_URI[libunistring-dev.md5sum] = "431f6a68ffb8a395df01d2eba454c76b"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libu/libunistring/libunistring2_0.9.10-2_arm64.deb;name=libunistring2"
-SRC_URI[libunistring2.md5sum] = "418c1646f62589ef1e0755f1e1653d93"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libunistring-dev libunistring2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libunistring2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libunistring2"

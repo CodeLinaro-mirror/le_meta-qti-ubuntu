@@ -1,14 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later & GPL-3.0-or-later"
 LICENSE:libgnutls28-dev = "LGPL-2.1-or-later & GPL-3.0-or-later"
 LICENSE:ibgnutls30 = "LGPL-2.1-or-later & GPL-3.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gnutls28/libgnutls28-dev_3.6.13-2ubuntu1_arm64.deb;name=libgnutls28-dev"
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gnutls28/libgnutls30_3.6.13-2ubuntu1_arm64.deb;name=libgnutls30"
-SRC_URI[libgnutls30.md5sum] = "6978fc5b135070bb531e225da0c352e5"
-SRC_URI[libgnutls28-dev.md5sum] = "5c978b6e115ff0a1ef78566156c2183d"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgnutls28-dev libgnutls30"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libgnutls30"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgnutls30"

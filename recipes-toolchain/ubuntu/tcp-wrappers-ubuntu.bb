@@ -1,4 +1,4 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "Various licenses"
 LICENSE:libwrap0 = "Various licenses"
@@ -7,12 +7,8 @@ LIC_FILES_CHKSUM = "\
     file://https://changelogs.ubuntu.com/changelogs/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.q-30/copyright;md5=aebfac90929f6a69f2aa763213476b7d \
 "
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tcp-wrappers/libwrap0-dev_7.6.q-30_arm64.deb;name=libwrap0-dev"
-SRC_URI[libwrap0-dev.md5sum] = "b5a890cee8bb33d2619c9e73e62b0571"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/t/tcp-wrappers/libwrap0_7.6.q-30_arm64.deb;name=libwrap0"
-SRC_URI[libwrap0.md5sum] = "03743e521b067cbdc32febe24d93422c"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libwrap0-dev libwrap0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libwrap0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libwrap0"

@@ -1,19 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
 LICENSE:libgstreamer-plugins-good1.0-0 = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
 LICENSE:libgstreamer-plugins-good1.0-dev = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
 LICENSE:gstreamer1.0-plugins-good = "LGPL-2.0-or-later & LGPL-2.1-or-later & MIT & GPL-2.0-or-later & BSD"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0/gstreamer1.0-plugins-good_1.16.2-1ubuntu2_arm64.deb;name=gstreamer1.0-plugins-good"
-SRC_URI[gstreamer1.0-plugins-good.md5sum] = "c45edd1448e396b0a20d5a3ef19b1cdf"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0/libgstreamer-plugins-good1.0-dev_1.16.2-1ubuntu2_arm64.deb;name=libgstreamer-plugins-good1.0-dev"
-SRC_URI[libgstreamer-plugins-good1.0-dev.md5sum] = "e719899269a179785a0687570c049e8c"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gst-plugins-good1.0/libgstreamer-plugins-good1.0-0_1.16.2-1ubuntu2_arm64.deb;name=libgstreamer-plugins-good1.0-0"
-SRC_URI[libgstreamer-plugins-good1.0-0.md5sum] = "52807278f59cf38f5501e43f8f465bad"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-dev libgstreamer-plugins-good1.0-0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " gstreamer1.0-plugins-good libgstreamer-plugins-good1.0-0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgstreamer-plugins-good1.0-0"

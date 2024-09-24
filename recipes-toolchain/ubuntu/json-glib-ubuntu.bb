@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later"
 LICENSE:libjson-glib-1.0-0 = "LGPL-2.1-or-later"
 LICENSE:libjson-glib-dev = "LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/j/json-glib/libjson-glib-dev_1.4.4-2ubuntu2_arm64.deb;name=libjson-glib-dev"
-SRC_URI[libjson-glib-dev.md5sum] = "226aff0abae51ac99c41c9f5ec181085"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/j/json-glib/libjson-glib-1.0-0_1.4.4-2ubuntu2_arm64.deb;name=libjson-glib-1.0-0"
-SRC_URI[libjson-glib-1.0-0.md5sum] = "4966bce93fb949f72c1be7950e179e20"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libjson-glib-dev libjson-glib-1.0-0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libjson-glib-1.0-0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libjson-glib-1.0-0"

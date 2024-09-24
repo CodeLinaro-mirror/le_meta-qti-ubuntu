@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later | MPL-1.1 | GPL-2.0-or-later"
 LICENSE:libgraphite2-dev = "LGPL-2.1-or-later | MPL-1.1 | GPL-2.0-or-later"
 LICENSE:libgraphite2-3 = "LGPL-2.1-or-later | MPL-1.1 | GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/graphite2/libgraphite2-3_1.3.13-11build1_arm64.deb;name=libgraphite2-3"
-SRC_URI[libgraphite2-3.md5sum] = "3bb6331fdcffdd560d8e9940705aef68"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/graphite2/libgraphite2-dev_1.3.13-11build1_arm64.deb;name=libgraphite2-dev"
-SRC_URI[libgraphite2-dev.md5sum] = "d3fc4e78cb7ae10ebcae86f472e2c125"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libgraphite2-3 libgraphite2-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = "libgraphite2-3"
 
 # other configs to feed compilation
 PKG:${UPN} = "libgraphite2-3"

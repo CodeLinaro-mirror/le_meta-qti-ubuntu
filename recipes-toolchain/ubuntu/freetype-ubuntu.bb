@@ -1,21 +1,14 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "FTL | GPL-2.0-or-later"
 LICENSE:libfreetype6 = "FTL | GPL-2.0-or-later"
 LICENSE:libfreetype-dev = "FTL | GPL-2.0-or-later"
 LICENSE:libfreetype6-dev = "FTL | GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetype6-dev_2.10.1-2_arm64.deb;name=libfreetype6-dev"
-SRC_URI[libfreetype6-dev.md5sum] = "e058563294c86618e823cab0ba602ac1"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetype-dev_2.10.1-2_arm64.deb;name=libfreetype-dev"
-SRC_URI[libfreetype-dev.md5sum] = "cde1fce8d0242e6d0bf41f7504319107"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/f/freetype/libfreetype6_2.10.1-2_arm64.deb;name=libfreetype6"
-SRC_URI[libfreetype6.md5sum] = "b5ef6ccb4008937e79a8d60dda803f74"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libfreetype6-dev libfreetype-dev libfreetype6"
 
 # other configs to feed compilation
 PKG:${UPN} = "libfreetype6"
 
 DEPENDS = "libpng zlib" 
+

@@ -26,17 +26,19 @@ PACKAGES = "${PN}"
 lsb_release = "focal"
 arch_ubuntu = "arm64"
 
-TMP_WKDIR = "${WORKDIR}/ubuntu_base_tmp"
+TMP_WKDIR = "${WORKDIR}/rootfs"
 DEB_CACHE_DIR  = "${WORKDIR}/deb_cache"
 DEB_CACHE_TARBALL_DIR  = "${TOPDIR}/../deb_cache"
+
 
 do_unpack[noexec] = "1"
 do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
+do_install[noexec] = "1"
 do_ubuntu_unpack[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
 do_ubuntu_install[dirs] += "${TMP_WKDIR} ${DEB_CACHE_DIR}"
-do_ubuntu_install[postfuncs] = "restore_sourcelist fix_symlink ubuntu_post_install"
-
+do_ubuntu_install[postfuncs] = "fix_symlink ubuntu_post_install"
+do_clean[cleandirs] += "${UBUNTU_BASE_DIR}"
 
 UBUNTU_KEY_LINK := ""
 UBUNTU_SOURCE_LIST := ""
@@ -138,17 +140,20 @@ python fix_symlink() {
 }
 
 ubuntu_post_install() {
-	pushd ${TMP_WKDIR}
-	fakeroot touch ./${UBUNTU_BASE_TAR}
-	chmod 777 ./etc/ssh/ssh_import_id
-	fakeroot tar -cpzf ${UBUNTU_BASE_TAR} --exclude=./${UBUNTU_BASE_TAR} --one-file-system ./
-	popd
-	mkdir -p ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done
-	cp ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
+    mkdir -p ${UBUNTU_BASE_DIR}/rootfs
+    cp -an ${TMP_WKDIR} ${UBUNTU_BASE_DIR}
+    # pushd ${TMP_WKDIR}
+    # fakeroot touch ./${UBUNTU_BASE_TAR}
+    # chmod 777 ./etc/ssh/ssh_import_id
+    # fakeroot tar -cpzf ${UBUNTU_BASE_TAR} --exclude=./${UBUNTU_BASE_TAR} --one-file-system ./
+    # fakeroot tar -xf ${UBUNTU_BASE_TAR} --exclude=dev -C ${UBUNTU_BASE_DIR}/rootfs
+    # popd
+    # mkdir -p ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done
+    # cp -n ${TMP_WKDIR}/${UBUNTU_BASE_TAR} ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/
 
-	# cache deb files fetched from apt to DL_DIR
-	mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
-	cp -n ${TMP_WKDIR}/var/cache/apt/archives/*.deb ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/
+    # cache deb files fetched from apt to DL_DIR
+    # mkdir -p ${EXTERNAL_TOOLCHAIN}/cache_apt_archives
+    # cp -n ${TMP_WKDIR}/var/cache/apt/archives/*.deb ${EXTERNAL_TOOLCHAIN}/cache_apt_archives/
 }
 
 restore_sourcelist() {
@@ -188,7 +193,7 @@ get_rootfs_packages () {
 	then
 		UBUN_ROOTFS_PACKAGE="${UBUN_FULLSTACK_DEBUG_PACKAGES}"
 	fi
-	bbnote "packages: ${UBUN_ROOTFS_PACKAGE}"
+	bbwarn "packages: ${UBUN_ROOTFS_PACKAGE}"
 }
 
 # Go to persistent-storage.rules and create bootdevice/by-name symlinks with gpt
@@ -341,12 +346,12 @@ do_ubuntu_install() {
     # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0.0.0
     # rm -rf ${TMP_WKDIR}/usr/lib/aarch64-linux-gnu/libEGL_mesa.so.0
 }
-addtask do_ubuntu_install after do_compile before do_install
+addtask do_ubuntu_install after do_compile
 
-do_install() {
-	install -d ${D}${datadir}
-	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
-}
+# do_install() {
+# 	install -d ${D}${datadir}
+# 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
+# }
 
 recover_dpkg_interrupt() {
     rm -rf ${TMP_WKDIR}/*

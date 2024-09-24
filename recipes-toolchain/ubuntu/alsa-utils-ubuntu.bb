@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "GPL-2.0-only & LGPL-2.0-or-later"
 LICENSE:alsa-utils = "GPL-2.0-only & LGPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/a/alsa-utils/alsa-utils_1.2.2-1ubuntu1_arm64.deb;name=alsa-utils"
-SRC_URI[alsa-utils.md5sum] = "5daedeb56e51bf8bf515c85afc7aee5e"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "alsa-utils"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " alsa-utils"
 
 # other configs to feed compilation
 PKG:${UPN} = "alsa-utils"

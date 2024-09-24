@@ -1,19 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later"
 LICENSE:libodbc1 = "LGPL-2.1-or-later"
 LICENSE:unixodbc-dev = "LGPL-2.1-or-later"
 LICENSE:odbcinst1debian2 = "LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/unixodbc/odbcinst1debian2_2.3.6-0.1build1_arm64.deb;name=odbcinst1debian2"
-SRC_URI[odbcinst1debian2.md5sum] = "493790f406ebb87574981eb72013b0e5"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/unixodbc/unixodbc-dev_2.3.6-0.1build1_arm64.deb;name=unixodbc-dev"
-SRC_URI[unixodbc-dev.md5sum] = "940f68bffdaba5d290c926ae9100df03"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/u/unixodbc/libodbc1_2.3.6-0.1build1_arm64.deb;name=libodbc1"
-SRC_URI[libodbc1.md5sum] = "47f80c13d9a1a66267fa678a3211f869"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "odbcinst1debian2 unixodbc-dev libodbc1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " odbcinst1debian2 libodbc1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libodbc1"

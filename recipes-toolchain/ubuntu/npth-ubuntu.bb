@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later"
 LICENSE:libnpth0 = "LGPL-2.1-or-later"
 LICENSE:libnpth0-dev = "LGPL-2.1-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/npth/libnpth0-dev_1.6-1_arm64.deb;name=libnpth0-dev"
-SRC_URI[libnpth0-dev.md5sum] = "8d6c384e9cf465da03e94667ce718626"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/n/npth/libnpth0_1.6-1_arm64.deb;name=libnpth0"
-SRC_URI[libnpth0.md5sum] = "5ee01d929fb4babb17baf4ad2c751557"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libnpth0-dev libnpth0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libnpth0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libnpth0"

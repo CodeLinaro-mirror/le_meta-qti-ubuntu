@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "zlib"
 LICENSE:libminizip1 = "zlib"
 LICENSE:libminizip-dev = "zlib"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/m/minizip/libminizip-dev_1.1-8build1_arm64.deb;name=libminizip-dev"
-SRC_URI[libminizip-dev.md5sum] = "d6ea829cd5cb4eb2966576b81ec07414"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/m/minizip/libminizip1_1.1-8build1_arm64.deb;name=libminizip1"
-SRC_URI[libminizip1.md5sum] = "631fd211eadb28034790750b7a4f1b5c"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libminizip-dev libminizip1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libminizip1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libminizip1"

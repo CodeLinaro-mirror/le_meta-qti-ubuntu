@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "Apache-2.0 & Permissive-fsf"
 LICENSE:libxerces-c3.2 = "Apache-2.0 & Permissive-fsf"
 LICENSE:libxerces-c-dev = "Apache-2.0 & Permissive-fsf"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xerces-c/libxerces-c-dev_3.2.2+debian-1build3_arm64.deb;name=libxerces-c-dev"
-SRC_URI[libxerces-c-dev.md5sum] = "fc1fd317e4f41a783f0964a4251b86fd"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xerces-c/libxerces-c3.2_3.2.2+debian-1build3_arm64.deb;name=libxerces-c3.2"
-SRC_URI[libxerces-c3.2.md5sum] = "fae6b41e30f0062ba3cf912f804d6602"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libxerces-c-dev libxerces-c3.2"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libxerces-c3.2"
 
 # other configs to feed compilation
 PKG:${UPN} = "libxerces-c3.2"

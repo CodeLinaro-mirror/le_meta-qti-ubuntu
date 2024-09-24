@@ -1,15 +1,12 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT & GPL-2.0-or-later"
 LICENSE:libffi7 = "MIT & GPL-2.0-or-later"
 LICENSE:libffi-dev = "MIT & GPL-2.0-or-later"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libf/libffi/libffi-dev_3.3-4_arm64.deb;name=libffi-dev"
-SRC_URI[libffi-dev.md5sum] = "d0e053bdfdaa35c8a2cd61cb2cd66ffa"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libf/libffi/libffi7_3.3-4_arm64.deb;name=libffi7"
-SRC_URI[libffi7.md5sum] = "eae849d100aadd84a3ebee069b63acda"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libffi-dev libffi7"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libffi7"
 
 # other configs to feed compilation
 PKG:${UPN} = "libffi7"

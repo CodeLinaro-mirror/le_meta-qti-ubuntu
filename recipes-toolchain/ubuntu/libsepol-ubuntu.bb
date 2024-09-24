@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "LGPL-2.1-or-later & GPL-2.0-only"
 LICENSE:libsepol1 = "LGPL-2.1-or-later & GPL-2.0-only"
 LICENSE:libsepol1-dev = "LGPL-2.1-or-later & GPL-2.0-only"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsepol/libsepol1-dev_3.0-1_arm64.deb;name=libsepol1-dev"
-SRC_URI[libsepol1-dev.md5sum] = "d81cc3b116cbbc63c6096eb55ac44685"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libs/libsepol/libsepol1_3.0-1_arm64.deb;name=libsepol1"
-SRC_URI[libsepol1.md5sum] = "675f872f99c4e534cfd2f33a1c155cfb"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libsepol1-dev  libsepol1"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libsepol1"
 
 # other configs to feed compilation
 PKG:${UPN} = "libsepol1"

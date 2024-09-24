@@ -1,11 +1,10 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "MIT-Style"
 LICENSE:xutils-dev = "MIT-Style"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/x/xutils-dev/xutils-dev_7.7+5ubuntu2_arm64.deb;name=xutils-dev"
-SRC_URI[xutils-dev.md5sum] = "bfa738f4cc66fbcf9973816b7699d926"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "xutils-dev"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " xutils-dev"
 
 # other configs to feed compilation
 PKG:${UPN} = "xutils-dev"

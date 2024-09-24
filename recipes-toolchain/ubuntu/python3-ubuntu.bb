@@ -1,4 +1,4 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC & MIT"
 LICENSE_libpython3.8 = "PSF-2.0 & BSD-3-Clause & MIT-variant & Zlib & ISC"
@@ -15,42 +15,12 @@ LICENSE_pypy3-lib = "MIT"
 LICENSE_pypy3-dev = "MIT"
 LICENSE_python3-minimal = "PSF-2.0 & MIT"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/libpython3.8_3.8.2-1ubuntu1_arm64.deb;name=libpython3.8"
-SRC_URI[libpython3.8.md5sum] = "10481d8686541dd95a7d3bfeccff1faa"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/libpython3.8-dev_3.8.2-1ubuntu1_arm64.deb;name=libpython3.8-dev"
-SRC_URI[libpython3.8-dev.md5sum] = "8a620c70f651479f7097b4946d1f25c6"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libpython3.8 libpython3.8-dev libpython3.8-minimal libpython3.8-testsuite \
+ python3.8-dev libpython3.8-stdlib python3.8-minimal python3.8-full python3.8-venv python3.8-examples pypy3-lib pypy3-dev python3-minimal"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/libpython3.8-minimal_3.8.2-1ubuntu1_arm64.deb;name=libpython3.8-minimal"
-SRC_URI[libpython3.8-minimal.md5sum] = "d4eff1767a354b1e192a7265f86918cc"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/libpython3.8-testsuite_3.8.10-0ubuntu1~20.04.11_all.deb;name=libpython3.8-testsuite"
-SRC_URI[libpython3.8-testsuite.md5sum] = "ce841aadf974207483aad0f1ba907f90"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-dev_3.8.2-1ubuntu1_arm64.deb;name=python3.8-dev"
-SRC_URI[python3.8-dev.md5sum] = "4ac92fb8a6b942d1c795ab80ef8a8db9"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/libpython3.8-stdlib_3.8.2-1ubuntu1_arm64.deb;name=libpython3.8-stdlib"
-SRC_URI[libpython3.8-stdlib.md5sum] = "663a4a5f8c1fc19684da2512c70b8c41"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-minimal_3.8.2-1ubuntu1_arm64.deb;name=python3.8-minimal"
-SRC_URI[python3.8-minimal.md5sum] = "be8239e6243369ac02468408768debf5"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-venv_3.8.2-1ubuntu1_arm64.deb;name=python3.8-venv"
-SRC_URI[python3.8-venv.md5sum] = "5bd74a5e05f011f3a233b7d5350f5135"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-venv_3.8.2-1ubuntu1_arm64.deb;name=python3.8-examples"
-SRC_URI[python3.8-examples.md5sum] = "5bd74a5e05f011f3a233b7d5350f5135"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pypy3/pypy3-lib_7.3.1+dfsg-4_arm64.deb;name=pypy3-lib"
-SRC_URI[pypy3-lib.md5sum] = "cb24970348393f06cdca3726322ff398"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pypy3/pypy3-dev_7.3.1+dfsg-4_all.deb;name=pypy3-dev"
-SRC_URI[pypy3-dev.md5sum] = "0d45f49a34297f4c3e9f1aa3dc68533b"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3-defaults/python3-minimal_3.8.2-0ubuntu2_arm64.deb;name=python3-minimal"
-SRC_URI[python3-minimal.md5sum] = "0478297efb6cfa63984502a8bfdf3444"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libpython3.8 libpython3.8-dev libpython3.8-minimal libpython3.8-stdlib libpython3.8-testsuite \
+ python3.8-dev python3.8-minimal python3.8-full python3.8-venv python3.8-examples pypy3-dev pypy3-lib python3-minimal"
 
 # other configs to feed compilation
 PKG:${UPN} = "python3.8"

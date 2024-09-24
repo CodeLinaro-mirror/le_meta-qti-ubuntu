@@ -1,15 +1,11 @@
-inherit upkg_base
+inherit ubuntu_dependencies_agent
 
 LICENSE = "Expat"
 LICENSE:libepoxy0 = "Expat"
 LICENSE:libepoxy-dev = "Expat"
 
-# the information of ubuntu package(s)
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libepoxy/libepoxy-dev_1.5.4-1_arm64.deb;name=libepoxy-dev"
-SRC_URI[libepoxy-dev.md5sum] = "7248b3d81e003de498e6c772115912d3"
-
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/libe/libepoxy/libepoxy0_1.5.4-1_arm64.deb;name=libepoxy0"
-SRC_URI[libepoxy0.md5sum] = "bc317203cfed915d1c204a9a731db5f8"
+QC_UBUNTU_DEPENDCIES_PACKAGES_DOWNLOAD = "libepoxy-dev libepoxy0"
+QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " libepoxy0"
 
 # other configs to feed compilation
 PKG:${UPN} = "libepoxy0"
