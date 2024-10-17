@@ -2887,3 +2887,10 @@ libmysofa1 \
 UBUN_DEV_DEPENDENCES +=  " \
 libmysofa-dev \
 "
+
+#pkgs added by tcpdump-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+tcpdump \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+"
