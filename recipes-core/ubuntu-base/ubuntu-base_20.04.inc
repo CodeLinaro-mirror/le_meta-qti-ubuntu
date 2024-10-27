@@ -32,6 +32,7 @@ dnsmasq \
 iw \
 libion0 \
 fscrypt \
+ethtool \
 "
 
 UBUN_DEBUG_PACKAGES = " gdb \

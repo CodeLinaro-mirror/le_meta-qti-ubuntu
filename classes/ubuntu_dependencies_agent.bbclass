@@ -72,6 +72,7 @@ do_compile[noexec] = "1"
 do_prepare_recipe_sysroot[noexec] = "1"
 do_populate_lic[noexec] = "1"
 do_package_qa[noexec] = "1"
+do_fetch[lockfiles] = "${APT_UPDATE_LOCKFILE}"
 
 
 do_fetch() {

@@ -82,6 +82,9 @@ do_unpack_ubuntu_base(){
 
         rm -f ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives/*.deb
         bbnote "Cleanup ${UBUNTU_BASE_DIR}/rootfs/var/cache/apt/archives"
+
+        # clear apt tmp files used by ubuntu_dependencies_agent
+        rm -rf ${UBUNTU_BASE_DIR}/apt-workdir
     fi
 
 }
@@ -571,3 +574,4 @@ do_makesystem[depends] += "${PN}:do_flush_pseudodb"
 # do_image_complete[depends] += "${PN}:do_image"
 do_check_packages[depends] += "${PN}:do_rootfs"
 #do_unpack_ubuntu_base[depends] += "${PN}:do_makeboot"
+do_unpack_ubuntu_base[depends] += "ubuntu-base:do_ubuntu_install"
