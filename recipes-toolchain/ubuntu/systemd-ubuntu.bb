@@ -25,3 +25,6 @@ PACKAGES += "libudev"
 RPROVIDES:libudev = "libudev"
 PKG:libudev = "libudev1"
 FILES:libudev += "/lib/systemd/* /lib/modprobe.d/* /lib/lsb/*"
+
+# systemd will set noexec first
+do_package_qa[noexec] = "1"

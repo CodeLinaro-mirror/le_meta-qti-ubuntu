@@ -7,5 +7,5 @@ LICENSE = "GPL-2.0+ & LGPL-2.1+"
 
 
 # other configs to feed compilation
-DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc  zlib  bash-completion"
+DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc xz openssl zstd zlib  bash-completion"
 PROVIDES += "kmod  module-init-tools-insmod-static module-init-tools-depmod module-init-tools"

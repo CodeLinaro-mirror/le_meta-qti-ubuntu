@@ -2,4 +2,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python-lark/pyt
 SRC_URI[python3-lark.md5sum] = "cec0163e903ae4f5977b6ba2ff0b218a"
 LICENSE_python3-lark = "MIT & MPL-2.0 & GPL-2+-with-bootloader-exception"
 
-PKG:${UPN} = "python3-lark-parser"
+PKG:${UPN} = "python3-lark"

@@ -7,4 +7,4 @@ LICENSE = "LGPL-2.0+ & GPL-2.0+"
 
 # other configs to feed compilation
 
-DEPENDS += "libltdl"
+DEPENDS += "libltdl readline"

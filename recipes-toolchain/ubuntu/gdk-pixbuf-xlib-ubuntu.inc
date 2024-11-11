@@ -15,4 +15,4 @@ SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/g/gdk-pixbuf-xlib/lib
 SRC_URI[libgdk-pixbuf2.0-dev.md5sum] = "d68c7b488703ffdb3b6017f5d70ab48a"
 LICENSE_libgdk-pixbuf2.0-dev = "LGPL-2+ & MPL-1.1-or-LGPL-2+"
 
-PKG:${UPN} = "libgdk-pixbuf2.0-dev"
+PKG:${UPN} = "libgdk-pixbuf2.0-0"

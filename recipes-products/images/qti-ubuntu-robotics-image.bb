@@ -93,6 +93,7 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
 # Long range Wi-Fi via M.2 PCIe interface
 CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         packagegroup-qti-qcawifi \
+        tcpdump \
 "
 
 CORE_IMAGE_EXTRA_INSTALL += " \

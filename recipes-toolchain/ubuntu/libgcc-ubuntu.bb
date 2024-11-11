@@ -10,4 +10,5 @@ inherit upkg_base
 FILES:${UPN} += "${exec_prefix}/${UBUNTU_TARGET_ARCH} ${libdir}/gcc-cross/*"
 
 PROVIDES += "libgcc-initial virtual/${TARGET_PREFIX}gcc  virtual/${TARGET_PREFIX}g++ virtual/${TARGET_PREFIX}gcc-initial"
-DEPENDS += "virtual/libc"
+DEPENDS += " virtual/libc "
+DEPENDS:remove = "libtool virtual/aarch64-linux-gnu-compilerlibs virtual/${TARGET_PREFIX}gcc  virtual/${TARGET_PREFIX}g++ virtual/${TARGET_PREFIX}gcc-initial"

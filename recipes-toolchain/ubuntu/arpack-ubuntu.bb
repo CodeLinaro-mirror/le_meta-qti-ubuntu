@@ -10,4 +10,4 @@ LICENSE = "BSD-3-clause"
 
 # other configs to feed compilation
 
-DEPENDS += "lapack gcc-runtime"
+DEPENDS += "lapack gcc-runtime openmpi"

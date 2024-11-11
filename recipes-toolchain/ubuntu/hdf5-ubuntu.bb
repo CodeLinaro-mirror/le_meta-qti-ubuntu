@@ -8,4 +8,4 @@ LICENSE = "BSD-3-clause"
 
 # other configs to feed compilation
 
-DEPENDS += "mpich zlib libjpeg8-empty libaec"
+DEPENDS += "mpich zlib libjpeg8-empty libaec openssl curl openmpi"

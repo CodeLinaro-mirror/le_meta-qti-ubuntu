@@ -11,4 +11,4 @@ LICENSE = "MIT"
 
 # other configs to feed compilation
 
-DEPENDS += "icu graphite2 glib-2.0"
+DEPENDS += "icu graphite2 glib-2.0 freetype"

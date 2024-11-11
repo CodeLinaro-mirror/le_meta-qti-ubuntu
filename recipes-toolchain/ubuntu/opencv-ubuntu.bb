@@ -14,6 +14,7 @@ DEPENDS += "virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs
     libgphoto2 gstreamer1.0 gstreamer1.0-plugins-base \
     jpeg v4l-utils libpng \
     python3-numpy tbb tiff \
+    protobuf ffmpeg tesseract libvtk9 libdc1394 \
 "
 
 

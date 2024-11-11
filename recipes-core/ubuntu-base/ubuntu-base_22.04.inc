@@ -2244,19 +2244,22 @@ UBUN_DEV_DEPENDENCES +=  " \
 libabsl-dev \
 "
 
-#Package Required by zbar-ubuntu
+#pkgs added by zbar-ubuntu.inc
 UBUN_DEPENDENCES +=  " \
 libbarcode-zbar-perl \
-libzbar-dev \
-libzbargtk-dev \
 libzbargtk0 \
-libzbarqt-dev \
 libzbarqt0 \
 python3-zbar \
 zbar-tools \
 zbarcam-gtk \
 zbarcam-qt \
 libzbar0 \
+"
+
+UBUN_DEV_DEPENDENCES +=  " \
+libzbar-dev \
+libzbargtk-dev \
+libzbarqt-dev \
 "
 
 #Package Required by weston
@@ -2273,10 +2276,40 @@ libeigen3-dev \
 #Package Required by tesseract
 UBUN_DEPENDENCES += " \
 tesseract-ocr \
-libtesseract-dev \
+tesseract-ocr-all \
 libtesseract4 \
 "
+UBUN_DEV_DEPENDENCES +=  " \
+libtesseract-dev \
+"
 
+#Package Required by db-ubuntu
+UBUN_DEPENDENCES +=  " \
+db5.3-util \
+db5.3-sql-util \
+libdb5.3++ \
+libdb5.3-tcl \
+libdb5.3-java-jni \
+libdb5.3-java \
+libdb5.3-sql \
+libdb5.3-stl \
+libdb5.3 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdb5.3-dev \
+libdb5.3++-dev \
+libdb5.3-java-dev \
+libdb5.3-sql-dev \
+libdb5.3-stl-dev \
+"
+
+#Package Required by mpich-ubuntu
+UBUN_DEPENDENCES +=  " \
+libmpich12 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libmpich-dev \
+"
 
 #Package Required by assimp-ubuntu
 UBUN_DEPENDENCES +=  " \
@@ -2294,4 +2327,570 @@ libmagic1 \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 libmagic-dev \
+"
+
+#Package Required by libvtk9-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvtk9.1 \
+vtk9 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvtk9-dev \
+"
+
+#Package Required by openssl-ubuntu
+UBUN_DEPENDENCES +=  " \
+openssl \
+libssl3 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libssl-dev \
+"
+
+#Package Required by lzo-ubuntu
+UBUN_DEPENDENCES +=  " \
+liblzo2-2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+liblzo2-dev \
+"
+
+#pkgs added by iniparser-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libiniparser1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiniparser-dev \
+"
+
+#Package Required by leptonica-ubuntu
+UBUN_DEPENDENCES +=  " \
+leptonica-progs \
+liblept5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libleptonica-dev \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libtesseract-dev \
+"
+#pkgs added by zvbi-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libzvbi-common \
+libzvbi0 \
+zvbi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzvbi-dev \
+"
+
+#Package Required by shine-ubuntu
+UBUN_DEPENDENCES +=  " \
+libshine3 \
+shineenc \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libshine-dev \
+"
+
+#Package Required by twolame-ubuntu
+UBUN_DEPENDENCES +=  " \
+libtwolame0 \
+twolame \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libtwolame-dev \
+"
+
+#Package Required by xvidcore-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxvidcore4 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxvidcore-dev \
+"
+#Package Required by sndio-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsndio7.0 \
+sndio-tools \
+sndiod \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsndio-dev \
+"
+
+#Package Required by pocketsphinx-ubuntu
+UBUN_DEPENDENCES +=  " \
+gstreamer1.0-pocketsphinx \
+libpocketsphinx3 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libpocketsphinx-dev \
+"
+
+#Package Required by sphinxbase-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsphinxbase3 \
+sphinxbase-utils \
+swig-sphinxbase \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsphinxbase-dev \
+"
+
+#Package Required by libbs2b-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbs2b0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbs2b-dev \
+"
+
+#Package Required by lilv-ubuntu
+UBUN_DEPENDENCES +=  " \
+liblilv-0-0 \
+lilv-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+liblilv-dev \
+"
+
+#Package Required by rubberband-ubuntu
+UBUN_DEPENDENCES +=  " \
+librubberband2 \
+rubberband-cli \
+rubberband-ladspa \
+rubberband-vamp \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+librubberband-dev \
+"
+
+#Package Required by libvidstab-ubuntu
+UBUN_DEPENDENCES +=  " \
+libvidstab1.1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvidstab-dev \
+"
+
+#Package Required by game-music-emu-ubuntu
+UBUN_DEPENDENCES +=  " \
+libgme0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libgme-dev \
+"
+
+#Package Required by chromaprint-ubuntu
+UBUN_DEPENDENCES +=  " \
+libchromaprint-tools \
+libchromaprint1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libchromaprint-dev \
+"
+
+#Package Required by libbluray-ubuntu
+UBUN_DEPENDENCES +=  " \
+libbluray-bdj \
+libbluray-bin \
+libbluray2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbluray-dev \
+"
+
+#Package Required by librabbitmq-ubuntu
+UBUN_DEPENDENCES +=  " \
+amqp-tools \
+librabbitmq4 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+librabbitmq-dev \
+"
+
+#Package Required by libsoxr-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsoxr-lsr0 \
+libsoxr0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsoxr-dev \
+"
+
+#Package Required by libsdl2-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsdl2-2.0-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsdl2-dev \
+"
+#pkgs added by libvpx-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libvpx7 \
+vpx-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvpx-dev \
+"
+
+#Package Required by snappy-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsnappy1v5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsnappy-dev \
+"
+
+#Package Required by x264-ubuntu
+UBUN_DEPENDENCES +=  " \
+libx264-163 \
+x264 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libx264-dev \
+"
+
+#Package Required by libva-ubuntu
+UBUN_DEPENDENCES +=  " \
+libva-drm2 \
+libva-glx2 \
+libva-wayland2 \
+libva-x11-2 \
+libva2 \
+va-driver-all \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libva-dev \
+"
+
+#Package Required by libcdio-paranoia-ubuntu
+UBUN_DEPENDENCES +=  " \
+cd-paranoia \
+libcdio-cdda2 \
+libcdio-paranoia2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcdio-cdda-dev \
+libcdio-paranoia-dev \
+"
+
+#Package Required by libcdio-ubuntu
+UBUN_DEPENDENCES +=  " \
+libcdio++1 \
+libcdio-utils \
+libcdio19 \
+libiso9660++0 \
+libiso9660-11 \
+libudf0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcdio++-dev \
+libiso9660++-dev \
+"
+
+#Package Required by libraw1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libraw1394-11 \
+libraw1394-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libraw1394-dev \
+"
+
+#Package Required by libavc1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libavc1394-0 \
+libavc1394-tools \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libavc1394-dev \
+"
+
+#Package Required by libiec61883-ubuntu
+UBUN_DEPENDENCES +=  " \
+libiec61883-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiec61883-dev \
+"
+#pkgs added by readline-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libreadline8 \
+readline-common \
+rlfe \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libreadline-dev \
+"
+
+#Package Required by openal-soft-ubuntu
+UBUN_DEPENDENCES +=  " \
+libopenal-data \
+libopenal1 \
+makehrtf \
+openal-info \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libopenal-dev \
+"
+
+#Package Required by libxv-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxv1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxv-dev \
+"
+
+#Package Required by ocl-icd-ubuntu
+UBUN_DEPENDENCES +=  " \
+ocl-icd-libopencl1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+ocl-icd-dev \
+ocl-icd-opencl-dev \
+"
+#pkgs added by libass-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libass9 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libass-dev \
+"
+
+#Package Required by enca-ubuntu
+UBUN_DEPENDENCES +=  " \
+enca \
+libenca0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libenca-dev \
+"
+
+#Package Required by zeromq-ubuntu
+UBUN_DEPENDENCES +=  " \
+libzmq5 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzmq3-dev \
+"
+
+#Package Required by libopenmpt-ubuntu
+UBUN_DEPENDENCES +=  " \
+libopenmpt0 \
+openmpt123 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libopenmpt-dev \
+"
+
+#Package Required by srt-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsrt1.4-gnutls \
+libsrt1.4-openssl \
+srt-tools \
+"
+#pkgs added by libvdpau-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libvdpau1 \
+vdpau-driver-all \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libvdpau-dev \
+"
+
+#Package Required by libiec61850-ubuntu
+UBUN_DEPENDENCES +=  " \
+libiec61883-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libiec61883-dev \
+"
+#pkgs added by libbpf-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libbpf0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libbpf-dev \
+"
+
+#Package Required by libxscrnsaver-ubuntu
+UBUN_DEPENDENCES +=  " \
+libxss1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxss-dev \
+"
+#pkgs added by libxxf86vm-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libxxf86vm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libxxf86vm-dev \
+"
+#pkgs added by libdecor-0-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libdecor-0-0 \
+libdecor-0-plugin-1-cairo \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdecor-0-dev \
+"
+
+#Package Required by jack-ubuntu
+UBUN_DEPENDENCES +=  " \
+libjack-jackd2-0 \
+jackd2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libjack-jackd2-dev \
+"
+
+#Package Required by libcaca-ubuntu
+UBUN_DEPENDENCES +=  " \
+caca-utils \
+libcaca0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcaca-dev \
+"
+
+#Package Required by libdc1394-ubuntu
+UBUN_DEPENDENCES +=  " \
+libdc1394-25 \
+libdc1394-utils \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libdc1394-dev \
+"
+
+#Package Required by libpgm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libpgm-5.3-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libpgm-dev \
+"
+#pkgs added by libudfread-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libudfread0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libudfread-dev \
+"
+
+#Package Required by libsodium-ubuntu
+UBUN_DEPENDENCES +=  " \
+libsodium23 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsodium-dev \
+"
+
+#pkgs added by libcodec2-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+codec2 \
+codec2-examples \
+libcodec2-1.0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libcodec2-dev \
+"
+
+#pkgs added by serd-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libserd-0-0 \
+serdi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libserd-dev \
+"
+
+#pkgs added by sord-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libsord-0-0 \
+sordi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsord-dev \
+"
+
+#pkgs added by sratom-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+libsratom-0-0 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libsratom-dev \
+"
+
+#Package Required by python3-poetry-core-ubuntu
+UBUN_DEPENDENCES +=  " \
+python3-poetry-core \
+"
+#Package Required by flite-ubuntu
+UBUN_DEPENDENCES +=  " \
+flite \
+libflite1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+flite1-dev \
+"
+
+#Package Required by libglu-ubuntu
+UBUN_DEPENDENCES +=  " \
+libglu1-mesa \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libglu1-mesa-dev \
+"
+
+#Package Required by imlib2-ubuntu
+UBUN_DEPENDENCES +=  " \
+libimlib2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libimlib2-dev \
+"
+
+#Package Required by norm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libnorm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libnorm-dev \
+"
+
+#Package Required by libgsm-ubuntu
+UBUN_DEPENDENCES +=  " \
+libgsm-tools \
+libgsm1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libgsm1-dev \
+"
+
+#Package Required by zimg-ubuntu
+UBUN_DEPENDENCES +=  " \
+libzimg2 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libzimg-dev \
+"
+
+#Package Required by libmysofa-ubuntu
+UBUN_DEPENDENCES +=  " \
+libmysofa-utils \
+libmysofa1 \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+libmysofa-dev \
+"
+
+#pkgs added by tcpdump-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+tcpdump \
+"
+UBUN_DEV_DEPENDENCES +=  " \
 "

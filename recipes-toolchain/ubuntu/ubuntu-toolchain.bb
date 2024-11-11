@@ -129,3 +129,9 @@ python () {
         raise bb.parse.SkipPackage("incompatible with target %s" %
                                    d.getVar('TARGET_OS', True))
 }
+
+RPROVDIES:apt += "apt"
+PACKAGES += "apt"
+ALLOW_EMPTY:apt = "1"
+
+ALLOW_EMPTY:ubuntu-toolchain = "1"
