@@ -114,6 +114,10 @@ do_ubuntu_rootfs(){
     #disable dnsmasq.service to avoid conflict with systemd-resolved.service
     ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/dnsmasq.service
 
+    # disable proc-sys-fs-binfmt_misc.mount since it's not necessary.
+    # Some releases not configure CONFIG_BINFMT_MISC in kernel.
+    ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/proc-sys-fs-binfmt_misc.mount
+
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
 
