@@ -19,6 +19,10 @@ fakeroot do_ubuntu_ramdisk_create() {
    rm -rf ${IMAGE_ROOTFS}/usr/lib/gcc-cross/aarch64-linux-gnu/10/
    rm -rf ${IMAGE_ROOTFS}/usr/lib
    ln -sf /lib ${IMAGE_ROOTFS}/usr/lib
+   # dev packages installed from ubuntu official sources will contain
+   # static libraries, which will cause image too big, remove them in
+   # early-ramdisk-image since they are not required here.
+   rm -rf ${IMAGE_ROOTFS}/lib/*.a
 }
 
 do_setup_etc_alternative_dir() {
