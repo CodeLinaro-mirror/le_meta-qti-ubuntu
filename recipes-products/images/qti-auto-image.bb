@@ -50,6 +50,7 @@ MACHINE_FEATURES:remove = "\
     qti-vmm \
 "
 
+do_unpack_ubuntu_base[network] = "1"
 
 #fix for fakeroot do_rootfs chmod the dir permission to 700
 do_unpack_ubuntu_base(){
@@ -113,6 +114,10 @@ do_ubuntu_rootfs(){
 
     #disable dnsmasq.service to avoid conflict with systemd-resolved.service
     ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/dnsmasq.service
+
+    # disable proc-sys-fs-binfmt_misc.mount since it's not necessary.
+    # Some releases not configure CONFIG_BINFMT_MISC in kernel.
+    ln -s /dev/null ${IMAGE_ROOTFS}/etc/systemd/system/proc-sys-fs-binfmt_misc.mount
 
     # replace the cpufreq governor ondemand with schedutil
     rm -rf ${IMAGE_ROOTFS}/etc/systemd/system/multi-user.target.wants/ondemand.service
@@ -317,7 +322,7 @@ echo -e \
 Description=Resize the root filesystem to fill partition\n\
 [Service]\n\
 Type=oneshot\n\
-ExecStart=/usr/sbin/resize2fs /dev/disk/by-partlabel/system_a\n\
+ExecStart=/lib/systemd/systemd-growfs /\n\
 ExecStartPost=/usr/bin/systemctl disable resizerootfs.service ; /usr/bin/rm /lib/systemd/system/resizerootfs.service\n\
 [Install]\n\
 WantedBy=multi-user.target" \
