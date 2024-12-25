@@ -321,7 +321,7 @@ echo -e \
 Description=Resize the root filesystem to fill partition\n\
 [Service]\n\
 Type=oneshot\n\
-ExecStart=/usr/sbin/resize2fs /dev/disk/by-partlabel/system_a\n\
+ExecStart=/lib/systemd/systemd-growfs /\n\
 ExecStartPost=/usr/bin/systemctl disable resizerootfs.service ; /usr/bin/rm /lib/systemd/system/resizerootfs.service\n\
 [Install]\n\
 WantedBy=multi-user.target" \
