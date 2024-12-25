@@ -50,6 +50,7 @@ MACHINE_FEATURES:remove = "\
     qti-vmm \
 "
 
+do_unpack_ubuntu_base[network] = "1"
 
 #fix for fakeroot do_rootfs chmod the dir permission to 700
 do_unpack_ubuntu_base(){
