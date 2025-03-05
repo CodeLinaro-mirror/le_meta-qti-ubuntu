@@ -10,6 +10,8 @@ S="${WORKDIR}/git"
 
 #SRC_URI ="https://salsa.debian.org/debian/fakechroot/-/archive/debian/2.20.1+ds-15/fakechroot-debian-2.20.1+ds-15.tar"
 
+PREMIRRORS = ""
+MIRRORS = ""
 SRC_URI =" git://salsa.debian.org/debian/fakechroot.git;protocol=https "
 SRCREV = "798a8198ba2dce6198cb812b75f654f91736a08a"
 SRC_URI[md5sum] = "d20039b50c5552a376a911bd0684b18f"
@@ -52,4 +54,8 @@ do_package_qa[noexec] = "1"
 #        oe_libinstall -so libfakeroot ${D}${libdir}/libfakeroot/
 #}
 
+python __anonymous(){
+    d.setVar('PERMIRROR'," ")
+    d.setVar('SOURCE_MIRROR_URL'," ")
+}
 
