@@ -2894,3 +2894,21 @@ tcpdump \
 "
 UBUN_DEV_DEPENDENCES +=  " \
 "
+
+#pkgs added by avahi-ubuntu.inc
+UBUN_DEPENDENCES +=  " \
+avahi-daemon \
+libavahi-common3 \
+libavahi-common-data \
+libavahi-core7 \
+libavahi-client3 \
+libavahi-compat-libdnssd1 \
+libavahi-glib1 \
+avahi-autoipd \
+avahi-utils \
+libavahi-gobject0 \
+gir1.2-avahi \
+"
+UBUN_DEV_DEPENDENCES +=  " \
+"
+
