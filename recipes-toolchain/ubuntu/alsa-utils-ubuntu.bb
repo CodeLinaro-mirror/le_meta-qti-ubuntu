@@ -10,6 +10,8 @@ QC_UBUNTU_DEPENDCIES_PACKAGES_INSTALL = " alsa-utils"
 PKG:${UPN} = "alsa-utils"
 DEPENDS += "libtool-cross  virtual/aarch64-linux-gnu-gcc virtual/aarch64-linux-gnu-compilerlibs virtual/libc alsa-lib ncurses libsamplerate0 udev"
 PROVIDES += "alsa-utils "
+PV = "1.2.2"
+
 
 PROVIDES += " \
 alsa-utils-alsabat    \

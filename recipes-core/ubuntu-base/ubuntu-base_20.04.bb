@@ -353,6 +353,12 @@ addtask do_ubuntu_install after do_compile
 # 	cp ${EXTERNAL_TOOLCHAIN}/ubuntu-base.done/${UBUNTU_BASE_TAR} ${D}${datadir}
 # }
 
+do_clean:append() {
+    dir = d.expand("${UBUNTU_BASE_DIR}")
+    bb.note("Removing " + dir)
+    oe.path.remove(dir)
+}
+
 recover_dpkg_interrupt() {
     rm -rf ${TMP_WKDIR}/*
     fakeroot tar xz --no-same-owner -f ${DL_DIR}/${UBUNTU_BASE_TAR} -C ${TMP_WKDIR}
