@@ -1,0 +1,9 @@
+require avahi-ubuntu.inc
+inherit upkg_base
+
+LICENSE = "GPL-2.0+ & LGPL-2.1+ & BSD-3-Clause"
+
+# the information of ubuntu package(s)
+
+# other configs to feed compilation
+DEPENDS += "expat libcap libdaemon dbus glib-2.0"

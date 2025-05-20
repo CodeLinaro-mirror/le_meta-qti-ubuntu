@@ -96,6 +96,11 @@ CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
         tcpdump \
 "
 
+# Add matter for kalama ubuntu platform
+CORE_IMAGE_EXTRA_INSTALL:append:kalama = " \
+        matter \
+"
+
 CORE_IMAGE_EXTRA_INSTALL += " \
         udev-rules \
 "
