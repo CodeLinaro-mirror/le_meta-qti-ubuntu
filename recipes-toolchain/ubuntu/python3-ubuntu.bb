@@ -25,8 +25,8 @@ SRC_URI[libpython3.8-dev.md5sum] = "8a620c70f651479f7097b4946d1f25c6"
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/libpython3.8-minimal_3.8.2-1ubuntu1_arm64.deb;name=libpython3.8-minimal"
 SRC_URI[libpython3.8-minimal.md5sum] = "d4eff1767a354b1e192a7265f86918cc"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/libpython3.8-testsuite_3.8.10-0ubuntu1~20.04.17_all.deb;name=libpython3.8-testsuite"
-SRC_URI[libpython3.8-testsuite.md5sum] = "550ea38942bb74c380ec2b546d7cdc3c"
+SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/libpython3.8-testsuite_3.8.10-0ubuntu1~20.04.18_all.deb;name=libpython3.8-testsuite"
+SRC_URI[libpython3.8-testsuite.md5sum] = "4a244579b0d09997eaae7549ae55b1c8"
 
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-dev_3.8.2-1ubuntu1_arm64.deb;name=python3.8-dev"
 SRC_URI[python3.8-dev.md5sum] = "4ac92fb8a6b942d1c795ab80ef8a8db9"
@@ -37,14 +37,14 @@ SRC_URI[libpython3.8-stdlib.md5sum] = "663a4a5f8c1fc19684da2512c70b8c41"
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-minimal_3.8.2-1ubuntu1_arm64.deb;name=python3.8-minimal"
 SRC_URI[python3.8-minimal.md5sum] = "be8239e6243369ac02468408768debf5"
 
-SRC_URI += "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-full_3.8.10-0ubuntu1~20.04.17_arm64.deb;name=python3.8-full"
-SRC_URI[python3.8-full.md5sum] = "5240abaf0b38ddc0aed72dcfc5b785cf"
+SRC_URI += "https://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-full_3.8.10-0ubuntu1~20.04.18_arm64.deb;name=python3.8-full"
+SRC_URI[python3.8-full.md5sum] = "2f73c9d9c88828e9bafc52e48f2687b1"
 
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/python3.8/python3.8-venv_3.8.2-1ubuntu1_arm64.deb;name=python3.8-venv"
 SRC_URI[python3.8-venv.md5sum] = "5bd74a5e05f011f3a233b7d5350f5135"
 
-SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-examples_3.8.10-0ubuntu1~20.04.17_all.deb;name=python3.8-examples"
-SRC_URI[python3.8-examples.md5sum] = "db50479d165047dd7e4cdefe034d9091"
+SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/main/p/python3.8/python3.8-examples_3.8.10-0ubuntu1~20.04.18_all.deb;name=python3.8-examples"
+SRC_URI[python3.8-examples.md5sum] = "a7ebd1dfc1b566fac55efbe337dd0b32"
 
 SRC_URI += "http://ports.ubuntu.com/ubuntu-ports/pool/universe/p/pypy3/pypy3-lib_7.3.1+dfsg-4_arm64.deb;name=pypy3-lib"
 SRC_URI[pypy3-lib.md5sum] = "cb24970348393f06cdca3726322ff398"
